@@ -1,7 +1,7 @@
 import type { ReactElement } from 'react';
 export type Vars = Record<string, any>;
 export type Grado = '7' | '8' | '9' | 'E1' | 'E2' | 'E3';
-export type Area = 'quimica' | 'fisica' | 'general';
+export type Area = 'quimica' | 'fisica' | 'biologia' | 'general';
 interface Base { k: string; l: string; ayuda?: string; si?: (v: Vars) => boolean }
 export type Control =
   | Base & { t: 'num'; min: number; max: number; paso: number; u?: string; def: number }
@@ -34,7 +34,7 @@ export interface Experimento {
 export const filas = (n: number) => (c: Ctx) => c.filas.length >= n;
 export const distintos = (k: string, n: number) => (c: Ctx) => new Set(c.filas.map(f => f[k])).size >= n;
 export const NOMBRE_GRADO: Record<string, string> = { '7': '7.º', '8': '8.º', '9': '9.º', E1: '1.º EMS', E2: '2.º EMS', E3: '3.º EMS', otro: 'Otro' };
-export const NOMBRE_AREA: Record<Area, string> = { quimica: 'Química y materia', fisica: 'Física', general: 'Tierra, cielo y energía' };
+export const NOMBRE_AREA: Record<Area, string> = { quimica: 'Química y materia', fisica: 'Física', biologia: 'Biología', general: 'Tierra, cielo y energía' };
 export const G = 9.8;
 export const lim = (x: number, a: number, b: number) => Math.min(b, Math.max(a, x));
 export const num = (x: any, d = 2) => typeof x === 'number' && isFinite(x) ? x.toLocaleString('es-UY', { maximumFractionDigits: d }) : x === undefined || x === null || (typeof x === 'number') ? '—' : String(x);

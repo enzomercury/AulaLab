@@ -16,6 +16,7 @@ export const FUENTES: Record<string, Fuente> = {
   nist: { t: 'NIST Chemistry WebBook, SRD 69.', u: 'https://webbook.nist.gov/chemistry/' },
   'openstax-fisica': { t: 'OpenStax. Física universitaria (vols. 1 a 3). Licencia CC BY.', u: 'https://openstax.org/details/books/f%C3%ADsica-universitaria-volumen-1' },
   'openstax-quimica': { t: 'OpenStax. Química 2ed. Licencia CC BY.', u: 'https://openstax.org/details/books/qu%C3%ADmica-2ed' },
+  'openstax-biologia': { t: 'OpenStax. Biology 2e. Licencia CC BY (en inglés).', u: 'https://openstax.org/details/books/biology-2e' },
   iupac: { t: 'IUPAC. Tabla periódica de los elementos y pesos atómicos estándar.', u: 'https://iupac.org/what-we-do/periodic-table-of-elements/' },
   pubchem: { t: 'PubChem, National Library of Medicine (EE. UU.).', u: 'https://pubchem.ncbi.nlm.nih.gov' },
   sga: { t: 'Naciones Unidas (UNECE). Sistema Globalmente Armonizado de clasificación y etiquetado de productos químicos (SGA).', u: 'https://unece.org/transport/dangerous-goods/ghs-pictograms' },
