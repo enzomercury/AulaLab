@@ -3,6 +3,8 @@ import { CATALOGO, porId } from '../src/lab/catalogo';
 import { inicial, type Vars } from '../src/lab/tipos';
 import { phTitulacion, equilibrioNO2, ECUACIONES, balance, unir, capas } from '../src/lab/exps/quimica';
 import { periodo, deslizar } from '../src/lab/exps/mecanica';
+import { desviacion, indice, NIVELES, trazarLaser } from '../src/lab/exps/iman-y-luz';
+import { saturacion } from '../src/lab/exps/vida';
 import { ELEMENTOS } from '../src/content/elementos';
 const c = (id: string, v: Vars = {}, t = 0) => { const e = porId(id)!; return e.calc({ ...inicial(e), ...v }, t); };
 const cerca = (x: number, y: number, tol: number) => expect(Math.abs(x - y), `${x} ≈ ${y}`).toBeLessThanOrEqual(tol);
@@ -72,4 +74,25 @@ describe('Tierra, cielo y energía', () => {
   it('panel en Artigas en junio: la mejor inclinación ronda 54°', () => { let b = 0, m = 0; for (let k = 0; k <= 90; k++) { const P = c('panel-solar', { n: 172, b: k }).P; if (P > m) { m = P; b = k; } } cerca(b, 53.8, 1); });
   it('eólica: el doble de viento, ocho veces la potencia', () => cerca(c('energia-eolica', { v: 10 }).P / c('energia-eolica', { v: 5 }).P, 8, 1e-9));
   it('Luna: llena a los 14,8 días', () => { cerca(c('fases-luna', { d: 14.765 }).i, 100, 0.01); expect(c('fases-luna', { d: 7.5 }).fase).toBe('cuarto creciente'); });
+});
+
+describe('medir, separar y mover', () => {
+  it('calibre: el taco mide 42,6 × 25,4 × 18,2 mm = 19,69 cm³ y la regla tiene más incertidumbre', () => { const a = c('calibre-volumen', { ab: 42 }), b = c('calibre-volumen', { ins: 'regla' }); cerca(a.V, 19.693, 0.002); cerca(b.V, 43 * 25 * 18 / 1000, 1e-9); expect(b.dV).toBeGreaterThan(8 * a.dV); expect(c('calibre-volumen', { ab: 50 }).V).toBeNaN(); });
+  it('calibre: cilindro y esfera', () => { cerca(c('calibre-volumen', { obj: 'pila', ab: 10 }).V, Math.PI * 0.71 ** 2 * 5.03, 1e-6); cerca(c('calibre-volumen', { obj: 'bolita', ab: 10 }).V, 4 / 3 * Math.PI * 0.82 ** 3, 1e-6); });
+  it('espejo: media altura alcanza y la distancia no influye', () => { const v = { H: 1.8, L: 0.9, b: 0.85 }; cerca(c('imagen-espejo', { ...v, d: 0.5 }).ver, 100, 1e-6); expect(c('imagen-espejo', { ...v, d: 3 }).ver).toBe(c('imagen-espejo', { ...v, d: 0.5 }).ver); expect(c('imagen-espejo', { ...v, L: 0.8 }).ver).toBeLessThan(100); });
+  it('periscopio: espejos paralelos a 45° dejan el rayo horizontal; girar 3° desvía 6°', () => { const a = c('periscopio', { a1: 45, a2: 45 }); cerca(a.sal, 0, 1e-9); cerca(a.corr, 0, 1e-9); expect(a.ve).toContain('barco'); cerca(c('periscopio', { a1: 45, a2: 48 }).sal, 6, 1e-9); expect(c('periscopio', { a1: 30, a2: 45 }).llega).toBe(false); });
+  it('poleas: 10 kg con 1, 2 y 4 tramos; el trabajo ideal no cambia', () => { const f = ['fija', 'movil', 'aparejo'].map(tipo => c('poleas', { tipo })); [98, 49, 24.5].forEach((F, i) => { cerca(f[i].F, F, 1e-9); cerca(f[i].Wi, 49, 1e-9); }); const r = c('poleas', { tipo: 'aparejo', ef: 90 }); cerca(r.F, 98 / (0.9 + 0.81 + 0.729 + 0.6561), 1e-9); expect(r.Wi).toBeGreaterThan(r.Wu); });
+  it('decantación: separada, sale agua sola; con vinagre nunca se separa; el volumen se conserva', () => { const a = c('decantacion', { sal: 75 }, 10); expect(a.pur).toBeGreaterThan(99.9); const b = c('decantacion', { mez: 'vinagre', sal: 70 }, 10); cerca(b.pur, 80 / 140 * 100, 1e-9); const d = c('decantacion', { sal: 220 }, 1); cerca(d.agua, 80, 1e-9); cerca(d.otro, 60, 1e-9); });
+  it('tamización: la masa se conserva y lo más grande que la malla no pasa', () => { const r = c('tamizacion', { ma: '2' }, 90); cerca(r.pasa + r.ret, 200, 1e-9); expect(r.arr).toBe('palo'); expect(c('tamizacion', { ma: '0.15', mez: 'rio' }, 90).pasa).toBe(0); });
+  it('movimiento circular: 0,2 kg, 0,8 m, 0,5 vueltas/s → 1,58 N; al cortar sale recto y sin acelerar', () => { const a = c('movimiento-circular'); cerca(a.F, 0.2 * (Math.PI) ** 2 * 0.8, 1e-9); const b = c('movimiento-circular', { corte: true }, 2.3), d = c('movimiento-circular', { corte: true }, 2.4); expect(b.F).toBe(0); expect(b.x).toBe(d.x); cerca((d.y - b.y) / 0.1, a.vel, 1e-6); });
+});
+describe('imán, luz y vida', () => {
+  it('imantación: solo el hierro sube y de cerca sube casi todo', () => { expect(c('imantacion', { met: 'aluminio', x: 100, h: 0.5 }).sube).toBe(0); expect(c('imantacion', { x: 100, h: 0.5 }).por).toBeGreaterThan(98); expect(c('imantacion', { x: 100, h: 6 }).por).toBeLessThan(1); });
+  it('tamiz o filtro: cada método con su mezcla', () => { expect(['piedras', 'arena', 'arcilla', 'sal'].map(mu => c('tamiz-o-filtro', { mu }).con)).toEqual(['el tamiz', 'el filtro', 'el filtro', 'ninguno']); });
+  it('cámara oscura: triángulos semejantes', () => { cerca(c('camara-oscura', { H: 10, L: 20, d: 100 }).hi, 2, 1e-9); cerca(c('camara-oscura', { H: 10, L: 20, d: 100, a: 1 }).man, 1.2, 1e-9); });
+  it('prisma: índice publicado del BK7 y desviación mínima 2·asen(n·sen 30°) − 60°', () => { cerca(indice('vidrio', 656), 1.5143, 0.0006); cerca(indice('vidrio', 405), 1.5302, 0.0006); const n = indice('vidrio', 530), im = Math.asin(n / 2) * 180 / Math.PI; cerca(desviacion(n, im), 2 * im - 60, 1e-6); expect(desviacion(n, im + 5)).toBeGreaterThan(desviacion(n, im)); expect(desviacion(n, im - 5)).toBeGreaterThan(desviacion(n, im)); expect(c('prisma', { i: 30 }).ver).toBeTruthy(); });
+  it('laberinto: un espejo a 45° manda el rayo hacia arriba y a 135° hacia abajo', () => { const r = trazarLaser(NIVELES['1'], [45]); cerca(r.pts[2][0], 3, 1e-9); cerca(r.pts[2][1], 3.2, 1e-9); cerca(r.inc[0], 45, 1e-9); cerca(trazarLaser(NIVELES['1'], [135]).pts[2][1], 0, 1e-9); for (const [n, a] of [['1', [153]], ['2', [126, 129]], ['3', [143, 159, 179]]] as const) expect(trazarLaser(NIVELES[n], [...a, 0, 0]).llega).toBe(true); });
+  it('pecera: saturación cercana a tablas (9,1 a 20 °C; 7,6 a 30 °C) y mínimo antes del amanecer', () => { cerca(saturacion(20), 9.09, 0.05); cerca(saturacion(30), 7.56, 0.05); const O = (t: number, v = {}) => c('pecera', v, t).O; expect(O(24)).toBeLessThan(O(12)); expect(O(24)).toBeLessThan(5); expect(O(24, { aire: true })).toBeGreaterThan(5); cerca(O(48, { pe: 0, pl: 0, com: 0 }), saturacion(28), 1e-9); });
+  it('fotosíntesis: más cerca, más burbujas, con saturación', () => { const r = (d: number) => c('fotosintesis', { d }).r; expect(r(20)).toBeGreaterThan(r(40)); expect(r(20) / r(40)).toBeLessThan(4); expect(c('fotosintesis', { col: 'verde' }).r).toBeLessThan(c('fotosintesis', { col: 'roja' }).r); });
+  it('microscopio: 100× → campo de 1,8 mm; 7,2 células de cebolla', () => { const r = c('microscopio-optico', { ob: '10', z: 62 }); expect(r.aum).toBe(100); cerca(r.campo, 1.8, 1e-9); cerca(r.cel, 7.2, 1e-9); expect(c('microscopio-optico', { ob: '40', z: 50 }).ve).toBe(false); });
 });

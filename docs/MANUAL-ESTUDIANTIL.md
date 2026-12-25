@@ -34,16 +34,21 @@ Mezclás reactivos en dos vasos y seguís masa, temperatura, pH y conductividad.
 
 **Importante:** nada de lo que hacés acá es una receta para tu casa. Los experimentos reales se hacen en el laboratorio, con tu docente.
 
-## Laboratorio 3D
+## Laboratorios 3D
 
-Una sala que recorrés en primera persona, con seis estaciones: péndulo, empuje, titulación, circuito, gas y fases de la Luna.
+Son tres salas: Química, Física y Biología. Cada una tiene mesas con instrumentos y misiones para resolver.
 
-1. Arrastrá para mirar. Caminá con W A S D, con las flechas de la pantalla o tocando el piso.
+1. Arrastrá para mirar. Caminá con la palanca en el teléfono, o con W A S D y las flechas en la computadora. También podés tocar el piso.
 2. Tocá una mesa, o su botón, para acercarte.
-3. Arrastrá o tocá los objetos: la masa del péndulo, el émbolo, la llave de la bureta, la Luna.
-4. **Registrar medición** guarda en el mismo registro que la versión 2D.
+3. Arrastrá o tocá los objetos: el imán, los espejos, la llave del embudo, la comida de los peces.
+4. Una misión se cumple cuando el experimento da el resultado pedido. Queda marcada en ese equipo.
+5. **Registrar medición** guarda en el mismo registro que la versión 2D.
 
 Si tu equipo anda lento, usá la versión 2D: los resultados son los mismos.
+
+## Para hacer en casa
+
+Son experimentos con cosas comunes, paso a paso. Leé primero el recuadro **Cuidado**. Si hay que cortar algo, pedí ayuda a una persona adulta. Los experimentos del laboratorio virtual que no tienen guía casera no son para repetir en casa.
 
 ## Cuaderno científico
 

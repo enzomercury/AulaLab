@@ -18,7 +18,7 @@ Vincula los programas oficiales con lo que AulaLab ofrece. Fuente: [programas de
 - **Lo que propone el programa:** Cámara oscura, espejos y periscopios; descomposición de la luz y síntesis del color con materiales accesibles; sombras y penumbras; niveles de iluminación.
 - **Indicios de logro:** Mide ángulos respecto de la normal y formula la regularidad de la reflexión; Explica el color de un objeto a partir de la luz que recibe y refleja; Representa sombras con rayos rectos.
 - **Materiales de aula:** Linternas, celofán de colores, CD, espejos planos, cajas de cartón, papel vegetal, transportador.
-- **Simulaciones:** Reflexión en un espejo; Refracción y reflexión total; Sombras y penumbras; Mezclar luces de colores; ¿De qué color es un tomate con luz verde?; Fases de la Luna desde Uruguay.
+- **Simulaciones:** Reflexión en un espejo; ¿Qué espejo hace falta para verte entero?; Construir un periscopio; Laberinto de luz; Refracción y reflexión total; Cámara oscura; Un arcoíris con un prisma; Sombras y penumbras; Mezclar luces de colores; ¿De qué color es un tomate con luz verde?; Fases de la Luna desde Uruguay.
 - **Conceptos en la biblioteca:** Luz; Reflexión; Refracción; Color.
 - **Actividad posible:** Construir una cámara oscura con una caja, fotografiar lo que se ve y explicar con un diagrama de rayos por qué la imagen sale invertida.
 
@@ -38,7 +38,7 @@ Vincula los programas oficiales con lo que AulaLab ofrece. Fuente: [programas de
 - **Lo que propone el programa:** Reconocer instrumentos y magnitudes; exactitud y precisión; etiquetado comercial; recetas con unidades no convencionales; datos meteorológicos locales.
 - **Indicios de logro:** Elige el instrumento según alcance y resolución; Informa una medida con unidad e incertidumbre; Diferencia masa de peso.
 - **Materiales de aula:** Balanza, probeta, vasos graduados, termómetro, plastilina, objetos irregulares.
-- **Simulaciones:** Medir masa: elegir la balanza; Volumen por desplazamiento; Conservación de la masa; Masa no es peso.
+- **Simulaciones:** Medir masa: elegir la balanza; Medir con calibre y calcular volumen; Volumen por desplazamiento; Pluviómetro: ¿cuánto llovió?; Conservación de la masa; Masa no es peso.
 - **Conceptos en la biblioteca:** Masa; Volumen; Temperatura; Peso; Incertidumbre; Sistema Internacional de Unidades.
 - **Actividad posible:** Control ciudadano: medir el contenido neto de cinco productos y compararlo con la etiqueta, teniendo en cuenta la incertidumbre.
 
@@ -80,7 +80,7 @@ Vincula los programas oficiales con lo que AulaLab ofrece. Fuente: [programas de
 - **Lo que propone el programa:** Contextos: seguridad vial, rampas accesibles, caída de dos bolas, patinetas, poleas y mecanismos simples.
 - **Indicios de logro:** Describe un movimiento respecto de un sistema de referencia; Relaciona gráficas x(t) y v(t) con el movimiento; Predice el efecto de una fuerza neta.
 - **Materiales de aula:** Carritos, dinamómetros, cinta métrica, celular para filmar, bolas de distinta masa, tabla y libros.
-- **Simulaciones:** ¿Quién se mueve? Sistemas de referencia; Gráficas del movimiento; Fuerza, masa y aceleración; Caída con aire y sin aire; Rozamiento: quieto o en movimiento; Seguridad vial: distancia de detención; Rampa accesible: fuerza y trabajo; Masa no es peso.
+- **Simulaciones:** ¿Quién se mueve? Sistemas de referencia; Gráficas del movimiento; Fuerza, masa y aceleración; Caída con aire y sin aire; Rozamiento: quieto o en movimiento; Seguridad vial: distancia de detención; Rampa accesible: fuerza y trabajo; Poleas y aparejos; Masa no es peso.
 - **Conceptos en la biblioteca:** Velocidad; Aceleración; Fuerza; Leyes de Newton; Peso; Rozamiento; Sistema de referencia.
 - **Actividad posible:** Relevar las rampas del barrio (alto y largo), calcular su pendiente y redactar una carta al municipio con los datos.
 
@@ -106,7 +106,7 @@ Vincula los programas oficiales con lo que AulaLab ofrece. Fuente: [programas de
 - **Lo que propone el programa:** Trabajo en los niveles macroscópico, submicroscópico y representativo.
 - **Indicios de logro:** Elige un método de separación según las propiedades; Interpreta una curva de solubilidad; Lee una etiqueta y reconoce sus pictogramas.
 - **Materiales de aula:** Embudo, papel de filtro, erlenmeyer, marcadores, alcohol, sal, arena.
-- **Simulaciones:** Filtración: separar por tamaño; Destilación simple de agua salada; Cromatografía en papel; Solubilidad, temperatura y cristales; Concentración y dilución; Densidad: la huella de un material.
+- **Simulaciones:** Imantación: sacar el hierro de la arena; Tamización: separar granos por tamaño; ¿Tamiz o filtro?; Filtración: separar por tamaño; Decantación: separar por densidad; Destilación simple de agua salada; Cromatografía en papel; Solubilidad, temperatura y cristales; Concentración y dilución; Densidad: la huella de un material.
 - **Conceptos en la biblioteca:** Mezcla; Sustancia; Solubilidad; Concentración; Elemento químico.
 - **Actividad posible:** Planificar cómo separar arena, sal y limaduras de hierro, ejecutarlo y calcular cuánto se recuperó.
 
@@ -250,7 +250,7 @@ Vincula los programas oficiales con lo que AulaLab ofrece. Fuente: [programas de
 - **Lo que propone el programa:** Ángulo de lanzamiento y alcance; rozamiento en planos inclinados; aceleración según masa e inclinación; conservación de la cantidad de movimiento; torque; principio de Arquímedes.
 - **Indicios de logro:** Diseña el experimento eligiendo variables; Expresa resultados con incertidumbre; Fundamenta con diagramas de fuerzas.
 - **Materiales de aula:** Rampa, sensores o celular con análisis de video, dinamómetros, balanza, probeta.
-- **Simulaciones:** Gráficas del movimiento; Lanzamiento de proyectiles; Fuerza, masa y aceleración; Rozamiento: quieto o en movimiento; Choques y cantidad de movimiento; Seguridad vial: distancia de detención; Subibaja y palancas; Empuje: el principio de Arquímedes; Caída con aire y sin aire.
+- **Simulaciones:** Gráficas del movimiento; Lanzamiento de proyectiles; Movimiento circular: ¿hacia dónde va la fuerza?; Fuerza, masa y aceleración; Rozamiento: quieto o en movimiento; Choques y cantidad de movimiento; Seguridad vial: distancia de detención; Subibaja y palancas; Empuje: el principio de Arquímedes; Caída con aire y sin aire.
 - **Conceptos en la biblioteca:** Leyes de Newton; Cantidad de movimiento; Impulso; Torque; Empuje (Arquímedes); Rozamiento.
 - **Actividad posible:** Analizar en video un tiro libre: reconstruir la trayectoria y discutir cuánto influye el aire.
 

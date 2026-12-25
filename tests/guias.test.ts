@@ -7,6 +7,8 @@ const EXACTOS: Record<string, Vars[]> = {
   'construir-atomo': [{ p: 8, n: 8, e: 8 }, { p: 17, n: 18, e: 17 }, { p: 17, n: 20, e: 17 }, { p: 11, n: 12, e: 10 }, { p: 17, n: 18, e: 18 }],
   'movimiento-rectilineo': [{ a: 0 }, { a: 1 }], oersted: [{ I: 0 }],
   'fases-luna': [0, 7.5, 15, 22].map(d => ({ d })), 'duracion-dia': ['artigas', 'montevideo', 'quito', 'ushuaia'].map(c => ({ c, n: 172 })),
+  'laberinto-luz': [{ n: '1', a1: 153 }, { n: '2', a1: 126, a2: 129 }, { n: '3', a1: 143, a2: 159, a3: 179 }], pecera: [{ pe: 8, aire: true, com: 2 }], 'tamiz-o-filtro': [{ mu: 'arena', malla: 0.1 }], periscopio: [{ a1: 45, a2: 45 }], 'imagen-espejo': [{ H: 1.7, L: 0.85, b: 0.8 }],
+  decantacion: [{ sal: 80, Vb: 60 }], 'camara-oscura': [{ d: 25, L: 25 }], 'calibre-volumen': ['largo', 'ancho', 'alto'].map(dp => ({ dp, ab: 10 })), 'microscopio-optico': [{ ob: '4', z: 60 }, { ob: '10', z: 62 }, { ob: '40', z: 62 }],
   'panel-solar': [172, 355].flatMap(n => [0, 10, 20, 30, 40, 50, 60].map(b => ({ n, b }))),
 };
 /** Cada paso con comprobación automática tiene que poder cumplirse con los controles del experimento. */

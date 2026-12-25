@@ -2,7 +2,7 @@
 
 <!-- Archivo generado por scripts/generar-docs.ts. No editar a mano. -->
 
-**Disponibles: 67** (Química y materia: 26; Física: 35; Tierra, cielo y energía: 6). **Pendientes: 11.** Además hay una mesa de laboratorio libre y 6 estaciones en 3D.
+**Disponibles: 83** (Química y materia: 32; Física: 42; Biología: 3; Tierra, cielo y energía: 6). **Pendientes: 6.** Además hay una mesa de laboratorio libre y 13 estaciones en 3D.
 
 Todas las disponibles permiten cambiar variables, medir, registrar datos, repetir y sacar conclusiones, y tienen tres modalidades: aprender, guiada y libre.
 
@@ -308,6 +308,76 @@ Todas las disponibles permiten cambiar variables, medir, registrar datos, repeti
 - **Límites:** Gases ideales; ΔH° constante en el intervalo. Muestra solo la composición final, no cuánto tarda en alcanzarse.
 - **Seguridad en el laboratorio real:** El NO₂ es muy tóxico por inhalación. Este experimento se realiza únicamente en simulación o con ampollas selladas comerciales.
 - **Fuentes:** [NIST Chemistry WebBook, SRD 69.](https://webbook.nist.gov/chemistry/) · [OpenStax. Química 2ed. Licencia CC BY.](https://openstax.org/details/books/qu%C3%ADmica-2ed) · [ANEP-DGES. Programa de Química, 3.º EMS. Revisión 2026.](https://www.dges.edu.uy/sites/default/files/Planes_programas/2026/Quimica/EMS/EMS%20Qu%C3%ADmica%203er%20A%C3%B1o.pdf)
+
+### Medir con calibre y calcular volumen
+
+`calibre-volumen` · 7.º · vinculada al programa
+
+- **Pregunta:** ¿Cambia mucho el volumen calculado si medís con regla o con calibre?
+- **Variables:** Cuerpo; ¿Qué medís?; ¿Qué medís?; Instrumento; Separación de las puntas (0 a 60 mm); Marcar la línea que coincide.
+- **Mide:** Lectura (mm); Estado; Volumen con este instrumento (cm³); Incertidumbre ± (cm³).
+- **Modelo:** prisma: V = a·b·c ;  cilindro: V = π·d²·h/4 ;  esfera: V = π·d³/6 ;  ΔV/V = suma de Δx/x.
+- **Límites:** Los cuerpos se suponen perfectos: sin bordes gastados ni deformaciones. Se toma como incertidumbre media división del instrumento. En un taller se agregan otras, como la presión de las puntas. Las medidas son de objetos típicos, no de una norma.
+- **Fuentes:** [Oficina Internacional de Pesas y Medidas (BIPM). El Sistema Internacional de Unidades, 9.ª ed.](https://www.bipm.org/en/publications/si-brochure) · [OpenStax. Física universitaria (vols. 1 a 3). Licencia CC BY.](https://openstax.org/details/books/f%C3%ADsica-universitaria-volumen-1) · [ANEP-DGES. Programa de Ciencias Físico-Químicas, 7.º EBI. Revisión 2026.](https://www.dges.edu.uy/sites/default/files/Planes_programas/2026/Cs-fisico-quimicas/EBI%20Ciencias%20F%C3%ADsico-Qu%C3%ADmicas%207%C2%BA.pdf)
+
+### Decantación: separar por densidad
+
+`decantacion` · 9.º · vinculada al programa · también en 3D
+
+- **Pregunta:** ¿En qué momento hay que cerrar la llave para quedarse solo con el agua?
+- **Variables:** Se mezcla con agua; Agua (40 a 120 mL); Otro líquido (20 a 100 mL); Volumen que dejás salir (0 a 220 mL).
+- **Mide:** Fases; Agua recogida (mL); Otro líquido recogido (mL); Agua en lo recogido (%).
+- **Modelo:** fracción separada = 1 − e^(−t/τ) ;  sale primero la fase más densa.
+- **Límites:** Los tiempos de reposo son ilustrativos: dependen de cuánto se agitó, la temperatura y las cantidades. Se supone que la llave se abre despacio, sin remolinos que mezclen las fases. No queda líquido pegado al vidrio.
+- **Seguridad en el laboratorio real:** Trabajá con agua y aceite. Si agitás el embudo cerrado, abrí la llave cada tanto para liberar presión. No tires aceite por la pileta: juntalo en una botella.
+- **Fuentes:** [OpenStax. Química 2ed. Licencia CC BY.](https://openstax.org/details/books/qu%C3%ADmica-2ed) · Rumble, J. (ed.). CRC Handbook of Chemistry and Physics. CRC Press. · [ANEP-DGES. Programa de Química, 9.º EBI. Revisión 2026.](https://www.dges.edu.uy/sites/default/files/Planes_programas/2026/Quimica/EBI/EBI%20Qu%C3%ADmica%209%C2%BA%20A%C3%B1o.pdf)
+
+### Tamización: separar granos por tamaño
+
+`tamizacion` · 9.º · vinculada al programa · también en 3D
+
+- **Pregunta:** ¿Con qué tamiz separarías el palo de la yerba?
+- **Variables:** Mezcla; Malla; Masa de la mezcla (50 a 500 g).
+- **Mide:** Quedó en el tamiz (g); Pasó (g); Arriba hay; Abajo hay.
+- **Modelo:** pasa si tamaño < malla ;  fracción que pasó = 1 − e^(−k·(1 − d/malla)²·t).
+- **Límites:** Cada componente se representa con un único tamaño; en la realidad hay una distribución. Tamaños y proporciones ilustrativos: cambian con la marca, la playa o la cosecha. La rapidez depende de cómo se agite y la malla puede taparse, algo que acá no se simula.
+- **Seguridad en el laboratorio real:** Trabajá sin levantar polvo y no lo respires. Lo que usaste en el laboratorio no se come ni se toma.
+- **Fuentes:** [OpenStax. Química 2ed. Licencia CC BY.](https://openstax.org/details/books/qu%C3%ADmica-2ed) · [ANEP-DGES. Programa de Química, 9.º EBI. Revisión 2026.](https://www.dges.edu.uy/sites/default/files/Planes_programas/2026/Quimica/EBI/EBI%20Qu%C3%ADmica%209%C2%BA%20A%C3%B1o.pdf)
+
+### Imantación: sacar el hierro de la arena
+
+`imantacion` · 9.º · vinculada al programa · también en 3D
+
+- **Pregunta:** ¿Un imán levanta cualquier metal?
+- **Variables:** Tramo recorrido por el imán (0 a 100 %); Altura a la que pasás el imán (0.5 a 6 cm); Imán; Metal mezclado con arena; Masa de metal (5 a 30 g).
+- **Mide:** Metal en el imán (g); Metal que queda en la bandeja (g); Metal recuperado (%).
+- **Modelo:** fracción que sube = 1 / (1 + (altura/alcance)⁴).
+- **Límites:** La curva de captura es ilustrativa: depende del imán y del tamaño de las limaduras. Se supone que la mezcla está extendida en una capa fina y que no sube arena enganchada. El aluminio y el cobre sienten efectos magnéticos muy débiles, que acá no se consideran.
+- **Seguridad en el laboratorio real:** Envolvé el imán en una bolsita: así las limaduras se desprenden al sacarlo. No soples ni te toques los ojos. Los imanes de neodimio pellizcan y no se pueden tragar.
+- **Fuentes:** [OpenStax. Física universitaria (vols. 1 a 3). Licencia CC BY.](https://openstax.org/details/books/f%C3%ADsica-universitaria-volumen-1) · [OpenStax. Química 2ed. Licencia CC BY.](https://openstax.org/details/books/qu%C3%ADmica-2ed) · [ANEP-DGES. Programa de Química, 9.º EBI. Revisión 2026.](https://www.dges.edu.uy/sites/default/files/Planes_programas/2026/Quimica/EBI/EBI%20Qu%C3%ADmica%209%C2%BA%20A%C3%B1o.pdf)
+
+### ¿Tamiz o filtro?
+
+`tamiz-o-filtro` · 9.º · vinculada al programa
+
+- **Pregunta:** Los dos dejan pasar lo chico y frenan lo grande. ¿Cuándo sirve cada uno?
+- **Variables:** Muestra; Malla del tamiz (0.1 a 4 mm).
+- **Mide:** Con el tamiz; Con el papel de filtro; Separa.
+- **Modelo:** queda arriba si tamaño > abertura ;  papel de filtro: 0,0025 mm.
+- **Límites:** Cada sólido tiene un único tamaño y la separación es todo o nada. No se muestra cuánto demora cada método ni que el papel se tapa. Las aberturas y los granos están ampliados: a escala, los poros del papel no se verían.
+- **Fuentes:** [OpenStax. Química 2ed. Licencia CC BY.](https://openstax.org/details/books/qu%C3%ADmica-2ed) · [ANEP-DGES. Programa de Química, 9.º EBI. Revisión 2026.](https://www.dges.edu.uy/sites/default/files/Planes_programas/2026/Quimica/EBI/EBI%20Qu%C3%ADmica%209%C2%BA%20A%C3%B1o.pdf)
+
+### Pluviómetro: ¿cuánto llovió?
+
+`pluviometro` · 7.º, 8.º · complementaria
+
+- **Pregunta:** Si usás un recipiente más ancho, ¿medís más lluvia?
+- **Variables:** Intensidad de la lluvia (2 a 30 mm/h); Recipiente; Ancho del tubo (4 a 16 cm); Ancho de la boca (8 a 20 cm); Superficie del techo (10 a 100 m²).
+- **Mide:** Altura del agua en el tubo (mm); Volumen juntado (mL); Lluvia caída (mm); Agua sobre el techo (L).
+- **Modelo:** lluvia = volumen ÷ área de la boca ;  altura = lluvia · (boca ÷ tubo)².
+- **Límites:** La lluvia cae pareja, vertical y sin viento. No se simulan la evaporación ni las salpicaduras. El recipiente mide 20 cm: si se llena, el agua que sigue cayendo se pierde.
+- **Seguridad en el laboratorio real:** Si armás uno en casa, no dejes agua quieta: vaciala todos los días para no criar mosquitos. No salgas a medir con tormenta eléctrica.
+- **Fuentes:** [OpenStax. Física universitaria (vols. 1 a 3). Licencia CC BY.](https://openstax.org/details/books/f%C3%ADsica-universitaria-volumen-1)
 
 ## Física
 
@@ -703,6 +773,126 @@ Todas las disponibles permiten cambiar variables, medir, registrar datos, repeti
 - **Límites:** Un único modo de vibración y régimen estacionario (después de los primeros segundos). F₀ = 1 N; el dibujo limita la amplitud a la pantalla.
 - **Fuentes:** [OpenStax. Física universitaria (vols. 1 a 3). Licencia CC BY.](https://openstax.org/details/books/f%C3%ADsica-universitaria-volumen-1) · [ANEP-DGES. Programa de Física, 3.º EMS (Ciencias y Tecnología). Revisión 2026.](https://www.dges.edu.uy/sites/default/files/Planes_programas/2026/Fisica/EMS/EMS%20CT%20F%C3%ADsica%20%28t_p%29%203%C2%BA.pdf)
 
+### ¿Qué espejo hace falta para verte entero?
+
+`imagen-espejo` · 7.º, 1.º EMS · vinculada al programa
+
+- **Pregunta:** Si te alejás del espejo, ¿ves una parte mayor de tu cuerpo?
+- **Variables:** Distancia al espejo (0.5 a 3 m); Largo del espejo (0.3 a 1.8 m); Altura del borde de abajo (0 a 1.3 m); Altura de la persona (1.4 a 1.9 m).
+- **Mide:** De la imagen al espejo (m); Entre la persona y su imagen (m); Parte del cuerpo que se ve (%).
+- **Modelo:** distancia de la imagen = distancia al espejo ;  punto de reflexión = (altura del punto + altura de los ojos) / 2.
+- **Límites:** Espejo plano, vertical y frente a la persona, que está de pie. Se supone que los ojos están 10 cm por debajo de la coronilla. Se analiza de perfil: no se tiene en cuenta el ancho del espejo.
+- **Fuentes:** [OpenStax. Física universitaria (vols. 1 a 3). Licencia CC BY.](https://openstax.org/details/books/f%C3%ADsica-universitaria-volumen-1) · [ANEP-DGES. Programa de Ciencias Físico-Químicas, 7.º EBI. Revisión 2026.](https://www.dges.edu.uy/sites/default/files/Planes_programas/2026/Cs-fisico-quimicas/EBI%20Ciencias%20F%C3%ADsico-Qu%C3%ADmicas%207%C2%BA.pdf)
+
+### Construir un periscopio
+
+`periscopio` · 7.º · vinculada al programa
+
+- **Pregunta:** ¿Cómo tienen que estar los espejos para ver por encima de un muro?
+- **Variables:** Ángulo del espejo de arriba (25 a 65 °); Ángulo del espejo de abajo (25 a 65 °); Altura entre espejos (0.3 a 0.8 m).
+- **Mide:** Desvío dentro del tubo (°); Inclinación al salir (°); Corrimiento sobre el espejo de abajo (cm); Se ve.
+- **Modelo:** desvío en el tubo = 2·(α₁ − 45°) ;  dirección de salida = 2·(α₂ − α₁).
+- **Límites:** Se sigue un solo rayo, el que entra por el centro de la ventana. Espejos planos y sin pérdida de luz. El tubo tiene 16 cm de ancho.
+- **Seguridad en el laboratorio real:** Nunca mires al Sol con un periscopio ni con espejos. Pegá los bordes de los espejos con cinta para no cortarte.
+- **Fuentes:** [OpenStax. Física universitaria (vols. 1 a 3). Licencia CC BY.](https://openstax.org/details/books/f%C3%ADsica-universitaria-volumen-1) · [ANEP-DGES. Programa de Ciencias Físico-Químicas, 7.º EBI. Revisión 2026.](https://www.dges.edu.uy/sites/default/files/Planes_programas/2026/Cs-fisico-quimicas/EBI%20Ciencias%20F%C3%ADsico-Qu%C3%ADmicas%207%C2%BA.pdf)
+
+### Poleas y aparejos
+
+`poleas` · 9.º, 2.º EMS · vinculada al programa
+
+- **Pregunta:** ¿Se puede levantar una bolsa de 40 kg haciendo la cuarta parte de la fuerza? ¿A cambio de qué?
+- **Variables:** Montaje; Masa de la carga (1 a 40 kg); Altura que sube (0.1 a 1 m); Rendimiento de cada polea (80 a 100 %); Masa del bloque móvil (0 a 2 kg).
+- **Mide:** Fuerza que hacés (N); Peso de la carga (N); Cuerda que tirás (m); Trabajo que hacés (J); Trabajo sobre la carga (J); Rendimiento (%).
+- **Modelo:** F = P / (η + η² + … + ηⁿ) ;  cuerda = n·h ;  trabajo = F·cuerda.
+- **Límites:** La cuerda no se estira y su peso no se cuenta. La carga sube despacio, a velocidad constante. Todas las poleas pierden la misma proporción por rozamiento. La cuerda recogida se muestra en barras, no a escala en el dibujo.
+- **Seguridad en el laboratorio real:** No te pares debajo de una carga suspendida. En clase, trabajá con pocos kilos y cerca del piso.
+- **Fuentes:** [OpenStax. Física universitaria (vols. 1 a 3). Licencia CC BY.](https://openstax.org/details/books/f%C3%ADsica-universitaria-volumen-1) · [ANEP-DGES. Programa de Física, 9.º EBI. Revisión 2026.](https://www.dges.edu.uy/sites/default/files/Planes_programas/2026/Fisica/EBI/EBI%20F%C3%ADsica%209%C2%BA.pdf)
+
+### Movimiento circular: ¿hacia dónde va la fuerza?
+
+`movimiento-circular` · 2.º EMS · vinculada al programa
+
+- **Pregunta:** Si se corta la cuerda mientras el disco gira, ¿para dónde sale?
+- **Variables:** Masa del disco (0.05 a 0.5 kg); Radio (0.3 a 1.2 m); Vueltas por segundo (0.2 a 2 1/s); Cortar la cuerda al dar una vuelta.
+- **Mide:** Período (s); Rapidez (m/s); Aceleración (m/s²); Tensión de la cuerda (N); Trayectoria.
+- **Modelo:** v = 2π·r·f ;  a = v²/r ;  F = m·v²/r.
+- **Límites:** Mesa horizontal sin rozamiento, vista desde arriba. La cuerda no se estira ni tiene masa, y no se rompe aunque la fuerza sea grande. El disco se trata como un punto.
+- **Seguridad en el laboratorio real:** No hagas girar objetos duros atados a una cuerda cerca de otras personas.
+- **Fuentes:** [OpenStax. Física universitaria (vols. 1 a 3). Licencia CC BY.](https://openstax.org/details/books/f%C3%ADsica-universitaria-volumen-1) · [ANEP-DGES. Programa de Física, 2.º EMS (Ciencias y Tecnología). Revisión 2026.](https://www.dges.edu.uy/sites/default/files/Planes_programas/2026/Fisica/EMS/EMS%20CT%20F%C3%ADsica%20%28t_p%29%202%C2%BA.pdf)
+
+### Cámara oscura
+
+`camara-oscura` · 7.º, 1.º EMS · vinculada al programa
+
+- **Pregunta:** ¿Por qué la imagen sale al revés?
+- **Variables:** Distancia de la vela (20 a 200 cm); Largo de la caja (10 a 40 cm); Diámetro del agujero (0.5 a 5 mm); Altura de la vela (5 a 20 cm).
+- **Mide:** Altura de la imagen (cm); Mancha de cada punto (mm); Brillo relativo (%); Orientación.
+- **Modelo:** altura imagen / altura objeto = largo de la caja / distancia ;  mancha = agujero·(1 + largo/distancia).
+- **Límites:** Modelo de rayos: con agujeros de menos de 0,5 mm la difracción también borronea la imagen, y no se calcula. El brillo es relativo: 100 % corresponde a un agujero de 5 mm en una caja de 10 cm.
+- **Seguridad en el laboratorio real:** No la apuntes al Sol para mirar por ella.
+- **Fuentes:** [OpenStax. Física universitaria (vols. 1 a 3). Licencia CC BY.](https://openstax.org/details/books/f%C3%ADsica-universitaria-volumen-1) · [ANEP-DGES. Programa de Ciencias Físico-Químicas, 7.º EBI. Revisión 2026.](https://www.dges.edu.uy/sites/default/files/Planes_programas/2026/Cs-fisico-quimicas/EBI%20Ciencias%20F%C3%ADsico-Qu%C3%ADmicas%207%C2%BA.pdf)
+
+### Un arcoíris con un prisma
+
+`prisma` · 7.º, 1.º EMS · vinculada al programa
+
+- **Pregunta:** ¿El prisma pinta la luz o los colores ya estaban?
+- **Variables:** Ángulo de incidencia (30 a 80 °); Luz; Prisma de.
+- **Mide:** Desviación media (°); Desviación del rojo (°); Desviación del violeta (°); Separación rojo–violeta (°); En la pantalla.
+- **Modelo:** sen i = n·sen r ;  desviación = i + e − 60°.
+- **Límites:** Prisma de 60° y un único rayo fino. En el dibujo la separación entre colores está ampliada 4 veces; las lecturas dan el ángulo real. Se dibujan seis colores, pero el espectro es continuo.
+- **Fuentes:** [OpenStax. Física universitaria (vols. 1 a 3). Licencia CC BY.](https://openstax.org/details/books/f%C3%ADsica-universitaria-volumen-1) · [ANEP-DGES. Programa de Ciencias Físico-Químicas, 7.º EBI. Revisión 2026.](https://www.dges.edu.uy/sites/default/files/Planes_programas/2026/Cs-fisico-quimicas/EBI%20Ciencias%20F%C3%ADsico-Qu%C3%ADmicas%207%C2%BA.pdf)
+
+### Laberinto de luz
+
+`laberinto-luz` · 7.º, 1.º EMS · vinculada al programa · también en 3D
+
+- **Pregunta:** ¿Podés llevar el láser hasta el blanco girando los espejos?
+- **Variables:** Nivel; Giro del espejo 1 (0 a 179 °); Giro del espejo 2 (0 a 179 °); Giro del espejo 3 (0 a 179 °).
+- **Mide:** Resultado; Reflexiones; Incidencia en el espejo 1 (°); Camino de la luz (m).
+- **Modelo:** ángulo de incidencia = ángulo de reflexión, en cada espejo.
+- **Límites:** Espejos planos por las dos caras y sin pérdida de luz. Se dibuja un único rayo muy fino, visto desde arriba.
+- **Seguridad en el laboratorio real:** Con un láser real, nunca a la altura de los ojos. En clase alcanza con una linterna y una ranura de cartón.
+- **Fuentes:** [OpenStax. Física universitaria (vols. 1 a 3). Licencia CC BY.](https://openstax.org/details/books/f%C3%ADsica-universitaria-volumen-1) · [ANEP-DGES. Programa de Ciencias Físico-Químicas, 7.º EBI. Revisión 2026.](https://www.dges.edu.uy/sites/default/files/Planes_programas/2026/Cs-fisico-quimicas/EBI%20Ciencias%20F%C3%ADsico-Qu%C3%ADmicas%207%C2%BA.pdf)
+
+## Biología
+
+### La pecera: un equilibrio delicado
+
+`pecera` · 7.º, 8.º, 9.º · complementaria · también en 3D
+
+- **Pregunta:** ¿Por qué a la madrugada los peces suben a boquear a la superficie?
+- **Variables:** Peces (0 a 12); Plantas (0 a 10); Horas de luz por día (0 a 24 h); Temperatura del agua (18 a 32 °C); Comida (pizcas por día) (0 a 8); Aireador encendido.
+- **Mide:** Oxígeno disuelto (mg/L); Máximo a esa temperatura (mg/L); Momento; Estado.
+- **Modelo:** dO/dt = k·(saturación − O) + (fotosíntesis − respiración)/V ;  saturación = 468/(31,6 + T).
+- **Límites:** Pecera de 100 L, peces de unos 5 g y plantas iguales entre sí. Los consumos son valores típicos redondeados. La saturación usa una fórmula aproximada para agua dulce a nivel del mar. Solo se sigue el oxígeno. En un acuario real también importan el amoníaco, los nitritos y el pH. Los umbrales (5 y 3 mg/L) son orientativos: cambian según la especie.
+- **Seguridad en el laboratorio real:** Los animales no son material descartable. Un acuario real exige agua sin cloro, filtro y cuidado diario. No sueltes peces ni plantas de acuario en arroyos.
+- **Fuentes:** [OpenStax. Biology 2e. Licencia CC BY (en inglés).](https://openstax.org/details/books/biology-2e) · Rumble, J. (ed.). CRC Handbook of Chemistry and Physics. CRC Press.
+
+### Contar burbujas: la fotosíntesis de la elodea
+
+`fotosintesis` · 8.º, 9.º, 1.º EMS · complementaria · también en 3D
+
+- **Pregunta:** ¿Qué necesita una planta para largar más burbujas?
+- **Variables:** Distancia de la lámpara (10 a 100 cm); Color de la luz; Bicarbonato en el agua (0 a 2 g/L); Temperatura (5 a 45 °C).
+- **Mide:** Burbujas contadas; Ritmo (burbujas/min).
+- **Modelo:** ritmo = máx · I/(I + K) · CO₂/(CO₂ + K′) · f(T) ;  I ∝ 1/distancia².
+- **Límites:** Constantes ilustrativas: el conteo real cambia mucho entre una ramita y otra. Se supone que todas las burbujas son iguales y de oxígeno; las reales traen también otros gases. La lámpara no calienta el agua. La temperatura actúa como una campana simple centrada en 28 °C.
+- **Seguridad en el laboratorio real:** Lámpara lejos del agua. No tires elodea en cursos de agua: puede invadirlos.
+- **Fuentes:** [OpenStax. Biology 2e. Licencia CC BY (en inglés).](https://openstax.org/details/books/biology-2e)
+
+### Enfocar y medir con el microscopio
+
+`microscopio-optico` · 7.º, 8.º, 9.º · complementaria · también en 3D
+
+- **Pregunta:** ¿Cómo se mide algo que no se ve a simple vista?
+- **Variables:** Preparado; Objetivo; Tornillo de enfoque (0 a 100 µm); Diafragma (luz) (5 a 100 %).
+- **Mide:** Aumento total (×); Ancho del campo visual (mm); Nitidez (%); Células a lo ancho; Imagen.
+- **Modelo:** aumento = ocular × objetivo ;  campo = 18 mm / objetivo ;  tamaño = campo / células a lo ancho.
+- **Límites:** Las células se dibujan esquemáticas y de tamaño parejo; las reales varían bastante. La nitidez sigue una curva simplificada alrededor del punto de enfoque. Se supone un ocular con índice de campo de 18 mm, que es habitual en equipos escolares.
+- **Seguridad en el laboratorio real:** Con el objetivo de 40× usá solo el tornillo micrométrico, para no romper el preparado. No compartas hisopos ni muestras de la boca.
+- **Fuentes:** [OpenStax. Biology 2e. Licencia CC BY (en inglés).](https://openstax.org/details/books/biology-2e)
+
 ## Tierra, cielo y energía
 
 ### Fases de la Luna desde Uruguay
@@ -777,12 +967,7 @@ No aparecen como disponibles en la aplicación.
 
 | Tema | Grados | Estado | Nota |
 |---|---|---|---|
-| Espejos y formación de imágenes; periscopio | 7.º | pendiente | Mencionado en CFQ 7.º. Requiere un trazador de rayos con dos espejos móviles. |
-| Volumen de cuerpos regulares con calibre | 7.º | pendiente | La medición por desplazamiento ya está disponible. |
 | Convección en líquidos | 8.º, 3.º EMS | pendiente | Necesita un modelo de fluido 2D verificable. |
-| Poleas y aparejos | 9.º | pendiente | Mencionado en Física 9.º entre los mecanismos simples. |
-| Decantación y tamización | 9.º | pendiente | Completa la serie de separación de fases. |
-| Movimiento circular | 2.º EMS | pendiente | Contenido de Leyes de Newton, 2.º EMS. |
 | Geometría molecular en 3D | 2.º EMS | pendiente | Requiere un visor tridimensional liviano y accesible. |
 | Modelos de sustancias orgánicas | 1.º EMS, 3.º EMS | pendiente | Química del carbono (1.º EMS) y biomoléculas (3.º EMS). |
 | Calorimetría de reacción y ley de Hess | 3.º EMS | pendiente | Transformaciones energéticas, Química 3.º EMS. |
