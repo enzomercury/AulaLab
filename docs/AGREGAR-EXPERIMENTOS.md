@@ -1,0 +1,51 @@
+# Cómo agregar un experimento
+
+1. Elegí el módulo de `src/lab/exps/` y exportá un objeto `Experimento`. Todo lo exportado entra solo al catálogo.
+2. Agregá al menos una prueba del modelo en `tests/modelos.test.ts`, con un valor calculado aparte o publicado.
+3. Vinculalo en `src/content/curriculo.ts` (`exps` del núcleo).
+4. Corré las comprobaciones:
+
+```bash
+npm test
+```
+
+```bash
+npm run catalogo
+```
+
+## Ejemplo mínimo
+
+```tsx
+import { Escenario, Pantalla } from '../piezas';
+import { distintos, lectura, type Experimento } from '../tipos';
+import { N } from './util';
+
+export const ohmSimple: Experimento = {
+  id: 'ohm-simple', titulo: 'Corriente en un resistor', area: 'fisica', grados: ['E1'],
+  caracter: 'programa', tema: 'Circuitos', pregunta: '¿Qué pasa si duplicás la tensión?',
+  conceptos: ['La corriente es **proporcional** a la tensión si R no cambia.'],
+  instrumentos: ['multimetro', 'fuente'],
+  modelo: 'I = V / R', limites: ['Resistor óhmico a temperatura constante.'], fuentes: ['openstax-fisica'],
+  controles: [N('V', 'Tensión', 0, 12, 0.5, 6, 'V'), N('R', 'Resistencia', 10, 100, 10, 50, 'Ω')],
+  calc: v => ({ I: v.V / v.R * 1000 }),
+  lecturas: [{ k: 'I', l: 'Corriente', u: 'mA', res: 0.1, ruido: 0.3 }],
+  grafico: { x: 'V', y: 'I', recta: true },
+  Escena: ({ c }) => <Escenario titulo="Circuito"><Pantalla x={270} y={120} valor={lectura(c.I, 0.1)} u="mA" /></Escenario>,
+  guia: [{ t: 'Registrá 4 tensiones.', ok: distintos('V', 4) }, { t: '¿Qué representa la pendiente?' }],
+  reto: { q: 'Si R se duplica, la corriente…', ops: ['se duplica', 'baja a la mitad'], ok: 1, porque: 'I = V / R.' },
+};
+```
+
+## Reglas
+
+- `calc` es **pura**: mismos valores, mismo resultado. Sin azar ni estado. El ruido de medición lo pone el motor con `ruido`.
+- `limites` es obligatorio: decí qué simplifica el modelo.
+- `tiempo` se agrega si el fenómeno evoluciona. Cambiar un control reinicia el reloj; con `continuo: true`, o una lista de controles, no lo reinicia.
+- Si algo se arrastra con `Arrastre`, tiene que existir un control equivalente.
+- Ningún dato puede depender solo del color.
+- Cada paso con `ok` tiene que poder cumplirse: `tests/guias.test.ts` lo comprueba.
+- **Química:** solo reacciones de los programas o de fuentes escolares reconocidas. Sin cantidades ni procedimientos trasladables a casa si hay riesgo, y con `seguridad` completa.
+
+## Versión 3D
+
+Sumá el identificador en `src/lab3d/ids.ts` y una función en `src/lab3d/estaciones.ts`. Recibe variables y resultados: no repitas ninguna fórmula ahí. Agregá su prueba en `e2e/laboratorio3d.spec.ts`.

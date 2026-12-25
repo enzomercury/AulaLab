@@ -1,0 +1,58 @@
+# Puesta en marcha
+
+Sin configurar nada, el sitio funciona en modo demostración. Para usarlo con un grupo hacen falta los pasos 1 a 4. Todo entra en planes gratuitos: ver [COSTOS.md](COSTOS.md).
+
+## 1. Crear la base (Supabase)
+
+1. Creá una cuenta en [supabase.com](https://supabase.com) y un proyecto nuevo.
+2. Elegí una **región de la Unión Europea**: simplifica la transferencia internacional de datos (ver [PRIVACIDAD-NORMATIVA.md](PRIVACIDAD-NORMATIVA.md)).
+3. En **SQL Editor**, pegá y ejecutá en orden los archivos de `supabase/migrations/`. **No** ejecutes `supabase/shim`: es solo para pruebas.
+4. En **Project Settings → API**, copiá la URL y la clave pública (*anon* o *publishable*). Nunca uses la clave *service_role* en el sitio.
+
+## 2. Publicar el sitio (Cloudflare Pages)
+
+1. En [dash.cloudflare.com](https://dash.cloudflare.com), creá un proyecto de Pages conectado al repositorio.
+2. Comando de compilación: `npm run build`. Carpeta de salida: `dist`. Variable `NODE_VERSION`: `22`.
+3. Agregá `VITE_SUPABASE_URL` y `VITE_SUPABASE_ANON_KEY` con los valores del paso anterior.
+4. Publicá. Si las variables cambian, hay que volver a compilar.
+
+## 3. Correo y direcciones
+
+1. En Supabase, **Authentication → URL Configuration**, poné la dirección del sitio y agregá `https://TU-SITIO/clave` como redirección.
+2. Dejá activada la confirmación de correo.
+3. Configurá un **SMTP propio**: el correo incluido admite muy pocos envíos por hora y no alcanza para inscribir un grupo.
+
+## 4. Primera administración
+
+1. Registrate en el sitio como docente y confirmá el correo.
+2. En **SQL Editor**, ejecutá con tu correo:
+
+```sql
+select private.promote_admin('tu-correo@ejemplo.uy');
+```
+
+3. Entrá en **Administración**, completá la persona responsable y verificá a las docentes.
+4. El registro de estudiantes queda **cerrado** hasta que confirmes los requisitos de privacidad.
+
+## Antes de usarlo con un grupo
+
+- [ ] Probá el recorrido completo con dos cuentas tuyas: aula, código, entrega con archivo, corrección.
+- [ ] Desde la cuenta estudiante, comprobá que no se ven otras aulas.
+- [ ] Probá «Olvidé mi contraseña».
+- [ ] Probalo en una computadora de Ceibal y en la red del liceo.
+
+## Mantenimiento
+
+- **Pausa:** el plan gratuito suspende el proyecto tras una semana sin actividad. Se reactiva desde el panel.
+- **Respaldos:** el plan gratuito no ofrece restauración propia. Hacé una copia periódica con `pg_dump` y guardala cifrada.
+- **Cambios de base:** siempre en un archivo de migración nuevo.
+
+## Trabajo local
+
+```bash
+npm install
+```
+
+```bash
+npm run dev
+```

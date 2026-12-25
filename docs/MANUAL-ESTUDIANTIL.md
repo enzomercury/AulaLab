@@ -30,6 +30,17 @@ Mezclás reactivos en dos vasos y seguís masa, temperatura, pH y conductividad.
 
 **Importante:** nada de lo que hacés acá es una receta para tu casa. Los experimentos reales se hacen en el laboratorio, con tu docente.
 
+## Laboratorio 3D
+
+Una sala que recorrés en primera persona, con seis estaciones: péndulo, empuje, titulación, circuito, gas y fases de la Luna.
+
+1. Arrastrá para mirar. Caminá con W A S D, con las flechas de la pantalla o tocando el piso.
+2. Tocá una mesa, o su botón, para acercarte.
+3. Arrastrá o tocá los objetos: la masa del péndulo, el émbolo, la llave de la bureta, la Luna.
+4. **Registrar medición** guarda en el mismo registro que la versión 2D.
+
+Si tu equipo anda lento, usá la versión 2D: los resultados son los mismos.
+
 ## Cuaderno científico
 
 Es personal: nadie más lo ve. Sirve también para prácticas reales, porque podés crear un registro en blanco con tus propias columnas. Se imprime o se guarda como PDF.

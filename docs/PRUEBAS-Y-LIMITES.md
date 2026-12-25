@@ -1,0 +1,40 @@
+# Pruebas, límites y mejoras
+
+Última corrida: 25 de diciembre de 2026.
+
+## Qué se probó
+
+| Conjunto | Resultado | Qué cubre |
+|---|---|---|
+| Modelos, guías, mesa y permisos (`npm test`) | 144 de 144 | Resultados contra valores calculados aparte o publicados; que cada paso guiado se pueda cumplir; quién lee y escribe cada dato |
+| Navegador (`npm run e2e`) | 21 de 21 | Los 67 experimentos, la mesa, el buscador, la sala 3D, el circuito docente–estudiante–corrección, foros y administración |
+| PostgreSQL 16 (`scripts/probar-postgres.sh`) | Correcto | Migraciones completas, altas y aislamiento básico entre cuentas |
+
+También se revisaron pantallas en computadora y teléfono, y que no haya desplazamiento horizontal desde 360 px.
+
+## Qué no se probó
+
+- **Un proyecto real de Supabase.** No se creó ninguno. Los permisos se probaron con el mismo SQL, pero el correo, la recuperación de contraseña y la subida de archivos hay que probarlos al configurarlo.
+- **Equipos de Ceibal y celulares físicos.** Se usó Chromium y emulación.
+- **Firefox y Safari.**
+- **Lectores de pantalla con personas usuarias.** Hay etiquetas, foco visible y alternativas a cada arrastre, pero falta esa evaluación.
+- **Uso simultáneo** de un grupo completo.
+- **Revisión pedagógica y científica externa** de la matriz, los textos y los modelos.
+
+## Límites conocidos
+
+- Los modelos simplifican. Cada experimento muestra sus límites; una simulación no reemplaza el trabajo experimental.
+- La sala 3D tiene seis estaciones y se usa en pantalla. No funciona con visores de realidad virtual.
+- La mesa libre solo admite combinaciones validadas; el resto se bloquea a propósito.
+- La demostración guarda en un solo navegador: no comunica dos dispositivos.
+- Sin conexión funciona el laboratorio 2D ya visitado; las aulas necesitan internet.
+- No hay videollamadas, mensajería privada ni notificaciones por correo.
+- La autorización de las familias se declara, no se verifica.
+
+## Mejoras sugeridas
+
+1. Prueba piloto con un grupo y ajustes según lo que cueste usar.
+2. Revisión de la matriz en sala docente.
+3. Completar los experimentos pendientes del catálogo.
+4. Más estaciones 3D y, si hay equipos, modo para visores.
+5. Importar cuestionarios y copiar aulas de un año a otro.

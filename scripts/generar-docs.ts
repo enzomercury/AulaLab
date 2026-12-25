@@ -1,0 +1,18 @@
+/** Genera docs/MATRIZ-CURRICULAR.md y docs/CATALOGO-SIMULACIONES.md desde el código. Uso: npm run catalogo */
+import { writeFileSync } from 'node:fs';
+import { CONCEPTOS } from '../src/content/conceptos';
+import { CURRICULO } from '../src/content/curriculo';
+import { FUENTES, INDICE_OFICIAL } from '../src/content/fuentes';
+import { CATALOGO, PENDIENTES, porId } from '../src/lab/catalogo';
+import { NOMBRE_AREA, NOMBRE_GRADO } from '../src/lab/tipos';
+import { EN_3D } from '../src/lab3d/ids';
+const fuente = (id: string) => { const f = FUENTES[id]; return f.u ? `[${f.t}](${f.u.replace(/ /g, '%20').replace(/\(/g, '%28').replace(/\)/g, '%29')})` : f.t; }, con = (id: string) => CONCEPTOS.find(c => c.id === id)?.n ?? id;
+const aviso = '<!-- Archivo generado por scripts/generar-docs.ts. No editar a mano. -->\n\n';
+let m = `# Matriz curricular\n\n${aviso}Vincula los programas oficiales con lo que AulaLab ofrece. Fuente: [programas de asignatura de la DGES](${INDICE_OFICIAL}), revisión 2026.\n\n**Cómo leerla.** «Contenidos» y «Lo que propone el programa» resumen el texto oficial. «Indicios de logro», «Materiales» y «Actividad» son propuesta de AulaLab: la revisión 2026 no incluye criterios de logro cerrados.\n\n`;
+for (const p of CURRICULO) { m += `## ${NOMBRE_GRADO[p.grado]}: ${p.asignatura}\n\n- **Carga horaria:** ${p.horas}\n- **Eje:** ${p.eje}\n- **Fuente:** ${fuente(p.fuente)}\n\n`; for (const n of p.nucleos) m += `### ${n.n}\n\n- **Contenidos:** ${n.contenidos.join('; ')}.\n- **Lo que propone el programa:** ${n.programa}\n- **Indicios de logro:** ${n.logros.join('; ')}.\n- **Materiales de aula:** ${n.materiales}\n- **Simulaciones:** ${n.exps.map(e => porId(e)!.titulo).join('; ') || 'todavía ninguna'}.\n- **Conceptos en la biblioteca:** ${n.conceptos.map(con).join('; ') || '—'}.\n- **Actividad posible:** ${n.actividad}\n\n`; }
+writeFileSync('docs/MATRIZ-CURRICULAR.md', m);
+const cuenta = (a: string) => CATALOGO.filter(e => e.area === a).length;
+let c = `# Catálogo de simulaciones\n\n${aviso}**Disponibles: ${CATALOGO.length}** (${Object.entries(NOMBRE_AREA).map(([k, l]) => `${l}: ${cuenta(k)}`).join('; ')}). **Pendientes: ${PENDIENTES.length}.** Además hay una mesa de laboratorio libre y ${EN_3D.length} estaciones en 3D.\n\nTodas las disponibles permiten cambiar variables, medir, registrar datos, repetir y sacar conclusiones, y tienen tres modalidades: aprender, guiada y libre.\n\n`;
+for (const [k, l] of Object.entries(NOMBRE_AREA)) { c += `## ${l}\n\n`; for (const e of CATALOGO.filter(x => x.area === k)) c += `### ${e.titulo}\n\n\`${e.id}\` · ${e.grados.map(g => NOMBRE_GRADO[g]).join(', ')} · ${e.caracter === 'programa' ? 'vinculada al programa' : 'complementaria'}${EN_3D.includes(e.id) ? ' · también en 3D' : ''}\n\n- **Pregunta:** ${e.pregunta}\n- **Variables:** ${e.controles.map(q => q.l + (q.t === 'num' ? ` (${q.min} a ${q.max}${q.u ? ' ' + q.u : ''})` : '')).join('; ')}.\n- **Mide:** ${e.lecturas.map(q => q.l + (q.u ? ` (${q.u})` : '')).join('; ')}.\n- **Modelo:** ${e.modelo}.\n- **Límites:** ${e.limites.join(' ')}\n${e.seguridad ? `- **Seguridad en el laboratorio real:** ${e.seguridad}\n` : ''}- **Fuentes:** ${e.fuentes.map(fuente).join(' · ')}\n\n`; }
+c += `## Pendientes\n\nNo aparecen como disponibles en la aplicación.\n\n| Tema | Grados | Estado | Nota |\n|---|---|---|---|\n${PENDIENTES.map(p => `| ${p.titulo} | ${p.grados.map(g => NOMBRE_GRADO[g]).join(', ')} | ${p.estado} | ${p.nota} |`).join('\n')}\n`;
+writeFileSync('docs/CATALOGO-SIMULACIONES.md', c); console.log(`${CURRICULO.length} programas, ${CATALOGO.length} simulaciones`);

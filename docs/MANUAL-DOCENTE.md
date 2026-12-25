@@ -50,6 +50,8 @@ AulaLab no promedia ni mide tiempos de conexión: esos números no equivalen a a
 - Siempre que se pueda, combiná con la práctica real. La simulación ayuda a prepararla, repetirla o hacer lo que no es seguro en el liceo.
 - Las mediciones traen variación a propósito: comparen resultados entre equipos.
 
+- En el **laboratorio 3D** podés proyectar la sala y pedir predicciones antes de mover cada objeto. Para trabajo individual en equipos modestos conviene la versión 2D.
+
 ## Al cerrar el año
 
 1. Exportá las calificaciones.

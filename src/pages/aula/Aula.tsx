@@ -1,3 +1,4 @@
+import { useEffect } from 'react';
 import { Navigate, NavLink, useParams } from 'react-router-dom';
 import { NOMBRE_GRADO } from '../../lab/tipos';
 import { api } from '../../lib/api';
@@ -14,6 +15,7 @@ const TABS: [string, string, boolean?][] = [['novedades', 'Novedades'], ['materi
 export default function Aula() {
   const { id, tab = 'novedades', sub } = useParams(), { perfil } = useSesion();
   const d = useDatos(async () => { const b = await api(), eq = { course_id: id }, [c, u, m] = await Promise.all([b.leer<Curso>('courses', { eq: { id } }), b.leer<Unidad>('units', { eq, orden: 'position' }), b.leer<Miembro>('course_members', { eq })]); const p = m.length ? await b.leer<Perfil>('profiles', { in: { id: m.map(x => x.user_id) } }) : []; return { c: c[0], u, m, p: Object.fromEntries(p.map(x => [x.id, x])) }; }, [id]);
+  useEffect(() => { document.querySelector('.pestanas .active')?.scrollIntoView({ block: 'nearest', inline: 'center' }); }, [tab, !d.datos]); // eslint-disable-line
   useTitulo(d.datos?.c ? `${d.datos.c.title}: ${TABS.find(t => t[0] === tab)?.[1] ?? ''}` : 'Aula');
   if (d.cargando && !d.datos) return <Cargando />; if (d.error) return <p className="aviso mal">{d.error.includes('uuid') ? 'Esa aula no existe.' : d.error}</p>; if (!d.datos?.c) return <Vacio>Esa aula no existe o no formás parte de ella.</Vacio>;
   const { c, u, m, p } = d.datos, doc = perfil!.role !== 'student' && m.some(x => x.user_id === perfil!.id && x.role === 'teacher'), props: PropsAula = { curso: c, soyDocente: doc, yo: perfil!, unidades: u, miembros: m, perfiles: p, recargar: d.recargar, sub }, t = TABS.find(x => x[0] === tab);
