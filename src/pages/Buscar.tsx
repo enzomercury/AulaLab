@@ -2,6 +2,7 @@ import { useMemo, useState } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
 import { CONCEPTOS } from '../content/conceptos';
 import { CURRICULO } from '../content/curriculo';
+import { rutaFicha } from '../content/recursos';
 import { ELEMENTOS } from '../content/elementos';
 import { FUENTES } from '../content/fuentes';
 import { INSTRUMENTOS } from '../content/instrumentos';
@@ -25,6 +26,7 @@ const FIJOS: Item[] = [
   ...INSTRUMENTOS.map(i => ({ tipo: 'Instrumento', t: i.n, d: i.fn, u: '/biblioteca/instrumentos/' + i.id, a: 'general', g: [], f: '', x: i.d + i.car })),
   ...SUSTANCIAS.map(s => ({ tipo: 'Sustancia', t: s.n, d: `${s.f}. ${s.uso}`, u: '/biblioteca/sustancias/' + s.id, a: 'quimica', g: [], f: 'pubchem', x: s.f + ' ' + s.tipo })),
   ...ELEMENTOS.map(e => ({ tipo: 'Elemento', t: `${e.n} (${e.s})`, d: `Z = ${e.z}, masa atómica ${e.m}.`, u: '/tabla-periodica?z=' + e.z, a: 'quimica', g: [], f: 'iupac', x: e.s })),
+  ...CURRICULO.flatMap(p => p.nucleos.flatMap(n => n.contenidos.map(c => ({ tipo: 'Ficha de estudio', t: `${c} (${NOMBRE_GRADO[p.grado]})`, d: `${p.asignatura}. ${n.n}.`, u: rutaFicha(p, n, c), a: p.id.startsWith('qui') ? 'quimica' : p.id.startsWith('fis') ? 'fisica' : 'general', g: [p.grado], f: p.fuente, x: 'ficha lectura actividad' })))),
   ...CURRICULO.flatMap(p => p.nucleos.map(n => ({ tipo: 'Contenido del programa', t: `${n.n} (${NOMBRE_GRADO[p.grado]})`, d: n.contenidos.join(', ') + '.', u: '/programas/' + p.id, a: p.id.startsWith('qui') ? 'quimica' : p.id.startsWith('fis') ? 'fisica' : 'general', g: [p.grado], f: p.fuente, x: p.asignatura }))),
 ];
 export function buscar(items: Item[], q: string) {

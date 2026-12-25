@@ -40,4 +40,10 @@ export const FUENTES: Record<string, Fuente> = {
   nasa: { t: 'NASA. Planetary Fact Sheet.', u: 'https://nssdc.gsfc.nasa.gov/planetary/factsheet/' },
   ipcc: { t: 'IPCC (2021). Sexto Informe de Evaluación, Grupo de Trabajo I.', u: 'https://www.ipcc.ch/report/ar6/wg1/' },
   pveducation: { t: 'Honsberg, C. y Bowden, S. PVEducation: masa de aire e irradiancia.', u: 'https://www.pveducation.org' },
+  nase: { t: 'Ros, R. y García, B. (eds.) (2017). 14 pasos hacia el Universo (2.ª ed.). NASE / Unión Astronómica Internacional.', u: 'https://zenodo.org/records/8106460', n: 'CC BY 4.0' },
+  'uy-practicas': { t: 'Britos, R., Moreno, G. y Otte, A. Prácticas contextualizadas de Química. Uruguay Educa, ANEP.', u: 'https://uruguayeduca.anep.edu.uy/recursos/educacion-media-superior/practicas-contextualizadas-de-quimica', n: 'CC BY-NC-SA 4.0' },
+  'uy-espejos': { t: 'Franco, García, Gatto, Mendieta y Pedreira. Espejos: módulo de aprendizaje. Uruguay Educa, ANEP.', u: 'https://uruguayeduca.anep.edu.uy/recursos/educacion-media-basica/espejos-modulo-de-aprendizaje', n: 'CC BY-NC-SA 4.0' },
+  'uy-dulce': { t: 'Núñez López y Froz Romero. Dulce o truco (disolución). Uruguay Educa, ANEP.', u: 'https://uruguayeduca.anep.edu.uy/recursos/educacion-media-superior/dulce-o-truco', n: 'CC BY-NC-SA 4.0' },
+  'uy-normas': { t: 'Espantoso. No explotes el laboratorio: primero las normas. Uruguay Educa, ANEP.', u: 'https://uruguayeduca.anep.edu.uy/recursos/educacion-media-superior/no-explotes-el-laboratorio-primero-las-normas', n: 'CC BY-NC-SA 4.0' },
+  'uy-distancias': { t: 'Calero y del Valle. Distancias en el Universo. Uruguay Educa, ANEP.', u: 'https://uruguayeduca.anep.edu.uy/recursos/educacion-media-superior/distancias-en-el-universo', n: 'CC BY-NC-SA 4.0' },
 };
