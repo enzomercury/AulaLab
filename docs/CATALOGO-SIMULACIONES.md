@@ -2,7 +2,7 @@
 
 <!-- Archivo generado por scripts/generar-docs.ts. No editar a mano. -->
 
-**Disponibles: 83** (Química y materia: 32; Física: 42; Biología: 3; Tierra, cielo y energía: 6). **Pendientes: 6.** Además hay una mesa de laboratorio libre y 13 estaciones en 3D.
+**Disponibles: 93** (Química y materia: 36; Física: 44; Biología: 6; Tierra, cielo y energía: 7). Además hay una mesa de laboratorio libre y 14 estaciones en 3D.
 
 Todas las disponibles permiten cambiar variables, medir, registrar datos, repetir y sacar conclusiones, y tienen tres modalidades: aprender, guiada y libre.
 
@@ -187,9 +187,9 @@ Todas las disponibles permiten cambiar variables, medir, registrar datos, repeti
 
 - **Pregunta:** ¿Cómo averiguar la concentración de un ácido agregando gotas de una base?
 - **Variables:** Muestra; Concentración desconocida; NaOH agregado (0 a 50 mL).
-- **Mide:** pH.
+- **Mide:** pH; Color.
 - **Modelo:** [H⁺] + [Na⁺] = [OH⁻] + [A⁻]  (balance de cargas, resuelto numéricamente).
-- **Límites:** 25 °C, actividades iguales a concentraciones. Ácido acético: pKa = 4,76. Mezcla instantánea.
+- **Límites:** 25 °C, actividades iguales a concentraciones. Ácido acético: pKa = 4,76. Una gota se toma como 0,05 mL. La mancha rosada que aparece donde cae la base es un dibujo orientativo: el pH y el color del resto suponen que ya se agitó.
 - **Seguridad en el laboratorio real:** El hidróxido de sodio es corrosivo: lentes de seguridad siempre. La bureta se llena por debajo de la altura de los ojos.
 - **Fuentes:** [OpenStax. Química 2ed. Licencia CC BY.](https://openstax.org/details/books/qu%C3%ADmica-2ed) · Rumble, J. (ed.). CRC Handbook of Chemistry and Physics. CRC Press. · [ANEP-DGES. Programa de Química, 3.º EMS. Revisión 2026.](https://www.dges.edu.uy/sites/default/files/Planes_programas/2026/Quimica/EMS/EMS%20Qu%C3%ADmica%203er%20A%C3%B1o.pdf)
 
@@ -378,6 +378,52 @@ Todas las disponibles permiten cambiar variables, medir, registrar datos, repeti
 - **Límites:** La lluvia cae pareja, vertical y sin viento. No se simulan la evaporación ni las salpicaduras. El recipiente mide 20 cm: si se llena, el agua que sigue cayendo se pierde.
 - **Seguridad en el laboratorio real:** Si armás uno en casa, no dejes agua quieta: vaciala todos los días para no criar mosquitos. No salgas a medir con tormenta eléctrica.
 - **Fuentes:** [OpenStax. Física universitaria (vols. 1 a 3). Licencia CC BY.](https://openstax.org/details/books/f%C3%ADsica-universitaria-volumen-1)
+
+### Geometría molecular en 3D
+
+`geometria-molecular` · 2.º EMS · vinculada al programa
+
+- **Pregunta:** El CO₂ y el agua tienen tres átomos. ¿Por qué una es recta y la otra angular?
+- **Variables:** Molécula; Girar (-180 a 180 °); Inclinar (-90 a 90 °); Mostrar los pares libres.
+- **Mide:** Átomos unidos al central; Pares libres del central; Geometría electrónica; Geometría molecular; Ángulo de enlace (°); Momento dipolar (D); Molécula.
+- **Modelo:** cos θ = (u·v) / (|u|·|v|), con u y v las direcciones de los enlaces.
+- **Límites:** Los ángulos y momentos dipolares son valores medidos y tabulados; no los calcula el programa. Los átomos y las distancias no están a escala. Se dibujan enlaces como varillas, sin distinguir simples de dobles. El modelo RPECV falla con muchos compuestos de metales de transición.
+- **Fuentes:** Rumble, J. (ed.). CRC Handbook of Chemistry and Physics. CRC Press. · [OpenStax. Química 2ed. Licencia CC BY.](https://openstax.org/details/books/qu%C3%ADmica-2ed) · [ANEP-DGES. Programa de Química, 2.º EMS. Revisión 2026.](https://www.dges.edu.uy/sites/default/files/Planes_programas/2026/Quimica/EMS/EMS%20Qu%C3%ADmica%202do%20A%C3%B1o.pdf)
+
+### Armar moléculas de carbono
+
+`quimica-carbono` · 1.º EMS, 3.º EMS · vinculada al programa
+
+- **Pregunta:** ¿Cómo cambia una sustancia si le agregás un carbono o le cambiás un grupo?
+- **Variables:** Familia; Átomos de carbono (1 a 6); Mostrar los hidrógenos.
+- **Mide:** Nombre; Fórmula molecular; Masa molar (g/mol); Punto de ebullición (°C); Estado a 25 °C.
+- **Modelo:** alcanos CₙH₂ₙ₊₂ ;  alquenos CₙH₂ₙ ;  alquinos CₙH₂ₙ₋₂ ;  alcoholes CₙH₂ₙ₊₂O ;  ácidos CₙH₂ₙO₂.
+- **Límites:** Solo cadenas sin ramificar, con el grupo o el enlace múltiple en el primer carbono. El dibujo es plano; en la realidad cada carbono saturado es tetraédrico. Los puntos de ebullición son valores tabulados a presión normal. El etino, en rigor, sublima.
+- **Seguridad en el laboratorio real:** El metanol es muy tóxico y casi todos estos compuestos son inflamables. Acá se estudian solo con modelos.
+- **Fuentes:** Rumble, J. (ed.). CRC Handbook of Chemistry and Physics. CRC Press. · [NIST Chemistry WebBook, SRD 69.](https://webbook.nist.gov/chemistry/) · [ANEP-DGES. Programa de Química, 1.º EMS. Revisión 2026.](https://www.dges.edu.uy/sites/default/files/Planes_programas/2026/Quimica/EMS/EMS%20Qu%C3%ADmica%201er%20A%C3%B1o.pdf)
+
+### Biomoléculas: unir y separar piezas
+
+`biomoleculas` · 3.º EMS · vinculada al programa
+
+- **Pregunta:** ¿Qué tienen en común armar una proteína, una grasa y el almidón?
+- **Variables:** Qué armás; Unidades (1 a 8); Ácidos grasos (1 a 3).
+- **Mide:** Qué se formó; Fórmula; Masa molar de las piezas sueltas (g/mol); Masa molar de lo unido (g/mol); Moléculas de agua liberadas; Tipo de enlace.
+- **Modelo:** cadena de n unidades: M = n·M(unidad) − (n − 1)·M(H₂O) ;  grasa: M = M(glicerol) + n·M(ácido) − n·M(H₂O).
+- **Límites:** Las cadenas reales son enormes: una de almidón tiene cientos o miles de glucosas, y una proteína combina veinte aminoácidos distintos. Se muestra una sola proteína posible, hecha solo de glicina, y un solo ácido graso. En los seres vivos estas uniones necesitan enzimas y energía; no ocurren solas. No incluye los ácidos nucleicos.
+- **Fuentes:** [OpenStax. Biology 2e. Licencia CC BY (en inglés).](https://openstax.org/details/books/biology-2e) · [PubChem, National Library of Medicine (EE. UU.).](https://pubchem.ncbi.nlm.nih.gov) · [ANEP-DGES. Programa de Química, 3.º EMS. Revisión 2026.](https://www.dges.edu.uy/sites/default/files/Planes_programas/2026/Quimica/EMS/EMS%20Qu%C3%ADmica%203er%20A%C3%B1o.pdf)
+
+### Calorimetría y ley de Hess
+
+`ley-hess` · 3.º EMS · vinculada al programa
+
+- **Pregunta:** ¿Se libera la misma energía si la reacción ocurre en un paso o en dos?
+- **Variables:** Reacción; Hidróxido de sodio (1 a 4 g); Volumen total de líquido (100 a 250 mL); Recipiente.
+- **Mide:** Cantidad de NaOH (mol); Temperatura (°C); Aumento de temperatura (°C); Calor que recibió el agua (kJ); ΔH medida (kJ/mol).
+- **Modelo:** q = m·c·ΔT ;  ΔH = −q/n ;  ΔH₃ = ΔH₁ + ΔH₂.
+- **Límites:** La mezcla se trata como agua: 1,00 g/mL y 4,18 J/(g·K). El ácido está siempre en exceso y a la misma temperatura inicial, 20 °C. Se usa −57 kJ/mol para la neutralización; a dilución infinita es −55,8. El resultado cambia algo con la concentración. La pérdida al ambiente es proporcional a la diferencia de temperatura.
+- **Seguridad en el laboratorio real:** El hidróxido de sodio y el ácido clorhídrico son corrosivos. En el laboratorio los maneja el docente, con lentes, guantes y túnica. No lo intentes en casa.
+- **Fuentes:** Rumble, J. (ed.). CRC Handbook of Chemistry and Physics. CRC Press. · [OpenStax. Química 2ed. Licencia CC BY.](https://openstax.org/details/books/qu%C3%ADmica-2ed) · [ANEP-DGES. Programa de Química, 3.º EMS. Revisión 2026.](https://www.dges.edu.uy/sites/default/files/Planes_programas/2026/Quimica/EMS/EMS%20Qu%C3%ADmica%203er%20A%C3%B1o.pdf)
 
 ## Física
 
@@ -855,6 +901,29 @@ Todas las disponibles permiten cambiar variables, medir, registrar datos, repeti
 - **Seguridad en el laboratorio real:** Con un láser real, nunca a la altura de los ojos. En clase alcanza con una linterna y una ranura de cartón.
 - **Fuentes:** [OpenStax. Física universitaria (vols. 1 a 3). Licencia CC BY.](https://openstax.org/details/books/f%C3%ADsica-universitaria-volumen-1) · [ANEP-DGES. Programa de Ciencias Físico-Químicas, 7.º EBI. Revisión 2026.](https://www.dges.edu.uy/sites/default/files/Planes_programas/2026/Cs-fisico-quimicas/EBI%20Ciencias%20F%C3%ADsico-Qu%C3%ADmicas%207%C2%BA.pdf)
 
+### Convección: el líquido que se mueve solo
+
+`conveccion-liquidos` · 8.º, 3.º EMS · vinculada al programa
+
+- **Pregunta:** ¿Por qué una olla se calienta desde abajo y no desde arriba?
+- **Variables:** Líquido; Se calienta desde; Diferencia de temperatura (1 a 20 °C); Profundidad del líquido (2 a 30 mm).
+- **Mide:** El líquido; Velocidad máxima (mm/s); Calor que atraviesa (W/m²); Veces más que por conducción; Número de Rayleigh.
+- **Modelo:** Ra = g·α·ΔT·d³/(ν·κ) ;  hay convección si Ra > 1708 ;  flujo = Nu·k·ΔT/d.
+- **Límites:** Se dibuja un solo par de rollos regulares y ya formados. Con Ra grande el movimiento real es desordenado, y la velocidad calculada es una estimación. El flujo de calor usa una correlación experimental (Hollands y otros, 1976), pensada para capas horizontales extensas, no para una olla. Las propiedades de cada líquido se toman fijas, a 25 °C. Las del aceite varían según el tipo. Los colores muestran la temperatura aproximada.
+- **Seguridad en el laboratorio real:** Con agua caliente podés quemarte: hacelo con tu docente y agua tibia. No calientes aceite.
+- **Fuentes:** [OpenStax. Física universitaria (vols. 1 a 3). Licencia CC BY.](https://openstax.org/details/books/f%C3%ADsica-universitaria-volumen-1) · Rumble, J. (ed.). CRC Handbook of Chemistry and Physics. CRC Press. · Hollands, K. G. T., Unny, T. E., Raithby, G. D. y Konicek, L. (1976). Free convective heat transfer across inclined air layers. Journal of Heat Transfer, 98(2), 189-193. · [ANEP-DGES. Programa de Ciencias Físico-Químicas, 8.º EBI. Revisión 2026.](https://www.dges.edu.uy/sites/default/files/Planes_programas/2026/Cs-fisico-quimicas/EBI%20Ciencias%20F%C3%ADsico-Qu%C3%ADmicas%208%C2%BA.pdf)
+
+### Fuerza de Lorentz: desviar un electrón
+
+`fuerza-lorentz` · 3.º EMS · vinculada al programa
+
+- **Pregunta:** ¿Un campo magnético puede frenar a un electrón?
+- **Variables:** Partícula; Rapidez inicial (2 a 20 Mm/s); Campo magnético (+ sale, − entra) (-3 a 3 mT); Campo eléctrico (+ hacia arriba) (-20 a 20 kV/m).
+- **Mide:** Trayectoria; Radio de giro (cm); Tiempo de una vuelta (ns); Rapidez (Mm/s); Fuerza magnética (fN); Fuerza eléctrica (fN); Desvío (cm).
+- **Modelo:** F = q·(E + v×B) ;  r = m·v/(|q|·B) ;  T = 2π·m/(|q|·B) ;  sigue derecho si v = E/B.
+- **Límites:** Campos uniformes dentro de la región y nulos afuera; se ignoran los bordes. No relativista: hasta 20 millones de m/s el error es menor que 0,3 %. En el vacío y sin gravedad, que acá es despreciable. Se ignora la energía que irradia una carga acelerada.
+- **Fuentes:** [OpenStax. Física universitaria (vols. 1 a 3). Licencia CC BY.](https://openstax.org/details/books/f%C3%ADsica-universitaria-volumen-1) · Rumble, J. (ed.). CRC Handbook of Chemistry and Physics. CRC Press. · [ANEP-DGES. Programa de Física, 3.º EMS (Ciencias y Tecnología). Revisión 2026.](https://www.dges.edu.uy/sites/default/files/Planes_programas/2026/Fisica/EMS/EMS%20CT%20F%C3%ADsica%20%28t_p%29%203%C2%BA.pdf)
+
 ## Biología
 
 ### La pecera: un equilibrio delicado
@@ -892,6 +961,42 @@ Todas las disponibles permiten cambiar variables, medir, registrar datos, repeti
 - **Límites:** Las células se dibujan esquemáticas y de tamaño parejo; las reales varían bastante. La nitidez sigue una curva simplificada alrededor del punto de enfoque. Se supone un ocular con índice de campo de 18 mm, que es habitual en equipos escolares.
 - **Seguridad en el laboratorio real:** Con el objetivo de 40× usá solo el tornillo micrométrico, para no romper el preparado. No compartas hisopos ni muestras de la boca.
 - **Fuentes:** [OpenStax. Biology 2e. Licencia CC BY (en inglés).](https://openstax.org/details/books/biology-2e)
+
+### El terrario: alimentar una araña
+
+`terrario` · 7.º, 8.º, 9.º · complementaria · también en 3D
+
+- **Pregunta:** ¿Cada cuánto come una araña pollito?
+- **Variables:** Un grillo cada (2 a 30 días); Temperatura del terrario (15 a 32 °C).
+- **Mide:** Masa de la araña (g); Estado; Grillos que comió; Grillos que no quiso; Grillos por semana que necesita; Los que necesitaría un mamífero igual.
+- **Modelo:** gasto = 0,5 · 973 µW · M^0,856 · 2^((T−25)/10) ;  masa nueva = masa − gasto + 80 % del grillo.
+- **Límites:** Araña adulta de 10 g, quieta casi todo el tiempo. El consumo real cambia con la especie, la muda y la actividad. Se supone que rechaza el alimento al pasar los 11,5 g: es un valor elegido para el modelo. No se simulan la muda, el agua ni la humedad. Un animal real los necesita. El grillo aporta 0,4 g; su valor energético es un promedio.
+- **Seguridad en el laboratorio real:** No captures ni toques arañas. La mayoría no es peligrosa, pero en Uruguay hay especies que sí, como la araña de los rincones. Si te pica una, consultá enseguida a un centro de salud.
+- **Fuentes:** [Lighton, J. R. B., Brownell, P. H., Joos, B. y Turner, R. J. (2001). Low metabolic rate in scorpions. Journal of Experimental Biology, 204, 607-613. El ajuste para arañas sale de Piñanez Espejo y otros (2025), Ecology.](https://doi.org/10.1002/ecy.70231) · [OpenStax. Biology 2e. Licencia CC BY (en inglés).](https://openstax.org/details/books/biology-2e)
+
+### Ósmosis: la papa que se ablanda
+
+`osmosis-papa` · 8.º, 9.º, 1.º EMS · complementaria
+
+- **Pregunta:** ¿Por qué una papa en agua salada pierde peso?
+- **Variables:** Sal en el agua (0 a 60 g/L); Grosor del bastón (5 a 12 mm).
+- **Mide:** Masa inicial (g); Masa ahora (g); Cambio de masa (%); El agua; Textura.
+- **Modelo:** en equilibrio: masa/masa inicial = 0,2 + 0,8 · c(adentro)/c(afuera), hasta +12 % ;  se acerca con τ ∝ grosor².
+- **Límites:** Se toma 0,30 osmol/L dentro de la papa: cambia según la variedad y la frescura. El tope de +12 % representa la resistencia de la pared celular; es un valor típico. No tiene en cuenta que algo de sal también entra.
+- **Seguridad en el laboratorio real:** No comas la papa después del experimento.
+- **Fuentes:** [OpenStax. Biology 2e. Licencia CC BY (en inglés).](https://openstax.org/details/books/biology-2e)
+
+### El pulso y el ejercicio
+
+`pulso-ejercicio` · 8.º, 9.º, 1.º EMS · complementaria
+
+- **Pregunta:** ¿Cuánto tarda el corazón en volver a la calma?
+- **Variables:** Actividad durante 4 minutos; Edad (12 a 60 años); Persona entrenada.
+- **Mide:** Pulso (latidos/min); Latidos en 15 segundos; Máximo estimado para la edad (latidos/min); Momento.
+- **Modelo:** sube: P = Pᵣ + ΔP·(1 − e^(−t/40 s)) ;  recupera: P = Pᵣ + ΔP·e^(−t/τ) ;  P máximo ≈ 208 − 0,7·edad.
+- **Límites:** Es una persona promedio. El pulso real cambia mucho con cada persona, el descanso, el calor y los nervios. La recuperación real tiene una parte rápida y otra lenta; acá se usa una sola. No sirve para evaluar la salud ni el estado físico de nadie.
+- **Seguridad en el laboratorio real:** Si lo hacen en clase, cada uno mide su propio pulso y decide si lo comparte. Quien tenga una indicación médica no hace el ejercicio. Si hay mareo o dolor, parar y avisar.
+- **Fuentes:** Tanaka, H., Monahan, K. D. y Seals, D. R. (2001). Age-predicted maximal heart rate revisited. Journal of the American College of Cardiology, 37(1), 153-156. · [OpenStax. Biology 2e. Licencia CC BY (en inglés).](https://openstax.org/details/books/biology-2e)
 
 ## Tierra, cielo y energía
 
@@ -961,15 +1066,14 @@ Todas las disponibles permiten cambiar variables, medir, registrar datos, repeti
 - **Límites:** Cp = 0,42 constante y densidad del aire 1,225 kg/m³. Viento uniforme en todo el círculo de las palas. Potencia nominal calculada para 12 m/s.
 - **Fuentes:** [OpenStax. Física universitaria (vols. 1 a 3). Licencia CC BY.](https://openstax.org/details/books/f%C3%ADsica-universitaria-volumen-1) · [Ministerio de Industria, Energía y Minería. Balance Energético Nacional.](https://www.gub.uy/ministerio-industria-energia-mineria/) · [ANEP-DGES. Programa de Ciencias Físico-Químicas, 8.º EBI. Revisión 2026.](https://www.dges.edu.uy/sites/default/files/Planes_programas/2026/Cs-fisico-quimicas/EBI%20Ciencias%20F%C3%ADsico-Qu%C3%ADmicas%208%C2%BA.pdf)
 
-## Pendientes
+### Diagrama HR: la vida de una estrella
 
-No aparecen como disponibles en la aplicación.
+`diagrama-hr` · 1.º EMS · vinculada al programa
 
-| Tema | Grados | Estado | Nota |
-|---|---|---|---|
-| Convección en líquidos | 8.º, 3.º EMS | pendiente | Necesita un modelo de fluido 2D verificable. |
-| Geometría molecular en 3D | 2.º EMS | pendiente | Requiere un visor tridimensional liviano y accesible. |
-| Modelos de sustancias orgánicas | 1.º EMS, 3.º EMS | pendiente | Química del carbono (1.º EMS) y biomoléculas (3.º EMS). |
-| Calorimetría de reacción y ley de Hess | 3.º EMS | pendiente | Transformaciones energéticas, Química 3.º EMS. |
-| Fuerza de Lorentz | 3.º EMS | pendiente | Electromagnetismo, Física 3.º EMS. |
-| Diagrama HR y evolución estelar | 1.º EMS | pendiente | Astronomía, 1.º EMS. |
+- **Pregunta:** ¿Las estrellas más grandes viven más?
+- **Variables:** Masa de la estrella (0.5 a 25 soles); Etapa.
+- **Mide:** Es una; Temperatura superficial (K); Luminosidad (soles); Radio (soles); Color; Vida en la secuencia principal (millones de años).
+- **Modelo:** L = R²·(T/5772)⁴, en unidades solares ;  secuencia principal: L ≈ M^3,5 ;  vida ≈ 10 000 millones de años · M^−2,5.
+- **Límites:** Las relaciones entre masa, luminosidad y vida son aproximadas; una estrella real puede apartarse bastante. Las etapas de gigante y de enana blanca son posiciones típicas, no el recorrido completo. Los límites de 8 y 20 masas solares no son exactos: dependen de la composición y de cuánta masa pierde la estrella. El tamaño dibujado usa una escala comprimida.
+- **Fuentes:** [OpenStax. Astronomy 2e. Licencia CC BY (en inglés).](https://openstax.org/details/books/astronomy-2e) · [NASA. Planetary Fact Sheet.](https://nssdc.gsfc.nasa.gov/planetary/factsheet/) · [ANEP-DGES. Programa de Astronomía, 1.º EMS. Revisión 2026.](https://www.dges.edu.uy/sites/default/files/Planes_programas/2026/Astronomia/EMS%20Astronom%C3%ADa%201er%20a%C3%B1o.pdf)
+

@@ -6,8 +6,8 @@
 
 | Conjunto | Resultado | Qué cubre |
 |---|---|---|
-| Modelos, guías, mesa y permisos (`npm test`) | 200 de 200 | Resultados contra valores calculados aparte o publicados; que cada paso guiado se pueda cumplir; quién lee y escribe cada dato |
-| Navegador (`npm run e2e`) | 39 de 39 | Los 83 experimentos, los caseros, la mesa, el buscador, los laboratorios 3D con sus misiones y la palanca táctil, el circuito docente–estudiante–corrección, foros y administración |
+| Modelos, guías, mesa y permisos (`npm test`) | 227 de 227 | Resultados contra valores calculados aparte o publicados; que cada paso guiado se pueda cumplir; quién lee y escribe cada dato |
+| Navegador (`npm run e2e`) | 42 de 42 | Los 93 experimentos, los caseros, la mesa, el buscador, los laboratorios 3D con sus misiones y la palanca táctil, el circuito docente–estudiante–corrección, foros y administración |
 | PostgreSQL 16 (`scripts/probar-postgres.sh`) | Correcto | Migraciones completas, altas y aislamiento básico entre cuentas |
 
 También se revisaron pantallas en computadora y teléfono, y que no haya desplazamiento horizontal desde 360 px.
@@ -25,7 +25,7 @@ También se revisaron pantallas en computadora y teléfono, y que no haya despla
 ## Límites conocidos
 
 - Los modelos simplifican. Cada experimento muestra sus límites; una simulación no reemplaza el trabajo experimental.
-- Los laboratorios 3D suman 13 estaciones y se usan en pantalla. No funcionan con visores de realidad virtual.
+- Los laboratorios 3D suman 14 estaciones y se usan en pantalla. No funcionan con visores de realidad virtual.
 - La mesa libre solo admite combinaciones validadas; el resto se bloquea a propósito.
 - La demostración guarda en un solo navegador: no comunica dos dispositivos.
 - Sin conexión funciona el laboratorio 2D ya visitado; las aulas necesitan internet.
