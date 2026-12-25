@@ -51,7 +51,7 @@ export function crearMundo(lienzo: HTMLCanvasElement, av: Avisos, cual: IdSala) 
     if (!vivo || document.hidden) { ant = ahora; return; } const real = Math.max(0, ahora - ant) / 1000, dt = Math.min(0.06, real); ant = ahora;
     let dx = mando.x, dz = mando.z; for (const k of teclas) { const q = TEC[k]; if (q) { dx += q[0]; dz += q[1]; } } if (teclas.has('ArrowLeft')) yaw += dt * 1.6; if (teclas.has('ArrowRight')) yaw -= dt * 1.6; andar(dx * dt * 2.3, dz * dt * 2.3);
     if (viaje) { viaje.t = Math.min(1, viaje.t + dt * 1.4); const k = viaje.t * viaje.t * (3 - 2 * viaje.t); cam.position.lerpVectors(viaje.p0, viaje.p1, k); yaw = viaje.y0 + (viaje.y1 - viaje.y0) * k; pit = viaje.q0 + (viaje.q1 - viaje.q0) * k; if (viaje.t >= 1) viaje = null; }
-    cam.rotation.set(pit, yaw, 0); av.cuadro(dt); for (const s of est) { s.animar?.(dt); s.previo?.(r, e); } r.render(e, cam);
+    cam.rotation.set(pit, yaw, 0); av.cuadro(Math.min(1, real)); /* tiempo real: en equipos lentos el experimento no va en cámara lenta */ for (const s of est) { s.animar?.(dt); s.previo?.(r, e); } r.render(e, cam);
     // Equipos modestos: si sostiene menos de ~25 cuadros por segundo, baja resolución y después sombras.
     lento = real > 0.04 ? lento + 1 : Math.max(0, lento - 0.5); if (lento > 25) { lento = 0; if (razon > 0.8) { razon = Math.max(0.75, razon * 0.75); r.setPixelRatio(razon); medida(); } else if (r.shadowMap.enabled) { r.shadowMap.enabled = false; e.traverse(o => { const m = (o as T.Mesh).material as T.Material | undefined; if (m && 'needsUpdate' in m) m.needsUpdate = true; }); } }
   });

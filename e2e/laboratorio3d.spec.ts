@@ -8,7 +8,7 @@ const valor = (p: Page, n: string) => p.getByRole('slider', { name: n }).inputVa
 
 test('péndulo 3D: arrastrar cambia la amplitud, oscila y registra en el mismo cuaderno que el 2D', async ({ page: p }) => {
   const err = await abrir(p, 'pendulo'); await arrastrar(p, 'pendulo', 60, -30); expect(await valor(p, 'Amplitud')).toBeGreaterThan(10);
-  await p.getByRole('button', { name: 'Soltar' }).click(); await expect(p.getByRole('button', { name: 'Pausar' })).toBeVisible(); const a = await donde(p, 'pendulo'); await p.waitForTimeout(500); expect(Math.abs((await donde(p, 'pendulo')).x - a.x)).toBeGreaterThan(1);
+  await p.getByRole('button', { name: 'Soltar' }).click(); await expect(p.getByRole('button', { name: 'Pausar' })).toBeVisible(); const a = await donde(p, 'pendulo'); await expect.poll(async () => Math.abs((await donde(p, 'pendulo')).x - a.x), { intervals: [130] }).toBeGreaterThan(20);
   await p.getByRole('button', { name: 'Registrar medición' }).click(); await expect(p.getByText('Medición 1 registrada.')).toBeVisible(); await p.getByRole('link', { name: 'Ver tabla, gráfico y conclusiones' }).click(); await expect(p.locator('.datos tbody tr')).toHaveCount(1); expect(err).toEqual([]);
 });
 test('empuje 3D: sumergir el cuerpo reduce la lectura del dinamómetro', async ({ page: p }) => { const err = await abrir(p, 'empuje-arquimedes'); await arrastrar(p, 'empuje-arquimedes', 0, 40); expect(await valor(p, 'Parte sumergida')).toBeGreaterThan(30); expect(err).toEqual([]); });
