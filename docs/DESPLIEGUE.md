@@ -26,7 +26,11 @@ También funciona como proyecto de **Pages**: mismo comando de compilación y ca
 
 1. En Supabase, **Authentication → URL Configuration**, poné la dirección del sitio y agregá `https://TU-SITIO/clave` como redirección.
 2. Dejá activada la confirmación de correo.
-3. Configurá un **SMTP propio**: el correo incluido admite muy pocos envíos por hora y no alcanza para inscribir un grupo.
+3. Configurá un **SMTP propio** en **Authentication → SMTP**. Es imprescindible: el correo incluido solo escribe a integrantes del proyecto y envía dos mensajes por hora. Pasos con Brevo (plan gratuito de 300 correos por día):
+   - Agregá tu dominio y copiá en tu DNS los registros que indica (código, DKIM y DMARC), sin tocar los existentes.
+   - Creá un remitente de ese dominio y una clave SMTP. La clave se pega solo en Supabase.
+   - Si cambiás de proveedor, actualizá también la [política de privacidad](POLITICA-DE-PRIVACIDAD.md).
+4. Traducí las plantillas *Confirm sign up* y *Reset password* en **Authentication → Email Templates**, conservando `{{ .ConfirmationURL }}`.
 
 ## 4. Primera administración
 
