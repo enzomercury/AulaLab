@@ -121,6 +121,10 @@ input[type=range]::-webkit-slider-thumb { appearance: none; width: 20px; height:
 @media print { .cabezal, .pie, .franja, .no-imprimir, .fila:has(.boton) { display: none !important; } body { background: #fff; color: #000; } .panel { border: 0; padding: 0; } main { padding: 0; } }
 @media (forced-colors: active) { .marca, .boton, .chip { border: 1px solid; } }
 
+.compromiso { border: 1px solid var(--linea); border-radius: var(--radio); padding: 12px 16px 16px; display: grid; gap: 12px; } .compromiso legend { font-weight: 600; padding: 0 6px; }
+.carta { display: grid; gap: 13px; max-width: 760px; } .carta .firma { display: grid; grid-template-columns: 1fr 1fr; gap: 26px 28px; margin-top: 22px; } .carta .firma span { border-top: 1px solid currentColor; padding-top: 5px; font-size: .9rem; } .carta .linea { display: inline-block; min-width: 200px; border-bottom: 1px solid currentColor; }
+@page { margin: 16mm; } @media print { .carta { font-size: 10.5pt; line-height: 1.38; gap: 8px; max-width: none; } .carta h1 { font-size: 15pt; } .carta ul { margin: 0; } }
+
 /* Laboratorio 3D */
 .puerta { display: grid; gap: 4px; padding: 18px 20px; background: var(--papel); border: 1px solid var(--linea); border-left: 5px solid var(--cromato); border-radius: var(--radio); color: var(--tinta); text-decoration: none; } .puerta b { font-size: 1.2rem; font-stretch: 115%; } .puerta span { color: var(--tinta-2); } .puerta:hover { border-color: var(--sulfato); border-left-color: var(--cromato); }
 .lab3d-pag { display: grid; gap: 16px; } .lab3d { display: grid; grid-template-columns: minmax(0, 1fr); height: min(74vh, 760px); min-height: 460px; border: 1px solid var(--linea); border-radius: var(--radio); overflow: hidden; background: var(--papel); } .lab3d.con-panel { grid-template-columns: minmax(0, 1fr) 340px; } .lab3d:fullscreen { height: 100vh; border: 0; border-radius: 0; }

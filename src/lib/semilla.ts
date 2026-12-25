@@ -10,7 +10,7 @@ export const CUENTAS_DEMO = [
 export const CLAVE_DEMO = 'demo1234';
 
 export async function sembrar({ admin, alta, como }: Ctx) {
-  const meta = (n: string, r: string) => ({ display_name: n, requested_role: r, guardian_consent: 'true', privacy_version: '2026-12', center: 'Liceo de demostración' });
+  const meta = (n: string, r: string) => ({ display_name: n, requested_role: r, guardian_consent: 'true', privacy_version: '2026-12-2', center: 'Liceo de demostración' });
   const adm = await alta('admin@demo.uy', CLAVE_DEMO, meta('Administración de prueba', 'teacher'));
   await admin(`select private.promote_admin('admin@demo.uy'); update public.platform_settings set value='true' where key='student_registration_open'; update public.platform_settings set value='{"name":"Responsable de demostración","email":"responsable@demo.uy"}' where key='responsible'`);
   const doc = await alta('docente@demo.uy', CLAVE_DEMO, meta('Docente de prueba', 'teacher'));
@@ -20,7 +20,7 @@ export async function sembrar({ admin, alta, como }: Ctx) {
   const est2 = await alta('estudiante2@demo.uy', CLAVE_DEMO, meta('Segunda estudiante', 'student'));
   const dias = (n: number) => new Date(Date.now() + n * 864e5).toISOString();
   const r = await como(doc, async b => {
-    const c: string = await b.rpc('create_course', { p: { title: 'Ciencias Físico-Químicas 8.º', center: 'Liceo de demostración', grade: '8', group_name: '8.º 2', subject: 'cfq', school_year: new Date().getFullYear(), description: 'Aula de ejemplo con datos ficticios.' } });
+    const c: string = await b.rpc('create_course', { p: { title: 'Ciencias Físico-Químicas 8.º', center: 'Liceo de demostración', grade: '8', group_name: '8.º 2', subject: 'cfq', school_year: new Date().getFullYear(), description: 'Aula de ejemplo con datos ficticios.', commitment: true } });
     const u1 = await b.crear<Unidad>('units', { course_id: c, title: 'Materia y sus propiedades', description: 'Estados de agregación, modelo discontinuo, propiedades intensivas y extensivas.', position: 1 });
     const u2 = await b.crear<Unidad>('units', { course_id: c, title: 'Transferencia de energía', description: 'Calor, trabajo mecánico y ondas. Recursos energéticos.', position: 2 });
     await b.crear('announcements', { course_id: c, author_id: doc.id, body: '¡Bienvenidas y bienvenidos! Esta semana trabajamos **densidad**. Antes de la clase, pasen por la simulación en modo *Aprender*.' });

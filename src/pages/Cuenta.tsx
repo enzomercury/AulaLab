@@ -5,7 +5,7 @@ import { CLAVE_DEMO, CUENTAS_DEMO } from '../lib/semilla';
 import { useSesion } from '../lib/sesion';
 import type { Miembro, Entrega } from '../lib/tipos';
 import { Campo, Cargando, Confirmar, descargar, useAccion, useDatos, useTitulo } from '../ui';
-export const VERSION_PRIVACIDAD = '2026-12';
+export const VERSION_PRIVACIDAD = '2026-12-2';
 /** En computadoras compartidas los borradores no deben quedar para la persona siguiente. */
 const limpiarBorradores = () => { for (const k of Object.keys(localStorage)) if (k.startsWith('aulalab-exp-')) localStorage.removeItem(k); };
 const destino = (p: URLSearchParams) => { const v = p.get('volver') ?? '/aulas'; return /^\/(?![/\\])/.test(v) ? v : '/aulas'; };
@@ -26,12 +26,12 @@ export function Registro() {
   if (listo) return <div className="estrecho pila"><h1>Revisá tu correo</h1><p>Te enviamos un enlace a {d.mail} para confirmar la cuenta.</p></div>;
   return <div className="estrecho pila"><h1>Crear cuenta</h1><form className="formulario" onSubmit={e => { e.preventDefault(); x.correr(async () => { const r = await (await api()).registrar(d.mail, d.clave, { display_name: d.nombre.trim(), requested_role: d.rol, guardian_consent: String(est && d.adulto), privacy_version: VERSION_PRIVACIDAD, center: d.centro.trim() }); if (r.confirmar) return setL(true); s.activar(); await s.recargar(); nav(destino(p)); }); }}>
     <fieldset className="opciones"><legend>Soy</legend>{[['student', 'Estudiante'], ['teacher', 'Docente']].map(([k, l]) => <label key={k}><input type="radio" name="rol" value={k} checked={d.rol === k} onChange={pon('rol')} /><span>{l}</span></label>)}</fieldset>
-    {!abierto ? <p className="aviso alerta">{est ? 'El registro de estudiantes todavía no está habilitado. Se abre cuando la institución completa los requisitos de protección de datos. El laboratorio y la biblioteca funcionan sin cuenta.' : 'El registro docente está cerrado por ahora.'}</p> : <>
+    {!abierto ? <p className="aviso alerta">{est ? 'El registro de estudiantes todavía no está habilitado. Se abre cuando se completan los requisitos de protección de datos. El laboratorio y la biblioteca funcionan sin cuenta.' : 'El registro docente está cerrado por ahora.'}</p> : <>
       {!est && <p className="aviso">Tu cuenta quedará en espera hasta que la administración verifique que sos docente. Mientras tanto no podrás crear aulas.</p>}
       <Campo l="Nombre" ayuda="Es lo que ven las personas de tu aula. No pedimos cédula, fecha de nacimiento, teléfono ni foto.">{id => <input id={id} required minLength={2} maxLength={80} value={d.nombre} onChange={pon('nombre')} />}</Campo><Campo l="Centro educativo (opcional)">{id => <input id={id} maxLength={120} value={d.centro} onChange={pon('centro')} />}</Campo>
       <Campo l="Correo electrónico">{id => <input id={id} type="email" autoComplete="email" required value={d.mail} onChange={pon('mail')} />}</Campo><Campo l="Contraseña" ayuda="Diez caracteres o más. Una frase corta funciona bien.">{id => <input id={id} type="password" autoComplete="new-password" required minLength={10} value={d.clave} onChange={pon('clave')} />}</Campo>
-      {est && <label className="check"><input type="checkbox" required checked={d.adulto} onChange={pon('adulto')} /><span>Si soy menor de edad, mi madre, padre o tutor leyó la política de privacidad y autorizó que cree esta cuenta. El centro puede pedir el comprobante.</span></label>}
-      <label className="check"><input type="checkbox" required checked={d.ok} onChange={pon('ok')} /><span>Leí y acepto la <Link to="/privacidad" target="_blank">política de privacidad</Link>.</span></label>{x.avisos}<button className="boton" disabled={x.ocupado}>Crear cuenta</button></>}</form></div>;
+      {est && <label className="check"><input type="checkbox" required checked={d.adulto} onChange={pon('adulto')} /><span>Si soy menor de edad, mi madre, padre o tutor leyó la política de privacidad y autorizó que cree esta cuenta. Mi docente puede pedir el comprobante.</span></label>}
+      <label className="check"><input type="checkbox" required checked={d.ok} onChange={pon('ok')} /><span>Leí y acepto las <Link to="/condiciones" target="_blank">condiciones de uso</Link> y la <Link to="/privacidad" target="_blank">política de privacidad</Link>.</span></label>{x.avisos}<button className="boton" disabled={x.ocupado}>Crear cuenta</button></>}</form></div>;
 }
 export function Clave() {
   useTitulo('Nueva contraseña'); const x = useAccion(), [c, setC] = useState(''), { perfil } = useSesion();

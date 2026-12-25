@@ -5,7 +5,7 @@ Sin configurar nada, el sitio funciona en modo demostración. Para usarlo con un
 ## 1. Crear la base (Supabase)
 
 1. Creá una cuenta en [supabase.com](https://supabase.com) y un proyecto nuevo.
-2. Elegí una **región de la Unión Europea**: simplifica la transferencia internacional de datos (ver [PRIVACIDAD-NORMATIVA.md](PRIVACIDAD-NORMATIVA.md)).
+2. Elegí una **región de la Unión Europea** (la política de privacidad y la autorización dicen Irlanda: corregilas si usás otra): simplifica la transferencia internacional de datos (ver [PRIVACIDAD-NORMATIVA.md](PRIVACIDAD-NORMATIVA.md)).
 3. En **SQL Editor**, pegá y ejecutá en orden los archivos de `supabase/migrations/`. **No** ejecutes `supabase/shim`: es solo para pruebas.
 4. En **Project Settings → API**, copiá la URL y la clave pública (*anon* o *publishable*). Nunca uses la clave *service_role* en el sitio.
 

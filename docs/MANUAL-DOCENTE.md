@@ -7,8 +7,9 @@ Registrate como docente. La cuenta queda **en espera** hasta que la administraci
 ## Armar un aula
 
 1. **Aulas → Crear aula.** Indicá grado, grupo, asignatura, centro y año.
-2. En **Materiales**, creá las unidades. Con las flechas las reordenás cuando quieras.
-3. En **Integrantes** está el código. Compartilo con tu grupo y cerrá las inscripciones cuando ya se sumaron.
+2. Aceptá el **compromiso docente**: avisar a tu dirección y tener la autorización de las familias de estudiantes menores **antes** de compartir el código. Hay un [modelo para completar e imprimir](/autorizacion).
+3. En **Materiales**, creá las unidades. Con las flechas las reordenás cuando quieras.
+4. En **Integrantes** está el código. Compartilo con tu grupo y cerrá las inscripciones cuando ya se sumaron.
 
 ## Materiales
 

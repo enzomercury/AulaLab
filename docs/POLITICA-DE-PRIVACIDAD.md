@@ -1,12 +1,12 @@
 # Política de privacidad
 
-Versión 2026-12. Texto modelo: la institución responsable tiene que revisarlo antes de habilitar el registro real.
+Versión 2026-12-2.
 
 ## Qué datos guardamos
 
 - Nombre visible, correo electrónico y, si querés, tu centro educativo.
 - El rol (estudiante, docente o administración) y la fecha de alta.
-- La versión de esta política que aceptaste y la declaración de autorización de la persona adulta responsable.
+- La versión de esta política y de las condiciones de uso que aceptaste y la declaración de autorización de la persona adulta responsable.
 - Lo que producís: registros del cuaderno, entregas, archivos, mensajes en foros, puntajes y devoluciones.
 
 No pedimos cédula, fecha de nacimiento, teléfono, domicilio, foto ni datos de salud. No registramos tiempos de conexión ni clics.
@@ -26,11 +26,11 @@ Estas reglas se aplican en la base de datos y en el almacenamiento de archivos, 
 
 ## Menores de edad
 
-Para crear la cuenta de una persona menor hace falta la autorización previa de su madre, padre o tutor. El centro educativo la recibe y la conserva.
+Para crear la cuenta de una persona menor hace falta la autorización previa de su madre, padre o tutor. Tu docente la recibe y la conserva.
 
 ## Dónde se guardan
 
-En Supabase (base de datos y archivos), que actúa como encargado del tratamiento, y el sitio se sirve desde Cloudflare. Los correos para confirmar la cuenta o cambiar la contraseña los envía Brevo, que recibe tu dirección de correo solo para eso. Los datos pueden alojarse fuera de Uruguay; la institución elige la región y verifica que cumpla el artículo 23 de la Ley N.º 18.331.
+En Supabase (base de datos y archivos), que actúa como encargado del tratamiento, y el sitio se sirve desde Cloudflare. Los correos para confirmar la cuenta o cambiar la contraseña los envía Brevo, que recibe tu dirección de correo solo para eso. La base de datos y los archivos están en la Unión Europea (Irlanda), fuera de Uruguay.
 
 ## Cuánto tiempo
 

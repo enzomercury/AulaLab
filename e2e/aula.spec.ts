@@ -8,6 +8,8 @@ test('docente asigna, estudiante experimenta y entrega, docente corrige', async 
   await entrar(p, /como docente/); await p.goto('/aulas');
   await p.getByRole('button', { name: 'Crear aula' }).click(); const m = p.getByRole('dialog');
   await m.getByLabel('Nombre del aula').fill('Física de prueba'); await m.getByRole('button', { name: 'Crear aula' }).click();
+  await expect(m).toBeVisible(); // sin el compromiso docente no se crea
+  for (const c of await m.getByRole('checkbox').all()) await c.check(); await m.getByRole('button', { name: 'Crear aula' }).click();
   await expect(p.getByRole('heading', { name: 'Física de prueba' })).toBeVisible(); const aula = p.url().match(/aulas\/([^/]+)/)![1];
   await p.goto(`/aulas/${aula}/integrantes`); const codigo = (await p.locator('.codigo').first().innerText()).trim(); expect(codigo.length).toBeGreaterThanOrEqual(6);
 
@@ -57,3 +59,9 @@ test('administración: verifica docentes y no abre el registro sin requisitos', 
 });
 
 test('una visita sin sesión no entra a las aulas', async ({ page: p }) => { await p.goto('/aulas'); await expect(p).toHaveURL(/ingresar/); });
+
+test('condiciones de uso y autorización para familias se leen sin cuenta', async ({ page: p }) => {
+  await p.goto('/'); await p.getByRole('link', { name: 'Condiciones de uso' }).click(); await expect(p.getByRole('heading', { level: 1, name: 'Condiciones de uso' })).toBeVisible(); await expect(p.getByText('no es un servicio oficial')).toBeVisible();
+  await p.goto('/autorizacion'); await p.getByLabel('Grupo y asignatura').fill('Física 9.º 3'); await expect(p.locator('.carta').getByText('Física 9.º 3')).toBeVisible();
+  await p.emulateMedia({ media: 'print' }); await expect(p.getByRole('button', { name: /Imprimir/ })).toBeHidden(); await expect(p.locator('.carta')).toBeVisible();
+});

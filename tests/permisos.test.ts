@@ -28,7 +28,7 @@ beforeAll(async () => {
   for (const p of ['profe', 'profe2', 'trucha']) await alta(p, 'teacher');
   for (const e of ['ana', 'beto', 'ajena']) await alta(e, 'student');
   for (const p of ['profe', 'profe2']) await como('jefa', `select public.admin_set_teacher($1,'verified')`, [id[p]]);
-  const nuevo = async (q: string) => (await como(q, `select public.create_course($1) c`, [{ title: 'CFQ', grade: '8', school_year: 2027 }]))[0].c;
+  const nuevo = async (q: string) => (await como(q, `select public.create_course($1) c`, [{ title: 'CFQ', grade: '8', school_year: 2027, commitment: true }]))[0].c;
   curso = await nuevo('profe'); otro = await nuevo('profe2');
   const code = async (q: string, c: string) => (await como(q, `select code from public.course_codes where course_id=$1`, [c]))[0].code;
   const k = await code('profe', curso);
@@ -44,6 +44,7 @@ describe('roles', () => {
   it('elegir "docente" al registrarse no habilita a crear cursos', async () => {
     expect((await como('trucha', `select role,teacher_status from public.profiles where id=$1`, [id.trucha]))[0]).toEqual({ role: 'teacher', teacher_status: 'pending' });
     await expect(como('trucha', `select public.create_course($1)`, [{ title: 'Curso', grade: '8', school_year: 2027 }])).rejects.toThrow(/verificada/);
+    await expect(como('profe', `select public.create_course($1)`, [{ title: 'Curso', grade: '8', school_year: 2027 }])).rejects.toThrow(/compromiso/);
   });
   it('nadie puede cambiar su rol ni su verificación por la API', async () => {
     await expect(como('trucha', `update public.profiles set teacher_status='verified'`)).rejects.toThrow(/permission denied/);
