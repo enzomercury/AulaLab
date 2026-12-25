@@ -30,7 +30,7 @@ Para crear la cuenta de una persona menor hace falta la autorización previa de 
 
 ## Dónde se guardan
 
-En Supabase (base de datos y archivos), que actúa como encargado del tratamiento, y el sitio se sirve desde Cloudflare. Los datos pueden alojarse fuera de Uruguay; la institución elige la región y verifica que cumpla el artículo 23 de la Ley N.º 18.331.
+En Supabase (base de datos y archivos), que actúa como encargado del tratamiento, y el sitio se sirve desde Cloudflare. Los correos para confirmar la cuenta o cambiar la contraseña los envía Brevo, que recibe tu dirección de correo solo para eso. Los datos pueden alojarse fuera de Uruguay; la institución elige la región y verifica que cumpla el artículo 23 de la Ley N.º 18.331.
 
 ## Cuánto tiempo
 
