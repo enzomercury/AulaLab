@@ -7,7 +7,8 @@ import { FUENTES } from '../content/fuentes';
 import { Dibujo, instrumento } from '../content/instrumentos';
 import { aCSV, Campo, descargar, Md, useAccion } from '../ui';
 import { Grafico } from './Grafico';
-import { decimales, gauss, inicial, lectura, NOMBRE_AREA, NOMBRE_GRADO, num, redondear, type Control, type Experimento, type Fila, type Vars } from './tipos';
+import { EN_3D } from '../lab3d/ids';
+import { ajustar, decimales, inicial, lectura, NOMBRE_AREA, NOMBRE_GRADO, medir, num, redondear, reinicia, type Control, type Experimento, type Fila, type Vars } from './tipos';
 
 export type Modo = 'aprender' | 'guiado' | 'libre';
 const MODOS: [Modo, string, string][] = [['aprender', 'Aprender', 'Ideas clave y un desafío'], ['guiado', 'Experimento guiado', 'Hipótesis, pasos y conclusión'], ['libre', 'Exploración libre', 'Vos decidís qué investigar']];
@@ -50,16 +51,14 @@ export function SimShell({ e }: { e: Experimento }) {
   const vr = useRef(v); vr.current = v;
   useEffect(() => {
     if (!andando || !e.tiempo) return; let id = 0, a = performance.now();
-    const f = (n: number) => { const d = Math.min(0.1, (n - a) / 1000); a = n; setT(s => { const m = e.tiempo!.max(vr.current), z = s + d * e.tiempo!.vel(vr.current); if (z >= m) { setA(false); return m; } return z; }); id = requestAnimationFrame(f); };
+    const f = (n: number) => { const d = Math.max(0, Math.min(0.1, (n - a) / 1000)); a = n; setT(s => { const m = e.tiempo!.max(vr.current), z = s + d * e.tiempo!.vel(vr.current); if (z >= m) { setA(false); return m; } return z; }); id = requestAnimationFrame(f); };
     id = requestAnimationFrame(f); return () => cancelAnimationFrame(id);
   }, [andando, e]);
-  const set = (k: string, val: any) => { const ctl = e.controles.find(q => q.k === k); if (ctl?.t === 'num') val = redondear(Math.min(ctl.max, Math.max(ctl.min, val)), ctl.paso); if (v[k] === val) return; setV(o => ({ ...o, [k]: val })); if (e.tiempo && !(e.continuo === true || e.continuo?.includes(k))) { setT(0); setA(false); } };
+  const set = (k: string, val: any) => { val = ajustar(e, k, val); if (v[k] === val) return; setV(o => ({ ...o, [k]: val })); if (reinicia(e, k)) { setT(0); setA(false); } };
   // Un paso logrado queda marcado aunque después se borren datos.
   useEffect(() => { setHechos(h => { const n = e.guia.map((p, i) => !!h[i] || !!p.ok?.({ v, t: tt, filas: b.filas })); return n.some((q, i) => q !== !!h[i]) ? n : h; }); }, [v, tt, b.filas, e]);
   const registrar = () => {
-    const f: Fila = {}; for (const q of e.controles) if (!q.si || q.si(v)) f[q.k] = v[q.k];
-    if (e.tiempo) f.t = redondear(tt, 0.01);
-    for (const l of e.lecturas) { const z = c[l.k]; f[l.k] = typeof z === 'number' && isFinite(z) ? redondear(z + (l.ruido ? gauss() * l.ruido : 0), l.res ?? 0.01) : typeof z === 'number' ? '—' : z; }
+    const f = medir(e, v, tt, c);
     setB(o => ({ ...o, filas: [...o.filas, f] }));
   };
   const tabla = (): Tabla => ({ columnas: usadas.map(q => q.l), filas: b.filas.map(f => usadas.map(q => celda(q, f[q.k]))) });
@@ -74,7 +73,7 @@ export function SimShell({ e }: { e: Experimento }) {
 
   return <article className={'sim modo-' + modo}>
     <header className="sim-cab"><p className="migas"><Link to="/laboratorio">Laboratorio</Link> / {NOMBRE_AREA[e.area]}</p><h1>{e.titulo}</h1><p className="pregunta">{e.pregunta}</p>
-      <p className="chips">{e.grados.map(g => <span key={g} className="chip">{NOMBRE_GRADO[g]}</span>)}<span className="chip suave">{e.tema}</span>{e.caracter === 'complementario' && <span className="chip suave">Complementario al programa</span>}</p></header>
+      <p className="chips">{e.grados.map(g => <span key={g} className="chip">{NOMBRE_GRADO[g]}</span>)}<span className="chip suave">{e.tema}</span>{e.caracter === 'complementario' && <span className="chip suave">Complementario al programa</span>}{EN_3D.includes(e.id) && <Link className="chip" to={'/laboratorio/3d?estacion=' + e.id}>Ver en 3D</Link>}</p></header>
     <div className="modos" role="tablist" aria-label="Modalidad">{MODOS.map(([k, l, d]) => <button key={k} role="tab" aria-selected={modo === k} onClick={() => quitarModo(k)}><b>{l}</b><small>{d}</small></button>)}</div>
     {actividad && <p className="aviso">Estás trabajando para una actividad del aula. Cuando termines, guardá en el cuaderno: se vincula solo a tu entrega.</p>}
 

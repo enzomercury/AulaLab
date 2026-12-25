@@ -14,7 +14,7 @@ export default defineConfig({
       icons: [{ src: 'icono-192.png', sizes: '192x192', type: 'image/png' }, { src: 'icono-512.png', sizes: '512x512', type: 'image/png' }, { src: 'icono-512.png', sizes: '512x512', type: 'image/png', purpose: 'maskable' }],
     },
     // El motor de base de datos del modo demo (~16 MB) no se precarga.
-    workbox: { globPatterns: ['**/*.{js,css,html,svg,woff2}'], globIgnores: ['**/pglite*', '**/demo-*'], navigateFallback: '/index.html', maximumFileSizeToCacheInBytes: 3_000_000 },
+    workbox: { globPatterns: ['**/*.{js,css,html,svg,woff2}'], globIgnores: ['**/pglite*', '**/demo-*', '**/mundo-*'], navigateFallback: '/index.html', maximumFileSizeToCacheInBytes: 3_000_000 },
   })],
   optimizeDeps: { exclude: ['@electric-sql/pglite'] },
   build: { target: 'es2022', chunkSizeWarningLimit: 900 },

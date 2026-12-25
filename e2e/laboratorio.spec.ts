@@ -3,7 +3,7 @@ import { CATALOGO as EXPS } from '../src/lab/catalogo';
 const CATALOGO = EXPS.map(e => e.id);
 const TANDAS = 6;
 for (let k = 0; k < TANDAS; k++) test(`los experimentos responden a sus controles (tanda ${k + 1})`, async ({ page: p }) => {
-  test.setTimeout(150_000); const errores: string[] = []; p.on('pageerror', e => errores.push(String(e))); p.on('console', m => m.type() === 'error' && errores.push(m.text()));
+  test.setTimeout(150_000); const errores = new Set<string>(), anotar = (t: string) => errores.add(`${p.url().split('/').pop()}: ${t}`); p.on('pageerror', e => anotar(String(e))); p.on('console', m => { if (m.type() === 'error') anotar(m.text()); });
   for (const id of CATALOGO.filter((_, i) => i % TANDAS === k)) await test.step(id, async () => {
     await p.goto(`/laboratorio/${id}?modo=libre`); await expect(p.locator('.visor svg, .visor canvas').first()).toBeVisible();
     const foto = () => p.locator('.banco').evaluate(e => e.innerHTML), quietos: string[] = [];
@@ -19,7 +19,7 @@ for (let k = 0; k < TANDAS; k++) test(`los experimentos responden a sus controle
     expect(await p.locator('.banco').innerText()).not.toMatch(/NaN|undefined|Infinity/);
     if (quietos.length) console.log(`${id}: sin efecto inmediato en t = 0 → ${quietos.join(', ')}`);
   });
-  expect(errores).toEqual([]);
+  expect([...errores]).toEqual([]);
 });
 
 test('el desafío explica la respuesta', async ({ page: p }) => { await p.goto('/laboratorio/modelo-particulas'); await p.getByRole('button', { name: 'se agrandan' }).click(); await expect(p.getByText('Todavía no.')).toBeVisible(); await p.getByRole('button', { name: 'se separan y se mueven más rápido' }).click(); await expect(p.getByText('Correcto.')).toBeVisible(); });

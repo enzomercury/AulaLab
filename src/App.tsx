@@ -5,7 +5,7 @@ import { useSesion } from './lib/sesion';
 import { Cargando } from './ui';
 import Inicio from './pages/Inicio';
 
-const Laboratorio = lazy(() => import('./pages/Laboratorio')), Experimento = lazy(() => import('./pages/Experimento')), Mesa = lazy(() => import('./pages/Mesa'));
+const Laboratorio = lazy(() => import('./pages/Laboratorio')), Experimento = lazy(() => import('./pages/Experimento')), Mesa = lazy(() => import('./pages/Mesa')), Lab3D = lazy(() => import('./pages/Laboratorio3D'));
 const Biblioteca = lazy(() => import('./pages/Biblioteca')), Tabla = lazy(() => import('./pages/TablaPeriodica')), Programas = lazy(() => import('./pages/Programas')), Buscar = lazy(() => import('./pages/Buscar'));
 const cuenta = () => import('./pages/Cuenta');
 const Ingresar = lazy(() => cuenta().then(m => ({ default: m.Ingresar }))), Registro = lazy(() => cuenta().then(m => ({ default: m.Registro }))), Clave = lazy(() => cuenta().then(m => ({ default: m.Clave }))), Perfil = lazy(() => cuenta().then(m => ({ default: m.Perfil })));
@@ -44,7 +44,7 @@ export function App() {
         {perfil ? <Link className="boton suave" to="/perfil">Mi cuenta</Link> : <Link className="boton" to="/ingresar">Ingresar</Link>}
         <button className="icono abrir-menu" aria-expanded={menu} aria-controls="menu" aria-label="Menú" onClick={() => setMenu(!menu)}><svg width="22" height="22" viewBox="0 0 22 22" aria-hidden><path d="M3 6h16M3 11h16M3 16h16" stroke="currentColor" strokeWidth="2.200" strokeLinecap="round" /></svg></button></div></div></header>
     <main id="contenido" tabIndex={-1}><Limite k={l.pathname}><Suspense fallback={<Cargando />}><Routes>
-      <Route path="/" element={<Inicio />} /><Route path="/laboratorio" element={<Laboratorio />} /><Route path="/laboratorio/mesa" element={<Mesa />} /><Route path="/laboratorio/:id" element={<Experimento />} />
+      <Route path="/" element={<Inicio />} /><Route path="/laboratorio" element={<Laboratorio />} /><Route path="/laboratorio/mesa" element={<Mesa />} /><Route path="/laboratorio/3d" element={<Lab3D />} /><Route path="/laboratorio/:id" element={<Experimento />} />
       <Route path="/biblioteca/:sec?/:id?" element={<Biblioteca />} /><Route path="/tabla-periodica" element={<Tabla />} /><Route path="/programas/:id?" element={<Programas />} /><Route path="/buscar" element={<Buscar />} />
       <Route path="/ingresar" element={<Ingresar />} /><Route path="/registro" element={<Registro />} /><Route path="/clave" element={<Clave />} /><Route path="/privacidad" element={<Privacidad />} /><Route path="/ayuda" element={<Ayuda />} />
       <Route path="/perfil" element={<ConSesion><Perfil /></ConSesion>} /><Route path="/cuaderno" element={<ConSesion><Cuaderno /></ConSesion>} /><Route path="/cuaderno/:id" element={<ConSesion><Registro1 /></ConSesion>} />

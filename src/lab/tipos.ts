@@ -43,3 +43,14 @@ export const redondear = (x: number, res = 0.01) => Number((Math.round(x / res) 
 export const lectura = (x: any, res = 0.01) => typeof x === 'number' ? (isFinite(x) ? redondear(x, res).toLocaleString('es-UY', { minimumFractionDigits: decimales(res), maximumFractionDigits: decimales(res) }) : '—') : String(x ?? '—');
 export const gauss = () => Math.sqrt(-2 * Math.log(1 - Math.random())) * Math.cos(2 * Math.PI * Math.random());
 export const inicial = (e: Experimento): Vars => Object.fromEntries(e.controles.map(c => [c.k, c.def]));
+
+/** Una medición: variables, tiempo y lecturas con la variación propia del instrumento. La usan la versión 2D y la 3D. */
+export const medir = (e: Experimento, v: Vars, t: number, c: Record<string, any>): Fila => {
+  const f: Fila = {}; for (const q of e.controles) if (!q.si || q.si(v)) f[q.k] = v[q.k];
+  if (e.tiempo) f.t = redondear(t, 0.01);
+  for (const l of e.lecturas) { const z = c[l.k]; f[l.k] = typeof z === 'number' && isFinite(z) ? redondear(z + (l.ruido ? gauss() * l.ruido : 0), l.res ?? 0.01) : typeof z === 'number' ? '—' : z; }
+  return f;
+};
+/** Ajusta un valor numérico al rango y al paso de su control. */
+export const ajustar = (e: Experimento, k: string, val: any) => { const c = e.controles.find(q => q.k === k); return c?.t === 'num' ? redondear(Math.min(c.max, Math.max(c.min, val)), c.paso) : val; };
+export const reinicia = (e: Experimento, k: string) => !!e.tiempo && !(e.continuo === true || e.continuo?.includes(k));
