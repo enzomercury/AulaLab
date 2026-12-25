@@ -12,7 +12,7 @@ export const Tarjeta = ({ e, nota }: { e: (typeof CATALOGO)[number]; nota?: stri
 const GRADO_C: Record<string, string> = { '7': '#0a5fa3', '8': '#1b7f5c', '9': '#a3156b', E1: '#6741b8', E2: '#b3401c', E3: '#0b6e7a' };
 const CAJAS: { t: string; d: string; u: string; c: string; n: NombreIcono }[] = [
   { t: 'Laboratorio virtual', d: `${CATALOGO.length} experimentos que responden a lo que cambiás.`, u: '/laboratorio', c: '#0a5fa3', n: 'matraz' },
-  { t: 'Sala en 3D', d: 'Entrá, caminá y usá los instrumentos con tus manos.', u: '/laboratorio/3d', c: '#6741b8', n: 'cubo' },
+  { t: 'Laboratorios 3D', d: 'Química, Física y Biología, con misiones para resolver.', u: '/laboratorio/3d', c: '#6741b8', n: 'cubo' },
   { t: 'Mesa libre', d: 'Combiná reactivos y mirá qué pasa, sin riesgos.', u: '/laboratorio/mesa', c: '#b3401c', n: 'mesa' },
   { t: 'Biblioteca', d: 'Conceptos, sustancias, instrumentos y sus fuentes.', u: '/biblioteca', c: '#1b7f5c', n: 'libro' },
 ];

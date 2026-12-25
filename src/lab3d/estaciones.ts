@@ -14,16 +14,16 @@ export interface Estacion {
   /** Dibujo auxiliar antes de la escena principal. */
   previo?: (r: T.WebGLRenderer, e: T.Scene) => void;
 }
-const RAD = Math.PI / 180, v3 = (x: number, y: number, z: number) => new T.Vector3(x, y, z);
+export const RAD = Math.PI / 180, v3 = (x: number, y: number, z: number) => new T.Vector3(x, y, z);
 export const mat = (color: T.ColorRepresentation, rugoso = 0.6, metal = 0) => new T.MeshStandardMaterial({ color, roughness: rugoso, metalness: metal });
-const vidrio = () => new T.MeshStandardMaterial({ color: '#eaf6fc', roughness: 0.05, transparent: true, opacity: 0.3, side: T.DoubleSide, depthWrite: false });
-const liquido = (c: string, op = 0.7) => new T.MeshStandardMaterial({ color: c, roughness: 0.15, transparent: true, opacity: op, depthWrite: false });
-const METAL = () => mat('#aeb9c0', 0.3, 0.8), OSCURO = () => mat('#26343d', 0.6);
+export const vidrio = () => new T.MeshStandardMaterial({ color: '#eaf6fc', roughness: 0.05, transparent: true, opacity: 0.3, side: T.DoubleSide, depthWrite: false });
+export const liquido = (c: string, op = 0.7) => new T.MeshStandardMaterial({ color: c, roughness: 0.15, transparent: true, opacity: op, depthWrite: false });
+export const METAL = () => mat('#aeb9c0', 0.3, 0.8), OSCURO = () => mat('#26343d', 0.6);
 export const pon = <M extends T.Object3D>(g: T.Object3D, m: M, x = 0, y = 0, z = 0) => { m.position.set(x, y, z); g.add(m); return m; };
 export const malla = (geo: T.BufferGeometry, m: T.Material) => { const o = new T.Mesh(geo, m); o.castShadow = !(m as any).transparent; o.receiveShadow = true; return o; };
-const caja = (x: number, y: number, z: number, m: T.Material) => malla(new T.BoxGeometry(x, y, z), m);
-const cil = (r: number, h: number, m: T.Material, r2 = r, abierto = false) => malla(new T.CylinderGeometry(r2, r, h, 32, 1, abierto), m);
-const bola = (r: number, m: T.Material, n = 28) => malla(new T.SphereGeometry(r, n, n / 2), m);
+export const caja = (x: number, y: number, z: number, m: T.Material) => malla(new T.BoxGeometry(x, y, z), m);
+export const cil = (r: number, h: number, m: T.Material, r2 = r, abierto = false) => malla(new T.CylinderGeometry(r2, r, h, 32, 1, abierto), m);
+export const bola = (r: number, m: T.Material, n = 28) => malla(new T.SphereGeometry(r, n, n / 2), m);
 const tubo = (p: T.Vector3[], r: number, m: T.Material) => { const c = new T.CurvePath<T.Vector3>(); for (let i = 1; i < p.length; i++) c.add(new T.LineCurve3(p[i - 1], p[i])); return malla(new T.TubeGeometry(c as any, p.length * 14, r, 8), m); };
 
 /** Pantalla con texto: solo se vuelve a dibujar cuando cambia lo que dice. */
@@ -38,11 +38,11 @@ export function cartel(w: number, h: number, fondo = '#13232e') {
   };
   return { m, escribir };
 }
-const ALTO = 0.92;
-function mesada(g: T.Group, an = 2.1) { pon(g, caja(an, 0.06, 0.95, mat('#e9eef0', 0.35)), 0, ALTO - 0.03); pon(g, caja(an - 0.1, ALTO - 0.16, 0.8, mat('#2f7fb8', 0.7)), 0, (ALTO - 0.06) / 2 + 0.05, -0.02); pon(g, caja(an - 0.16, 0.1, 0.72, OSCURO()), 0, 0.05, -0.02); for (const x of [-an / 4, an / 4]) pon(g, caja(0.22, 0.02, 0.03, METAL()), x, 0.7, 0.4); }
-function pantalla(g: T.Group, x = 0, y = 2.2, z = -0.42, w = 1.5, h = 0.62) { const c = cartel(w, h); pon(g, caja(w + 0.06, h + 0.06, 0.04, OSCURO()), x, y, z - 0.025); pon(g, c.m, x, y, z); return c; }
-function soporte(g: T.Group, x: number, h: number, brazo: number, y: number, z = 0) { pon(g, caja(0.3, 0.03, 0.2, METAL()), x, ALTO + 0.015, z); pon(g, cil(0.011, h, METAL()), x, ALTO + h / 2, z); const b = cil(0.009, Math.abs(brazo), METAL()); b.rotation.z = Math.PI / 2; pon(g, b, x + brazo / 2, y, z); }
-const comun = (id: string, corto: string, mira = v3(0, 1.5, 0), ojo = v3(0, 1.62, 2.1)) => ({ id, corto, g: new T.Group(), mira, ojo, tirables: [] as Tirable[] });
+export const ALTO = 0.92;
+export function mesada(g: T.Group, an = 2.1) { pon(g, caja(an, 0.06, 0.95, mat('#e9eef0', 0.35)), 0, ALTO - 0.03); pon(g, caja(an - 0.1, ALTO - 0.16, 0.8, mat('#2f7fb8', 0.7)), 0, (ALTO - 0.06) / 2 + 0.05, -0.02); pon(g, caja(an - 0.16, 0.1, 0.72, OSCURO()), 0, 0.05, -0.02); for (const x of [-an / 4, an / 4]) pon(g, caja(0.22, 0.02, 0.03, METAL()), x, 0.7, 0.4); }
+export function pantalla(g: T.Group, x = 0, y = 2.2, z = -0.42, w = 1.5, h = 0.62) { const c = cartel(w, h); pon(g, caja(w + 0.06, h + 0.06, 0.04, OSCURO()), x, y, z - 0.025); pon(g, c.m, x, y, z); return c; }
+export function soporte(g: T.Group, x: number, h: number, brazo: number, y: number, z = 0) { pon(g, caja(0.3, 0.03, 0.2, METAL()), x, ALTO + 0.015, z); pon(g, cil(0.011, h, METAL()), x, ALTO + h / 2, z); const b = cil(0.009, Math.abs(brazo), METAL()); b.rotation.z = Math.PI / 2; pon(g, b, x + brazo / 2, y, z); }
+export const comun = (id: string, corto: string, mira = v3(0, 1.5, 0), ojo = v3(0, 1.62, 2.1)) => ({ id, corto, g: new T.Group(), mira, ojo, tirables: [] as Tirable[] });
 
 /* ---------- Péndulo a escala real ---------- */
 function pendulo(poner: Poner): Estacion {
@@ -123,4 +123,5 @@ function luna(poner: Poner): Estacion {
   return { ...e, ver: (v, r) => { const a = r.a * RAD; L.position.set(-R * Math.cos(a), Y, R * Math.sin(a)); L.rotation.y = a; cam.position.set(0, Y, 0); cam.up.set(0, v.h === 'n' ? 1 : -1, 0); g.updateMatrixWorld(true); cam.lookAt(L.getWorldPosition(w)); sol.set(-1, 0, 0).transformDirection(g.matrixWorld); sucio = true; c.escribir(r.fase[0].toUpperCase() + r.fase.slice(1), [['iluminada', lectura(r.i, 1) + ' %'], ['día', lectura(v.d, 0.5)], ['desde', v.h === 's' ? 'Uruguay' : 'España']]); },
     previo: (rd, esc) => { if (!sucio) return; sucio = false; const f = esc.background, n = esc.fog; esc.background = new T.Color('#05090f'); esc.fog = null; rd.setRenderTarget(rt); rd.render(esc, cam); rd.setRenderTarget(null); esc.background = f; esc.fog = n; } };
 }
-export const crear = (poner: (id: string) => Poner): Estacion[] => [pendulo(poner('pendulo')), empuje(poner('empuje-arquimedes')), titulacion(poner('titulacion')), circuito(poner('serie-paralelo')), gas(poner('gases')), luna(poner('fases-luna'))];
+/** `poner` acepta además 'andar' (inicia o pausa el tiempo) y 'agitar' (avanza tantas unidades de tiempo). */
+export const CLASICAS: Record<string, (p: Poner) => Estacion> = { pendulo, 'empuje-arquimedes': empuje, titulacion, 'serie-paralelo': circuito, gases: gas, 'fases-luna': luna };
