@@ -50,4 +50,4 @@ También podés escribir a la persona responsable. Si no recibís respuesta, pod
 
 ## En tu dispositivo
 
-Guardamos en el navegador la sesión, el tema claro u oscuro y los borradores de experimentos. En una computadora compartida, cerrá la sesión: eso borra los borradores. Si entraste de visita, usá **Borrar mis mediciones** en la página de la clase.
+Guardamos en el navegador la sesión, el tema claro u oscuro y los borradores de experimentos, el taller de investigación y las etapas marcadas en los proyectos. En una computadora compartida, cerrá la sesión: eso borra los borradores y el taller. Si entraste de visita, usá **Borrar mis mediciones** en la página de la clase.

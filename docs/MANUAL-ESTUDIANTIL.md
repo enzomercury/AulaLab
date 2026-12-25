@@ -50,6 +50,14 @@ Si tu equipo anda lento, usá la versión 2D: los resultados son los mismos.
 
 Son experimentos con cosas comunes, paso a paso. Leé primero el recuadro **Cuidado**. Si hay que cortar algo, pedí ayuda a una persona adulta. Los experimentos del laboratorio virtual que no tienen guía casera no son para repetir en casa.
 
+## Proyectos y taller de investigación
+
+Un proyecto es una investigación de varias semanas sobre un problema real. Empezá por **Llevalo a tu lugar**: ahí el grupo elige qué caso cercano va a estudiar.
+
+El **taller** te acompaña en seis pasos, de la pregunta al póster. Sirve para un proyecto o para una pregunta tuya. Los avisos de “Antes de seguir” miran la forma, no si la ciencia está bien: eso se conversa con tu docente.
+
+Lo que escribís queda solo en ese dispositivo. En un equipo compartido, tocá **Descargar una copia** y después **Borrar**. Si tenés cuenta, **Pasar a mi cuaderno** te permite entregarlo.
+
 ## Cuaderno científico
 
 Es personal: nadie más lo ve. Sirve también para prácticas reales, porque podés crear un registro en blanco con tus propias columnas. Se imprime o se guarda como PDF.

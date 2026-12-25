@@ -14,6 +14,7 @@ const CAJAS: { t: string; d: string; u: string; c: string; n: NombreIcono }[] = 
   { t: 'Laboratorio virtual', d: `${CATALOGO.length} experimentos que responden a lo que cambiás.`, u: '/laboratorio', c: '#0a5fa3', n: 'matraz' },
   { t: 'Laboratorios 3D', d: 'Química, Física y Biología, con misiones para resolver.', u: '/laboratorio/3d', c: '#6741b8', n: 'cubo' },
   { t: 'Para hacer en casa', d: 'Experimentos caseros paso a paso, seguros y con cosas comunes.', u: '/caseros', c: '#0b6e7a', n: 'gota' },
+  { t: 'Proyectos', d: 'Investigaciones de varias semanas sobre problemas de tu lugar.', u: '/proyectos', c: '#8a2f6b', n: 'proyecto' },
   { t: 'Mesa libre', d: 'Combiná reactivos y mirá qué pasa, sin riesgos.', u: '/laboratorio/mesa', c: '#b3401c', n: 'mesa' },
   { t: 'Biblioteca', d: 'Conceptos, sustancias, instrumentos y sus fuentes.', u: '/biblioteca', c: '#1b7f5c', n: 'libro' },
 ];

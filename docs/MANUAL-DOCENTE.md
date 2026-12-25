@@ -33,6 +33,12 @@ Podés cargar PDF, documentos, presentaciones, imágenes, audios, videos, enlace
 
 En **Programas** está la matriz curricular: para cada núcleo del programa 2026 vas a encontrar experimentos, conceptos, materiales de aula y una actividad posible.
 
+## Asignar un proyecto
+
+En **Actividades**, tocá **Asignar un proyecto** y elegí uno. Primero aparecen los del grado del aula. La consigna, las etapas y una rúbrica de 12 puntos vienen cargadas y las podés cambiar. Queda como borrador hasta que marques **Visible para estudiantes**.
+
+Cada proyecto tiene una guía docente con el vínculo al programa, una versión más simple, otra con más desafío y qué hacer si faltan materiales o no se puede salir. Las salidas y las mediciones en la calle o junto al agua necesitan las autorizaciones y el acompañamiento que pida tu centro.
+
 ## Actividades y evaluaciones
 
 - Tipos de pregunta: abierta, opción múltiple, verdadero o falso, relacionar e identificar un instrumento.

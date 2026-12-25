@@ -55,3 +55,7 @@ Las misiones están en `src/lab3d/misiones.ts` y se cumplen por el resultado del
 ## Experimentos caseros
 
 Son fichas en `src/content/caseros.tsx`. Sin fuego, enchufes, alcohol ni productos de limpieza: `tests/caseros.test.ts` lo revisa por palabras, pero la decisión de si es seguro la toma una persona.
+
+## Proyectos
+
+Son fichas en `src/content/proyectos.tsx`. La pregunta tiene que servir en cualquier lugar: los casos concretos van solo en `lugar.ejemplos`, variados. `tests/proyectos.test.ts` revisa enlaces, fuentes, núcleo del programa y que la rúbrica sume 12.

@@ -3,9 +3,7 @@ import { Link, useParams, useSearchParams } from 'react-router-dom';
 import { caseroPorId, CASEROS, DibujoCasero } from '../content/caseros';
 import { porId } from '../lab/catalogo';
 import { NOMBRE_GRADO } from '../lab/tipos';
-import { useTitulo } from '../ui';
-/** Negrita y cursiva mínimas dentro de los textos. */
-const Rico = ({ t }: { t: string }) => <>{t.split(/(\*\*[^*]+\*\*|\*[^*]+\*)/).map((p, i) => p.startsWith('**') ? <b key={i}>{p.slice(2, -2)}</b> : p.startsWith('*') ? <i key={i}>{p.slice(1, -1)}</i> : p)}</>;
+import { Rico, useTitulo } from '../ui';
 
 export default function Caseros() { const { id } = useParams(); return id ? <Uno id={id} key={id} /> : <Lista />; }
 function Lista() {
