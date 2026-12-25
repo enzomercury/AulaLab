@@ -32,11 +32,11 @@ export function crearMundo(lienzo: HTMLCanvasElement, av: Avisos, cual: IdSala) 
   const abajo = (ev: PointerEvent) => { if (toma) return; apuntar(ev); const o = objeto(); toma = { x: ev.clientX, y: ev.clientY, x0: ev.clientX, y0: ev.clientY, id: ev.pointerId, movio: false }; if (o) { const p = enPlano(o.s, o.t), c = o.s.g.worldToLocal(o.t.o.getWorldPosition(new T.Vector3())); toma.obj = { ...o, dif: p ? c.sub(p) : new T.Vector3() }; if (o.t.o.type === 'Group') toma.obj.dif.set(0, 0, 0); } try { lienzo.setPointerCapture(ev.pointerId); } catch { /* puntero ya liberado */ } };
   const mover = (ev: PointerEvent) => {
     if (!toma) { apuntar(ev); const o = objeto(); lienzo.style.cursor = o ? (o.t.mover ? 'grab' : 'pointer') : 'default'; av.ayuda(o?.t.ayuda ?? ''); return; } if (ev.pointerId !== toma.id) return;
-    const dx = ev.clientX - toma.x, dy = ev.clientY - toma.y; if (Math.hypot(ev.clientX - toma.x0, ev.clientY - toma.y0) > 5) toma.movio = true; toma.x = ev.clientX; toma.y = ev.clientY;
+    const dx = ev.clientX - toma.x, dy = ev.clientY - toma.y; if (Math.hypot(ev.clientX - toma.x0, ev.clientY - toma.y0) > (ev.pointerType === 'touch' ? 14 : 5)) toma.movio = true; toma.x = ev.clientX; toma.y = ev.clientY;
     if (toma.obj?.t.mover) { apuntar(ev); const p = enPlano(toma.obj.s, toma.obj.t); if (p) toma.obj.t.mover(p.add(toma.obj.dif), rayo.ray); lienzo.style.cursor = 'grabbing'; }
     else if (toma.movio && !toma.obj) { viaje = null; const k = 0.0042; yaw += dx * k; pit = Math.max(-1.2, Math.min(1.2, pit + dy * k)); }
   };
-  const arriba = (ev: PointerEvent) => { if (!toma || ev.pointerId !== toma.id) return; const m = toma; toma = null; lienzo.style.cursor = 'default'; if (m.movio) return; apuntar(ev); if (m.obj) { if (cerca === m.obj.s.id) m.obj.t.tocar?.(); else acercar(m.obj.s.id); return; }
+  const arriba = (ev: PointerEvent) => { if (!toma || ev.pointerId !== toma.id) return; const m = toma; toma = null; lienzo.style.cursor = 'default'; if (m.movio) return; av.ayuda(''); apuntar(ev); if (m.obj) { if (cerca === m.obj.s.id) m.obj.t.tocar?.(); else acercar(m.obj.s.id); return; }
     const s = est.find(q => rayo.intersectObject(q.g, true).length); if (s) { if (cerca !== s.id) acercar(s.id); return; } pl.set(new T.Vector3(0, 1, 0), 0); const q = new T.Vector3(); if (rayo.ray.intersectPlane(pl, q) && libre(q.x, q.z)) { alejar(); ir(new T.Vector3(q.x, OJO, q.z), yaw, -0.05); } };
   const cancela = () => { toma = null; }, rueda = (ev: WheelEvent) => { ev.preventDefault(); andar(0, -ev.deltaY * 0.0012); };
   const TEC: Record<string, [number, number]> = { KeyW: [0, 1], ArrowUp: [0, 1], KeyS: [0, -1], ArrowDown: [0, -1], KeyA: [-1, 0], KeyD: [1, 0] };
@@ -56,7 +56,7 @@ export function crearMundo(lienzo: HTMLCanvasElement, av: Avisos, cual: IdSala) 
     lento = real > 0.04 ? lento + 1 : Math.max(0, lento - 0.5); if (lento > 25) { lento = 0; if (razon > 0.8) { razon = Math.max(0.75, razon * 0.75); r.setPixelRatio(razon); medida(); } else if (r.shadowMap.enabled) { r.shadowMap.enabled = false; e.traverse(o => { const m = (o as T.Mesh).material as T.Material | undefined; if (m && 'needsUpdate' in m) m.needsUpdate = true; }); } }
   });
   return {
-    estaciones: est.map(s => ({ id: s.id, corto: s.corto, ayuda: s.tirables.map(t => t.ayuda).filter(Boolean) })), acercar, alejar, mando,
+    estaciones: est.map(s => ({ id: s.id, corto: s.corto, ayuda: s.tirables.map(t => t.ayuda).filter(Boolean), botones: s.tirables.filter(t => t.boton && t.tocar).map(t => ({ l: t.boton!, hacer: t.tocar! })) })), acercar, alejar, mando,
     ver: (id: string, v: Vars, c: Record<string, any>, t: number) => est.find(s => s.id === id)!.ver(v, c, t),
     /** Para las pruebas: dónde está en pantalla el objeto que se manipula. */
     donde: (id: string, i = 0) => { const s = est.find(q => q.id === id)!, p = s.tirables[i].o.getWorldPosition(new T.Vector3()).project(cam), b = lienzo.getBoundingClientRect(); return { x: b.left + (p.x + 1) / 2 * b.width, y: b.top + (1 - p.y) / 2 * b.height, quieta: !viaje, cam: [cam.position.x, cam.position.z] }; },

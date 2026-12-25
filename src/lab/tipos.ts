@@ -4,7 +4,7 @@ export type Grado = '7' | '8' | '9' | 'E1' | 'E2' | 'E3';
 export type Area = 'quimica' | 'fisica' | 'biologia' | 'general';
 interface Base { k: string; l: string; ayuda?: string; si?: (v: Vars) => boolean }
 export type Control =
-  | Base & { t: 'num'; min: number; max: number; paso: number; u?: string; def: number }
+  | Base & { t: 'num'; min: number; max: number; paso: number; u?: string; def: number; /** Botones para sumar cantidades fijas. */ saltos?: [string, number][] }
   | Base & { t: 'op'; ops: [string, string][]; def: string }
   | Base & { t: 'si'; def: boolean };
 /** `res`: resolución del instrumento. `ruido`: desvío típico de la medición (misma unidad). */
