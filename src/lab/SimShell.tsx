@@ -5,6 +5,7 @@ import { useSesion } from '../lib/sesion';
 import type { DatosCuaderno, Tabla } from '../lib/tipos';
 import { FUENTES } from '../content/fuentes';
 import { Dibujo, instrumento } from '../content/instrumentos';
+import { Informe } from '../pages/Cuaderno';
 import { aCSV, Campo, descargar, Md, useAccion } from '../ui';
 import { Grafico } from './Grafico';
 import { EN_3D } from '../lab3d/ids';
@@ -38,7 +39,7 @@ interface Borrador { filas: Fila[]; hip: string; obs: string; con: string }
 export function SimShell({ e }: { e: Experimento }) {
   const [params, setParams] = useSearchParams(), nav = useNavigate(), { perfil } = useSesion(), x = useAccion();
   const actividad = params.get('actividad'), aula = params.get('aula'), modo = (MODOS.some(m => m[0] === params.get('modo')) ? params.get('modo') : 'aprender') as Modo;
-  const clave = 'aulalab-exp-' + e.id;
+  const clave = 'aulalab-exp-' + e.id, [informe, setInforme] = useState(false), [autor, setAutor] = useState('');
   const [v, setV] = useState<Vars>(() => inicial(e)), [t, setT] = useState(0), [andando, setA] = useState(false);
   const [b, setB] = useState<Borrador>(() => { try { return { filas: [], hip: '', obs: '', con: '', ...JSON.parse(localStorage.getItem(clave) ?? '{}') }; } catch { return { filas: [], hip: '', obs: '', con: '' }; } });
   const [hechos, setHechos] = useState<boolean[]>([]), [resp, setResp] = useState<number | null>(null), [idea, setIdea] = useState(0);
@@ -62,15 +63,19 @@ export function SimShell({ e }: { e: Experimento }) {
     setB(o => ({ ...o, filas: [...o.filas, f] }));
   };
   const tabla = (): Tabla => ({ columnas: usadas.map(q => q.l), filas: b.filas.map(f => usadas.map(q => celda(q, f[q.k]))) });
-  const guardar = async () => {
+  const datos = (): DatosCuaderno => {
     const ix = usadas.findIndex(q => q.k === ejes.x), iy = usadas.findIndex(q => q.k === ejes.y);
-    const data: DatosCuaderno = { modalidad: MODOS.find(m => m[0] === modo)![1], hipotesis: b.hip, observaciones: b.obs, conclusiones: b.con, materiales: [...e.instrumentos.map(i => instrumento(i)?.n ?? i), ...(e.materiales ?? [])].join(', '), tabla: tabla(), ...(ix >= 0 && iy >= 0 ? { grafico: { x: ix, y: iy } } : {}) };
+    return { modalidad: MODOS.find(m => m[0] === modo)![1], hipotesis: b.hip, observaciones: b.obs, conclusiones: b.con, materiales: [...e.instrumentos.map(i => instrumento(i)?.n ?? i), ...(e.materiales ?? [])].join(', '), tabla: tabla(), ...(ix >= 0 && iy >= 0 ? { grafico: { x: ix, y: iy } } : {}) };
+  };
+  const guardar = async () => {
+    const data = datos();
     const s = (await (await api()).sesion())!, r = await (await api()).crear<{ id: string }>('notebook_entries', { user_id: s.id, title: e.titulo, experiment_id: e.id, data });
     nav(actividad && aula ? `/aulas/${aula}/actividades/${actividad}?registro=${r.id}` : `/cuaderno/${r.id}`);
   };
   const quitarModo = (m: Modo) => { params.set('modo', m); setParams(params, { replace: true }); };
   const siguiente = hechos.findIndex((h, i) => !h && e.guia[i]?.ok);
 
+  if (informe) return <article className="pila"><div className="tarj no-imprimir"><h1>Informe para imprimir</h1><p>En la ventana de impresión también podés elegir «Guardar como PDF» y entregarlo por donde te indique tu docente. El nombre que escribas no se guarda ni se envía.</p><Campo l="Nombre y grupo">{id => <input id={id} maxLength={120} value={autor} onChange={q => setAutor(q.target.value)} autoComplete="off" />}</Campo><div className="fila"><button className="boton" onClick={() => print()}>Imprimir o guardar como PDF</button><button className="boton suave" onClick={() => setInforme(false)}>Volver al experimento</button></div></div><div className="tarj hoja-informe"><h2>{e.titulo}</h2><p className="nota">{e.pregunta}</p>{autor && <p><b>{autor}</b></p>}<Informe d={datos()} /></div></article>;
   return <article className={'sim modo-' + modo}>
     <header className="sim-cab"><p className="migas"><Link to="/laboratorio">Laboratorio</Link> / {NOMBRE_AREA[e.area]}</p><h1>{e.titulo}</h1><p className="pregunta">{e.pregunta}</p>
       <p className="chips">{e.grados.map(g => <span key={g} className="chip">{NOMBRE_GRADO[g]}</span>)}<span className="chip suave">{e.tema}</span>{e.caracter === 'complementario' && <span className="chip suave">Complementario al programa</span>}{EN_3D.includes(e.id) && <Link className="chip" to={'/laboratorio/3d?estacion=' + e.id}>Ver en 3D</Link>}</p></header>
@@ -103,7 +108,7 @@ export function SimShell({ e }: { e: Experimento }) {
       <div aria-live="polite">{resp !== null && (resp === e.reto.ok ? <p className="aviso ok"><b>Correcto.</b> {e.reto.porque}</p> : <p className="aviso">Todavía no. Probalo en la simulación y volvé a elegir.</p>)}</div></section>}
 
     {modo !== 'aprender' && <section className="panel"><h2>Observaciones y conclusión</h2><div className="dos"><Campo l="¿Qué observaste?">{id => <textarea id={id} rows={4} value={b.obs} onChange={q => setB({ ...b, obs: q.target.value })} />}</Campo><Campo l="¿Qué concluís?" ayuda={b.hip ? `Tu hipótesis: «${b.hip}». ¿Los datos la apoyan?` : 'Apoyate en los datos registrados.'}>{id => <textarea id={id} rows={4} value={b.con} onChange={q => setB({ ...b, con: q.target.value })} />}</Campo></div>
-      {x.avisos}<div className="fila">{perfil ? <button className="boton fuerte" disabled={x.ocupado} onClick={() => x.correr(guardar)}>Guardar en mi cuaderno</button> : <Link className="boton fuerte" to={'/ingresar?volver=' + encodeURIComponent(location.pathname + location.search)}>Ingresá para guardar en tu cuaderno</Link>}<span className="nota">Mientras tanto, el borrador queda en este dispositivo.</span></div></section>}
+      {x.avisos}<div className="fila">{perfil ? <button className="boton fuerte" disabled={x.ocupado} onClick={() => x.correr(guardar)}>Guardar en mi cuaderno</button> : <Link className="boton fuerte" to={'/ingresar?volver=' + encodeURIComponent(location.pathname + location.search)}>Ingresá para guardar en tu cuaderno</Link>}<button className="boton suave" onClick={() => { setInforme(true); scrollTo(0, 0); }}>Informe para imprimir</button><span className="nota">Mientras tanto, el borrador queda en este dispositivo.</span></div></section>}
 
     <section className="ficha"><div><h2>El modelo y sus límites</h2><p>{e.modelo}.</p><ul>{e.limites.map(l => <li key={l}>{l}</li>)}</ul>{e.seguridad && <p className="aviso alerta"><b>En el laboratorio real:</b> {e.seguridad}</p>}</div>
       <div><h2>Instrumentos</h2><ul className="miniaturas">{e.instrumentos.map(i => <li key={i}><Link to={'/biblioteca/instrumentos/' + i}><Dibujo id={i} titulo="" />{instrumento(i)?.n}</Link></li>)}</ul><h2>Fuentes</h2><ul className="fuentes">{e.fuentes.map(f => <li key={f}>{FUENTES[f]?.u ? <a href={FUENTES[f].u} target="_blank" rel="noopener noreferrer">{FUENTES[f].t}</a> : FUENTES[f]?.t}</li>)}</ul></div></section>

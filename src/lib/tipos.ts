@@ -13,12 +13,14 @@ export interface Entrega { id: string; activity_id: string; course_id: string; s
 export interface Evento { id: string; course_id: string; title: string; notes: string; starts_at: string }
 export interface Foro { id: string; course_id: string; unit_id: string | null; author_id: string | null; title: string; kind: string; body: string; locked: boolean; hidden: boolean; created_at: string }
 export interface Post { id: string; forum_id: string; course_id: string; parent_id: string | null; author_id: string | null; body: string; hidden: boolean; created_at: string }
+export interface InsigniaDada { id: string; course_id: string; student_id: string; author_id: string | null; badge: string; note: string; visible: boolean; created_at: string }
 export interface Reporte { id: string; course_id: string; post_id: string; reporter_id: string | null; reason: string; status: string; created_at: string }
 export interface Tabla { columnas: string[]; filas: (string | number)[][] }
 export interface DatosCuaderno { hipotesis?: string; materiales?: string; observaciones?: string; tabla?: Tabla; grafico?: { x: number; y: number }; resultados?: string; conclusiones?: string; reflexion?: string; modalidad?: string }
 export interface Registro { id: string; user_id: string; title: string; experiment_id: string | null; data: DatosCuaderno; updated_at: string; created_at: string }
 export interface Articulo { id: string; title: string; subject: string; grades: string[]; topic: string; kind: string; body: string; url: string | null; source: string; published: boolean; created_at: string }
 
+export interface Visita { title: string; grade: string; subject: string; group_name: string; school_year: number; description: string; units: { id: string; title: string; description: string }[]; materials: Pick<Material, 'id' | 'unit_id' | 'title' | 'kind' | 'body' | 'url' | 'file_path' | 'file_name' | 'experiment_id'>[]; activities: Pick<Actividad, 'id' | 'unit_id' | 'title' | 'kind' | 'instructions' | 'questions' | 'attachments' | 'experiment_id' | 'due_at'>[]; events: { title: string; notes: string; starts_at: string }[] }
 export interface Consulta { eq?: Record<string, any>; in?: Record<string, any[]>; orden?: string; desc?: boolean; limite?: number }
 export interface Sesion { id: string; email: string }
 export interface Backend {
@@ -38,6 +40,9 @@ export interface Backend {
   rpc<T = any>(fn: string, args?: Record<string, any>): Promise<T>;
   subir(ruta: string, f: File): Promise<void>;
   enlace(ruta: string): Promise<string>;
+  /** Acceso de visita: contenido publicado de una clase, sin cuenta. `null` si el código no abre ninguna. */
+  visita(codigo: string): Promise<Visita | null>;
+  enlaceVisita(codigo: string, ruta: string): Promise<string>;
   listarArchivos(prefijo: string): Promise<string[]>;
   quitarArchivos(rutas: string[]): Promise<void>;
 }

@@ -8,6 +8,8 @@ test('docente asigna, estudiante experimenta y entrega, docente corrige', async 
   await entrar(p, /como docente/); await p.goto('/aulas');
   await p.getByRole('button', { name: 'Crear aula' }).click(); const m = p.getByRole('dialog');
   await m.getByLabel('Nombre del aula').fill('Física de prueba'); await m.getByRole('button', { name: 'Crear aula' }).click();
+  await expect(m).toBeVisible(); // sin el compromiso docente no se crea
+  for (const c of await m.getByRole('checkbox').all()) await c.check(); await m.getByRole('button', { name: 'Crear aula' }).click();
   await expect(p.getByRole('heading', { name: 'Física de prueba' })).toBeVisible(); const aula = p.url().match(/aulas\/([^/]+)/)![1];
   await p.goto(`/aulas/${aula}/integrantes`); const codigo = (await p.locator('.codigo').first().innerText()).trim(); expect(codigo.length).toBeGreaterThanOrEqual(6);
 
@@ -57,3 +59,40 @@ test('administración: verifica docentes y no abre el registro sin requisitos', 
 });
 
 test('una visita sin sesión no entra a las aulas', async ({ page: p }) => { await p.goto('/aulas'); await expect(p).toHaveURL(/ingresar/); });
+
+test('condiciones de uso y autorización para familias se leen sin cuenta', async ({ page: p }) => {
+  await p.goto('/'); await p.getByRole('link', { name: 'Condiciones de uso' }).click(); await expect(p.getByRole('heading', { level: 1, name: 'Condiciones de uso' })).toBeVisible(); await expect(p.getByText('no es un servicio oficial')).toBeVisible();
+  await p.goto('/autorizacion'); await p.getByLabel('Grupo y asignatura').fill('Física 9.º 3'); await expect(p.locator('.carta').getByText('Física 9.º 3')).toBeVisible();
+  await p.emulateMedia({ media: 'print' }); await expect(p.getByRole('button', { name: /Imprimir/ })).toBeHidden(); await expect(p.locator('.carta')).toBeVisible();
+});
+
+test('visita: con un código se ven los materiales sin cuenta, y el experimento da un informe imprimible', async ({ page: p }) => {
+  await p.goto('/'); await p.getByLabel('Código de visita').fill('demaaaaa'); await p.getByRole('button', { name: 'Entrar a la clase' }).click();
+  await expect(p.getByRole('heading', { level: 1, name: 'Ciencias Físico-Químicas 8.º' })).toBeVisible({ timeout: 60_000 }); await expect(p).toHaveURL(/clase\/DEMA-AAAA/);
+  await expect(p.getByText('¿Por qué flota el hielo?')).toBeVisible(); await expect(p.locator('main').getByText('Estudiante de prueba')).toHaveCount(0); await expect(p.getByRole('link', { name: 'Ingresar' })).toBeVisible();
+  await p.getByRole('link', { name: /Abrir «Densidad/ }).first().click(); await p.getByRole('tab', { name: /guiado/ }).click(); await p.getByLabel('¿Qué concluís?').fill('Es aluminio.'); await p.getByRole('button', { name: 'Informe para imprimir' }).click();
+  await p.getByLabel('Nombre y grupo').fill('Equipo 3'); await expect(p.locator('.hoja-informe')).toContainText('Equipo 3'); await expect(p.locator('.hoja-informe')).toContainText('Es aluminio.');
+  await p.goto('/clase/ZZZZ-ZZZZ'); await expect(p.getByText('Ese código no abre ninguna clase.')).toBeVisible({ timeout: 60_000 });
+});
+
+test('visita: la docente abre archivos por código y los corta al cerrar', async ({ page: p, context }) => {
+  await entrar(p, /como docente/); await p.goto('/aulas'); await p.locator('.curso').first().click(); await p.getByRole('link', { name: 'Materiales', exact: true }).click();
+  await p.getByRole('button', { name: 'Agregar material' }).click(); await p.getByLabel('Título').fill('Guía 1'); await p.getByLabel(/Archivo \(hasta/).setInputFiles({ name: 'guia.pdf', mimeType: 'application/pdf', buffer: Buffer.from('%PDF-1.4') }); await p.getByRole('button', { name: 'Guardar' }).click(); await expect(p.getByRole('heading', { name: 'Guía 1' })).toBeVisible();
+  const aula = p.url().replace(/\/materiales.*/, ''); await p.goto(aula + '/integrantes'); await expect(p.getByText('DEMA-AAAA', { exact: true })).toBeVisible(); await salir(p);
+  await p.goto('/clase/DEMA-AAAA'); const [v] = await Promise.all([context.waitForEvent('page'), p.getByRole('button', { name: 'Abrir guia.pdf' }).click()]); await expect(p.locator('.chip.mal')).toHaveCount(0); await v.close();
+  await entrar(p, /como docente/); await p.goto(aula + '/integrantes'); await p.getByRole('button', { name: 'Cerrar visitas' }).click(); await expect(p.getByRole('button', { name: 'Abrir acceso de visita' })).toBeVisible();
+  await p.goto('/clase/DEMA-AAAA'); await expect(p.getByText('Ese código no abre ninguna clase.')).toBeVisible();
+});
+
+test('insignias: la docente la entrega en privado y solo la ve quien la recibe', async ({ page: p }) => {
+  await entrar(p, /como docente/); await p.goto('/aulas'); await p.locator('.curso').first().click(); await p.getByRole('link', { name: 'Integrantes', exact: true }).click();
+  await p.locator('li', { hasText: 'Segunda estudiante' }).getByRole('button', { name: 'Dar insignia' }).click(); const d = p.getByRole('dialog'); await d.getByText('Mano amiga').click(); await d.getByLabel('Mensaje (opcional)').fill('Explicaste la balanza.'); await d.getByRole('button', { name: 'Entregar insignia' }).click(); await expect(p.getByRole('dialog')).toHaveCount(0);
+  const aula = p.url().replace(/\/integrantes.*/, ''); await p.goto(aula + '/insignias'); await expect(p.getByText('Explicaste la balanza.')).toBeVisible();
+  await salir(p); await entrar(p, /como estudiante/); await p.goto(aula + '/insignias'); await expect(p.getByText('Tu pregunta sobre el hielo')).toBeVisible(); await expect(p.getByText('Explicaste la balanza.')).toHaveCount(0); await expect(p.getByRole('button', { name: 'Dar una insignia' })).toHaveCount(0);
+  await p.goto('/perfil'); await expect(p.getByRole('heading', { name: 'Mis insignias' })).toBeVisible();
+});
+
+test('el tema es claro aunque el sistema esté en oscuro, y recuerda la elección', async ({ browser }) => {
+  const c = await browser.newContext({ colorScheme: 'dark', baseURL: 'http://localhost:4174' }), p = await c.newPage(), tema = () => p.evaluate(() => document.documentElement.dataset.tema);
+  await p.goto('/'); expect(await tema()).toBe('claro'); await p.getByRole('button', { name: 'Cambiar a tema oscuro' }).click(); await p.reload(); expect(await tema()).toBe('oscuro'); await c.close();
+});

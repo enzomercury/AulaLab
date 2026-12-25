@@ -1,1 +1,2 @@
-try { var t = localStorage.getItem('aulalab-tema'); if (t) document.documentElement.dataset.tema = t; } catch (e) {}
+// Claro siempre, salvo que la persona haya elegido el oscuro con el botón del encabezado.
+var t; try { t = localStorage.getItem('aulalab-tema'); } catch (e) {} document.documentElement.dataset.tema = t === 'oscuro' ? 'oscuro' : 'claro';

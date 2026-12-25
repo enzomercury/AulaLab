@@ -27,6 +27,6 @@ test('la mesa bloquea combinaciones fuera del catálogo o avisa', async ({ page:
 test('el buscador encuentra sin tildes y muestra la procedencia', async ({ page: p }) => { await p.goto('/buscar?q=pendulo'); await expect(p.getByRole('link', { name: /péndulo/i }).first()).toBeVisible(); });
 test('en un teléfono nada desborda el ancho', async ({ browser }) => {
   const c = await browser.newContext({ viewport: { width: 360, height: 740 }, isMobile: true, hasTouch: true, baseURL: 'http://localhost:4174' }), p = await c.newPage();
-  for (const r of ['/', '/laboratorio', '/laboratorio/titulacion?modo=guiado', '/laboratorio/mesa', '/biblioteca/sustancias', '/tabla-periodica', '/programas', '/ayuda', '/privacidad']) { await p.goto(r); await p.waitForLoadState('networkidle'); expect(await p.evaluate(() => document.documentElement.scrollWidth - innerWidth), r).toBeLessThanOrEqual(0); }
+  for (const r of ['/', '/laboratorio', '/laboratorio/titulacion?modo=guiado', '/laboratorio/mesa', '/biblioteca/sustancias', '/tabla-periodica', '/programas', '/ayuda', '/privacidad', '/clase', '/condiciones']) { await p.goto(r); await p.waitForLoadState('networkidle'); expect(await p.evaluate(() => document.documentElement.scrollWidth - innerWidth), r).toBeLessThanOrEqual(0); }
   await c.close();
 });

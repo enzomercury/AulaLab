@@ -7,8 +7,19 @@ Registrate como docente. La cuenta queda **en espera** hasta que la administraci
 ## Armar un aula
 
 1. **Aulas → Crear aula.** Indicá grado, grupo, asignatura, centro y año.
-2. En **Materiales**, creá las unidades. Con las flechas las reordenás cuando quieras.
-3. En **Integrantes** está el código. Compartilo con tu grupo y cerrá las inscripciones cuando ya se sumaron.
+2. Aceptá el **compromiso docente**: avisar a tu dirección y tener la autorización de las familias de estudiantes menores **antes** de compartir el código para sumarse con cuenta. Hay un [modelo para completar e imprimir](/autorizacion).
+3. En **Materiales**, creá las unidades. Con las flechas las reordenás cuando quieras.
+4. En **Integrantes** están los dos códigos. Elegí cuál usar:
+
+| | Código de visita | Código para sumarse con cuenta |
+|---|---|---|
+| ¿Se registran? | No, y no dejan datos | Sí, con correo y autorización de la familia si son menores |
+| Ven materiales, consignas y fechas | Sí | Sí |
+| Usan el laboratorio | Sí | Sí |
+| Entregan en la plataforma y reciben nota | No: imprimen o guardan en PDF el informe | Sí |
+| Insignias, foros, novedades y evaluaciones | No | Sí |
+
+El código de visita viene cerrado. Tocá **Abrir acceso de visita**, compartí el código o el enlace, y cerralo cuando quieras. Quien lo tenga puede pasárselo a otra persona: no publiques materiales, consignas ni fechas con nombres, notas o fotos de estudiantes. Para el código con cuenta, cerrá las inscripciones cuando ya se sumaron.
 
 ## Materiales
 
@@ -35,6 +46,12 @@ Una evaluación hecha en casa no garantiza autoría. AulaLab no vigila pantallas
 ## Foros
 
 Podés abrir foros temáticos, debates, hipótesis y resultados. Los estudiantes solo pueden iniciar preguntas. Podés cerrar un foro y ocultar o eliminar mensajes; los reportes aparecen arriba de la lista. No existe la mensajería privada.
+
+## Insignias
+
+En **Insignias**, o al lado de cada nombre en **Integrantes**, tocá **Dar insignia**: elegís a quién, qué reconocés (son doce) y, si querés, un mensaje. Podés retirarla cuando quieras.
+
+Por defecto la ven solo quien la recibe y sus docentes. Si marcás **Mostrarla en el muro del aula**, la ve todo el grupo. Reconocen formas de trabajar, no puntajes: no hay ranking. Conviene que la mayoría del grupo reciba alguna y que el mensaje diga qué hizo bien.
 
 ## Seguimiento
 

@@ -28,18 +28,21 @@ Relevamiento de diciembre de 2026. **No es asesoramiento jurídico**: antes de c
 - La administración no lee cuadernos ni entregas; ve solo mensajes reportados.
 - Registro de estudiantes cerrado por defecto.
 
+- Código de visita: una clase puede usarse sin que nadie se registre. Es la opción que menos datos trata (art. 7) y evita reunir autorizaciones, porque no se crean cuentas. No elimina todas las obligaciones: siguen existiendo las cuentas docentes y los registros técnicos de los proveedores.
+- Insignias privadas por defecto, sin puntos ni ranking.
+
 ## Lista previa al registro real
 
-- [ ] Definir quién es responsable: vos como persona, el centro o la ANEP. **Es la primera decisión**, porque de ella dependen las demás.
-- [ ] Obtener el aval de la dirección del centro.
+- [ ] Confirmar con la URCDP quién es responsable. **Esquema propuesto:** quien opera la plataforma responde por ella; cada docente decide si la usa, avisa a su dirección y reúne las autorizaciones de su grupo. Hay que consultar si el centro o la ANEP también son responsables.
+- [ ] Hacer revisar las [condiciones de uso](CONDICIONES-DE-USO.md) y el modelo de autorización por alguien con formación jurídica.
 - [ ] Inscribir la base de datos ante la URCDP.
 - [ ] Revisar la [política de privacidad](POLITICA-DE-PRIVACIDAD.md) y completar los datos de contacto.
 - [ ] Evaluar si corresponde designar delegado de protección de datos.
 - [ ] Aceptar el acuerdo de tratamiento de datos de Supabase.
-- [ ] Preparar la autorización para familias, con forma de entrega y archivo.
+- [ ] Explicar a cada docente cómo reunir y guardar las autorizaciones (`/autorizacion`).
 - [ ] Definir plazo de conservación y quién elimina las aulas al cierre.
 - [ ] Definir qué se hace ante un incidente y quién avisa.
 
 ## Límite conocido
 
-La casilla de autorización en el registro es una **declaración**: la plataforma no verifica quién la marca. La autorización firmada la conserva el centro.
+La casilla de autorización en el registro es una **declaración**: la plataforma no verifica quién la marca. La autorización firmada la conserva cada docente. El compromiso docente también es una declaración: queda la fecha en `courses.commitment_at`.

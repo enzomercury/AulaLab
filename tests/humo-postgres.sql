@@ -10,7 +10,7 @@ insert into auth.users(id,email,raw_user_meta_data) values
 begin; select set_config('request.jwt.claim.sub','00000000-0000-0000-0000-000000000001',true); set local role authenticated;
 select public.admin_set_teacher('00000000-0000-0000-0000-000000000003','verified'); commit;
 begin; select set_config('request.jwt.claim.sub','00000000-0000-0000-0000-000000000003',true); set local role authenticated;
-select public.create_course('{"title":"Aula","grade":"8","school_year":2027}');
+select public.create_course('{"title":"Aula","grade":"8","school_year":2027,"commitment":true}');
 do $$ begin assert (select count(*) from public.courses)=1, 'la docente ve su aula'; end $$; commit;
 begin; select set_config('request.jwt.claim.sub','00000000-0000-0000-0000-000000000002',true); set local role authenticated;
 do $$ begin assert (select count(*) from public.courses)=0, 'quien no integra el aula no la ve'; assert (select count(*) from public.profiles)=1, 'solo ve su perfil'; end $$; commit;
