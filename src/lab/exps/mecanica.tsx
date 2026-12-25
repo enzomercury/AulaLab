@@ -19,7 +19,7 @@ export const rampa: Experimento = {
 };
 
 export const referencia: Experimento = {
-  id: 'sistema-referencia', titulo: '¿Quién se mueve? Sistemas de referencia', area: 'fisica', grados: ['9', 'E2'], caracter: 'programa', tema: 'Sistemas de referencia y movimiento relativo',
+  id: 'sistema-referencia', continuo: ['obs'], titulo: '¿Quién se mueve? Sistemas de referencia', area: 'fisica', grados: ['9', 'E2'], caracter: 'programa', tema: 'Sistemas de referencia y movimiento relativo',
   pregunta: 'Si caminás por el pasillo de un ómnibus en marcha, ¿a qué velocidad vas?',
   conceptos: ['Decir que algo se mueve solo tiene sentido **respecto de un sistema de referencia**.', 'Para quien está en la vereda, tu velocidad es la del ómnibus más la tuya respecto del ómnibus.', 'Ningún observador está “equivocado”: describen el mismo hecho desde sistemas distintos.'],
   instrumentos: ['cronometro', 'regla'], modelo: 'v(persona/vereda) = v(persona/ómnibus) + v(ómnibus/vereda)', limites: ['Movimientos en una misma recta y con velocidad constante.', 'La suma simple vale para velocidades mucho menores que la de la luz.'], fuentes: ['openstax-fisica', 'fis9'],
@@ -190,4 +190,3 @@ export const colisiones: Experimento = {
   guia: [{ t: 'Masas iguales, choque elástico, el 2 quieto: ¿qué pasa? Registrá.', ok: c => c.filas.some(f => f.m1 === f.m2 && f.e === 1) }, { t: 'Repetí con e = 0 (quedan pegados).', ok: c => c.filas.some(f => f.e === 0) }, { t: 'Probá 5 choques distintos y compará p antes y después.', ok: filas(5) }],
   reto: { q: 'Un carrito de 1 kg a 4 m/s choca y queda pegado a otro de 1 kg quieto. Juntos van a…', ops: ['4 m/s', '2 m/s', '0 m/s'], ok: 1, porque: 'p = 1·4 = 2·v → v = 2 m/s. La mitad de la energía cinética se transformó.' },
 };
-void AGUA;

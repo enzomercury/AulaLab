@@ -73,7 +73,7 @@ export const panelSolar: Experimento = {
 };
 
 export const eolica: Experimento = {
-  id: 'energia-eolica', titulo: 'Energía eólica', area: 'general', grados: ['8', 'E3'], caracter: 'programa', tema: 'Recursos energéticos: energía eólica',
+  id: 'energia-eolica', continuo: true, titulo: 'Energía eólica', area: 'general', grados: ['8', 'E3'], caracter: 'programa', tema: 'Recursos energéticos: energía eólica',
   pregunta: 'Si el viento sopla el doble de fuerte, ¿se genera el doble de energía?',
   conceptos: ['Un aerogenerador transforma energía **cinética** del aire en energía eléctrica.', 'La potencia del viento depende del **cubo** de su velocidad: al doble de velocidad, ocho veces más potencia.', 'Ninguna turbina puede extraer más del 59,3 % (límite de Betz). En la última década la eólica pasó a ser una parte importante de la generación eléctrica uruguaya.'],
   instrumentos: ['anemometro', 'multimetro'], modelo: 'P = ½·ρ·π·r²·v³·Cp, limitada a la potencia nominal ;  arranca a 3 m/s y se detiene a 25 m/s', limites: ['Cp = 0,42 constante y densidad del aire 1,225 kg/m³.', 'Viento uniforme en todo el círculo de las palas.', 'Potencia nominal calculada para 12 m/s.'], fuentes: ['openstax-fisica', 'miem', 'cfq8'],

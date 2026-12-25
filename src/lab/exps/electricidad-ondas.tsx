@@ -45,7 +45,7 @@ export const oersted: Experimento = {
 };
 
 export const induccion: Experimento = {
-  id: 'induccion-electromagnetica', titulo: 'Inducción: generar corriente con un imán', area: 'fisica', grados: ['E1', 'E3'], caracter: 'programa', tema: 'Inducción electromagnética',
+  id: 'induccion-electromagnetica', continuo: true, titulo: 'Inducción: generar corriente con un imán', area: 'fisica', grados: ['E1', 'E3'], caracter: 'programa', tema: 'Inducción electromagnética',
   pregunta: '¿Cómo se produce la electricidad en Salto Grande o en un aerogenerador?',
   conceptos: ['Un campo magnético **quieto** no produce corriente en una bobina. Lo que induce corriente es que el flujo magnético **cambie**.', '**Ley de Faraday**: la fem inducida es proporcional al número de vueltas y a la rapidez con que cambia el flujo.', '**Ley de Lenz**: la corriente inducida se opone al cambio que la produce. Por eso cuesta hacer girar un generador con carga.'],
   instrumentos: ['bobina', 'iman', 'multimetro'], modelo: 'ε = −N·dΦ/dt ;  Φ(x) = Φ₀/(1 + (x/a)²)^(3/2) ;  x = A·cos(2πft)', limites: ['Imán tratado como dipolo sobre el eje de la bobina, con Φ₀ = 0,20 mWb y a = 3 cm.', 'Bobina sin carga: se mide la fem, no la corriente.'], fuentes: ['openstax-fisica', 'fis10', 'fis12'],
@@ -59,7 +59,7 @@ export const induccion: Experimento = {
 };
 
 export const cuerda: Experimento = {
-  id: 'ondas-cuerda', titulo: 'Ondas estacionarias en una cuerda', area: 'fisica', grados: ['E1', 'E3'], caracter: 'programa', tema: 'Ondas periódicas e interferencia',
+  id: 'ondas-cuerda', continuo: true, titulo: 'Ondas estacionarias en una cuerda', area: 'fisica', grados: ['E1', 'E3'], caracter: 'programa', tema: 'Ondas periódicas e interferencia',
   pregunta: '¿Por qué una cuerda de guitarra solo da ciertas notas?',
   conceptos: ['La rapidez de una onda en una cuerda depende de la **tensión** y de la masa por metro, no de la frecuencia.', 'La onda que va y la que vuelve **interfieren**. A ciertas frecuencias forman una onda **estacionaria**, con nodos (quietos) y vientres.', 'Esas frecuencias son los **armónicos**: fₙ = n·v/(2L).'],
   instrumentos: ['generador-ondas', 'regla'], modelo: 'v = √(T/μ) ;  λ = v/f ;  fₙ = n·v/(2L)', limites: ['Cuerda ideal con extremos fijos; la amplitud fuera de resonancia se calcula con la respuesta de una cuerda excitada con leve amortiguamiento.', 'El movimiento está enlentecido para que se vea.'], fuentes: ['openstax-fisica', 'fis10'],
@@ -98,7 +98,7 @@ export const capacitor: Experimento = {
 
 const MF: Record<string, [string, number, string]> = { cs: ['Cesio', 2.14, '#d9c27a'], na: ['Sodio', 2.36, '#c3ccd1'], zn: ['Cinc', 4.33, '#9aa7ae'], cu: ['Cobre', 4.65, '#c56f3d'] };
 export const fotoelectrico: Experimento = {
-  id: 'efecto-fotoelectrico', titulo: 'Efecto fotoeléctrico', area: 'fisica', grados: ['E3'], caracter: 'programa', tema: 'Física del siglo XX: cuantización',
+  id: 'efecto-fotoelectrico', continuo: true, titulo: 'Efecto fotoeléctrico', area: 'fisica', grados: ['E3'], caracter: 'programa', tema: 'Física del siglo XX: cuantización',
   pregunta: '¿Por qué una luz roja intensa no arranca electrones y una violeta tenue sí?',
   conceptos: ['La luz puede arrancar electrones de un metal, pero solo si su **frecuencia** supera un mínimo.', 'Einstein (1905): la luz intercambia energía en paquetes, los **fotones**, de energía E = h·f. Cada electrón absorbe uno.', 'Aumentar la **intensidad** agrega fotones (más electrones), no más energía a cada uno.'],
   instrumentos: ['fuente', 'multimetro'], modelo: 'E꜀(máx) = h·f − φ ;  V(frenado) = E꜀(máx)/e', limites: ['Un electrón por cada 1 % de intensidad: la escala de corriente es ilustrativa.', 'Funciones trabajo de superficies limpias; cambian según la cara cristalina.'], fuentes: ['openstax-fisica', 'crc', 'fis12'],
@@ -110,7 +110,7 @@ export const fotoelectrico: Experimento = {
 };
 
 export const resonancia: Experimento = {
-  id: 'resonancia', titulo: 'Oscilaciones forzadas y resonancia', area: 'fisica', grados: ['E3'], caracter: 'programa', tema: 'Oscilaciones amortiguadas y resonancia',
+  id: 'resonancia', continuo: true, titulo: 'Oscilaciones forzadas y resonancia', area: 'fisica', grados: ['E3'], caracter: 'programa', tema: 'Oscilaciones amortiguadas y resonancia',
   pregunta: '¿Por qué un puente puede oscilar peligrosamente si se camina a cierto ritmo?',
   conceptos: ['Todo sistema elástico tiene una **frecuencia natural** f₀, que depende de su masa y rigidez.', 'Si se lo empuja con una frecuencia cercana a f₀, la amplitud crece mucho: es la **resonancia**.', 'El **amortiguamiento** limita esa amplitud. En arquitectura se agregan amortiguadores a puentes y edificios altos.'],
   instrumentos: ['resorte', 'generador-ondas'], modelo: 'A = (F₀/m)/√((ω₀² − ω²)² + (b·ω/m)²) ;  f₀ = √(k/m)/2π', limites: ['Un único modo de vibración y régimen estacionario (después de los primeros segundos).', 'F₀ = 1 N; el dibujo limita la amplitud a la pantalla.'], fuentes: ['openstax-fisica', 'fis12'],

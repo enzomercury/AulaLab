@@ -53,6 +53,6 @@ export function crearSupabase(url: string, clave: string): Backend {
       const ver = async (d: string) => { for (const o of ok(await b.list(d, { limit: 1000 })) ?? []) o.id ? out.push(`${d}/${o.name}`) : await ver(`${d}/${o.name}`); };
       await ver(p); return out;
     },
-    async quitarArchivos(r) { if (r.length) ok(await b.remove(r)); },
+    async quitarArchivos(r) { for (let i = 0; i < r.length; i += 500) ok(await b.remove(r.slice(i, i + 500))); },
   };
 }

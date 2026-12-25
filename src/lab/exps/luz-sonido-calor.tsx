@@ -88,7 +88,7 @@ function Tono({ f, A, on }: { f: number; A: number; on: boolean }) {
   return null;
 }
 export const sonido: Experimento = {
-  id: 'sonido-tono', titulo: 'Tono e intensidad del sonido', area: 'fisica', grados: ['7', 'E1'], caracter: 'programa', tema: 'Sonido: frecuencia y amplitud',
+  id: 'sonido-tono', continuo: true, titulo: 'Tono e intensidad del sonido', area: 'fisica', grados: ['7', 'E1'], caracter: 'programa', tema: 'Sonido: frecuencia y amplitud',
   pregunta: '¿Qué cambia en la onda cuando un sonido es más agudo? ¿Y cuando es más fuerte?',
   conceptos: ['El sonido es una **onda mecánica**: necesita un medio (aire, agua, sólido) para propagarse.', 'La **frecuencia** (hertz, Hz) determina el **tono**: más frecuencia, más agudo. Período T = 1/f.', 'La **amplitud** determina la **intensidad**: más amplitud, más fuerte. La persona joven promedio oye de 20 Hz a 20 000 Hz.'],
   instrumentos: ['osciloscopio', 'diapason'], modelo: 'T = 1/f ;  λ = v/f ;  v ≈ 331,3 + 0,606·T(°C) m/s', limites: ['Tono puro (senoidal); los instrumentos musicales producen además armónicos.', 'La intensidad que escuchás depende del volumen de tu equipo: bajalo antes de empezar.', 'Los parlantes de celulares reproducen mal los tonos graves.'], fuentes: ['openstax-fisica', 'cfq7', 'fis10'],
@@ -199,4 +199,3 @@ export const rebote: Experimento = {
   guia: [{ t: 'Soltá la pelota desde 1,5 m y registrá el primer rebote.', ok: filas(1) }, { t: 'Con la misma pelota, probá 5 alturas.', ok: distintos('h0', 5) }, { t: 'La pendiente es la fracción de energía que se conserva. Compará dos pelotas.', ok: distintos('p', 2) }],
   reto: { q: 'Una pelota recupera el 50 % de la altura en cada rebote. Cae de 2 m. ¿A qué altura llega en el tercer rebote?', ops: ['0,25 m', '0,50 m', '0 m'], ok: 0, porque: '2 → 1 → 0,5 → 0,25 m.' },
 };
-void AGUA; void azar; void Mechero; void Regla; void Vaso;

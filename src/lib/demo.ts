@@ -86,11 +86,12 @@ export async function crearDemo(): Promise<Backend> {
     async listarArchivos(p) { return (await q('select name from storage.objects where name like $1', [p + '/%'])).map(r => r.name); },
     async quitarArchivos(r) { for (const n of r) await q('delete from storage.objects where name=$1', [n]); },
   };
-  if (!(await db.query<any>(`select to_regclass('public.audit_log') t`)).rows[0].t) {
+  if (!(await db.query<any>(`select to_regclass('private.demo_listo') t`)).rows[0].t) {
     localStorage.removeItem(LS); ses = null;
     await db.exec(`drop schema public cascade; create schema public; drop schema if exists private cascade; drop schema if exists storage cascade; drop schema if exists auth cascade;`);
     await db.exec(shim); await db.exec(m1); await db.exec(m2);
     await sembrar({ admin: s => db.exec(s), alta: registrarDirecto, como: async (s, f) => { ses = s; try { return await f(be); } finally { ses = null; } } });
+    await db.exec('create table private.demo_listo()'); // marca que la carga inicial no quedó por la mitad
   }
   return be;
 }

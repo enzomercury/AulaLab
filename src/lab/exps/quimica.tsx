@@ -34,7 +34,7 @@ function CajaLJ({ v, andando }: { v: any; andando: boolean }) {
 }
 const estadoArgon = (T: number) => T < -189.3 ? 'sólido' : T < -185.8 ? 'líquido' : 'gas';
 export const particulas: Experimento = {
-  id: 'modelo-particulas', titulo: 'Sólido, líquido y gas por dentro', area: 'quimica', grados: ['8', '9', 'E2'], caracter: 'programa', tema: 'Modelo discontinuo y estados de agregación',
+  id: 'modelo-particulas', continuo: true, titulo: 'Sólido, líquido y gas por dentro', area: 'quimica', grados: ['8', '9', 'E2'], caracter: 'programa', tema: 'Modelo discontinuo y estados de agregación',
   pregunta: 'Si las partículas son las mismas, ¿qué cambia entre un sólido y un gas?',
   conceptos: ['El modelo de partículas explica los estados por la **distancia**, el **orden** y el **movimiento** de las partículas, no porque las partículas mismas cambien.', 'En el sólido vibran en posiciones ordenadas; en el líquido se deslizan; en el gas se mueven casi sin interactuar.', 'La **temperatura** está relacionada con la energía cinética media de las partículas.'],
   instrumentos: ['termometro'], modelo: 'Dinámica molecular 2D con potencial de Lennard-Jones y termostato; Eₖ media = 3/2·k·T ;  v = √(3RT/M)', limites: ['La simulación es bidimensional y con pocas decenas de partículas: el paso entre estados es gradual y no ocurre exactamente a la temperatura del argón real.', 'El estado indicado y la rapidez media corresponden al argón a 1 atm.', 'Las partículas están enormemente ampliadas y no tienen color.'], fuentes: ['openstax-quimica', 'cfq8', 'nist'],
@@ -101,7 +101,7 @@ const CAM: Record<string, { n: string; q: boolean; ev: string; T: (t: number) =>
   bicarb: { n: 'Bicarbonato con vinagre', q: true, ev: 'se desprende un gas; baja la temperatura', T: t => 20 - 5 * t, rev: 'no por medios físicos', ec: 'NaHCO₃ + CH₃COOH → CH₃COONa + H₂O + CO₂', c: ['#eef3e2', '#f4f7ee'] }, cobre: { n: 'Clavo de hierro en sulfato de cobre', q: true, ev: 'se deposita cobre; la disolución pierde color', T: t => 20 + 4 * t, rev: 'no por medios físicos', ec: 'Fe + Cu²⁺ → Fe²⁺ + Cu', c: ['#2f7fd0', '#a9cdb5'] },
   vela: { n: 'Vela encendida', q: true, ev: 'emite luz y calor; se forman gases', T: t => 20 + 780 * t, rev: 'no por medios físicos', ec: 'C₂₅H₅₂ + 38 O₂ → 25 CO₂ + 26 H₂O', c: ['#f3ead2', '#f3ead2'] } };
 export const cambios: Experimento = {
-  id: 'cambios-fisicos-quimicos', titulo: '¿Cambio físico o químico?', area: 'quimica', grados: ['9'], caracter: 'programa', tema: 'Cambios físicos y químicos',
+  id: 'cambios-fisicos-quimicos', continuo: ['dec'], titulo: '¿Cambio físico o químico?', area: 'quimica', grados: ['9'], caracter: 'programa', tema: 'Cambios físicos y químicos',
   pregunta: '¿Qué pistas indican que se formaron sustancias nuevas?',
   conceptos: ['En un **cambio físico** las sustancias siguen siendo las mismas (cambia el estado, la forma, la mezcla).', 'En un **cambio químico** se forman sustancias nuevas. Pistas: desprendimiento de gas, cambio de color, sólido que precipita, variación de temperatura, luz.', 'Una pista sola **no alcanza**: disolver sal también enfría, y hervir también forma burbujas.'],
   instrumentos: ['tubo-ensayo', 'termometro', 'balanza'], modelo: 'Catálogo de siete procesos con ecuación, evidencias y variación de temperatura tabuladas', limites: ['Las variaciones de temperatura son órdenes de magnitud y dependen de las cantidades.', 'El tiempo está acelerado: oxidar un clavo lleva días.'], seguridad: 'Este catálogo es cerrado: solo incluye procesos conocidos. No mezcles sustancias “para ver qué pasa”.', fuentes: ['openstax-quimica', 'qui9'],
@@ -270,4 +270,3 @@ export const equilibrio: Experimento = {
   guia: [{ t: 'Registrá la disociación a 5 temperaturas.', ok: distintos('T', 5) }, { t: 'A 25 °C, comprimí el gas a la mitad: ¿qué pasa con Kp y con la cantidad de NO₂?', ok: distintos('V', 2) }, { t: 'Explicá ambos cambios con el principio de Le Châtelier.' }],
   reto: { q: 'Al reducir el volumen a temperatura constante, el equilibrio N₂O₄ ⇌ 2 NO₂…', ops: ['se desplaza hacia N₂O₄, porque hay menos moles de gas', 'se desplaza hacia NO₂', 'cambia el valor de Kp'], ok: 0, porque: 'Aumenta la presión y el sistema se opone formando menos moles de gas. Kp solo depende de la temperatura.' },
 };
-void Mechero; void S; void MESA; void Termometro;

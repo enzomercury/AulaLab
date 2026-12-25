@@ -20,6 +20,8 @@ export interface Experimento {
   controles: Control[];
   /** Si existe, el fenómeno evoluciona: `max` en unidades de simulación, `vel` = unidades por segundo real. */
   tiempo?: { max: (v: Vars) => number; vel: (v: Vars) => number; u: string };
+  /** Controles que no reinician el tiempo al cambiar (`true`: ninguno lo reinicia, para fenómenos estacionarios). */
+  continuo?: true | string[];
   /** Modelo científico puro: sin interfaz, comprobado en tests/modelos.test.ts. */
   calc: (v: Vars, t: number) => Record<string, any>;
   lecturas: Lectura[];
