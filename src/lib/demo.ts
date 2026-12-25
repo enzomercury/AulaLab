@@ -17,17 +17,20 @@ const limpio = (e: any) => {
 };
 
 export async function crearDemo(): Promise<Backend> {
-  const db = await PGlite.create({ dataDir: 'idb://' + BASE, relaxedDurability: true, parsers: { 1184: (v: string) => new Date(v).toISOString(), 1700: Number, 20: Number } });
+  const db = await PGlite.create({ dataDir: 'idb://' + BASE, parsers: { 1184: (v: string) => new Date(v).toISOString(), 1700: Number, 20: Number } });
   let ses: Sesion | null = JSON.parse(localStorage.getItem(LS) ?? 'null');
   const oyentes = new Set<(e: string) => void>();
   const poner = (s: Sesion | null) => { ses = s; s ? localStorage.setItem(LS, JSON.stringify(s)) : localStorage.removeItem(LS); oyentes.forEach(f => f(s ? 'SIGNED_IN' : 'SIGNED_OUT')); };
   const q = async (sql: string, args: any[] = [], quien = ses) => {
     try {
-      return await db.transaction(async tx => {
+      const r = await db.transaction(async tx => {
         await tx.query(`select set_config('request.jwt.claim.sub',$1,true)`, [quien?.id ?? '']);
         await tx.exec(`set local role ${quien ? 'authenticated' : 'anon'}`);
         return (await tx.query<any>(sql, args)).rows;
       });
+      // PGlite no vuelca a IndexedDB al cerrar una transacción: una consulta suelta posterior sí lo hace. Sin esto, recargar pierde el último cambio.
+      if (!/^select \* /i.test(sql)) await db.query('select 1');
+      return r;
     } catch (e) { throw limpio(e); }
   };
   const donde = (eq: Record<string, any>, a: any[], en: Record<string, any[]> = {}) => {

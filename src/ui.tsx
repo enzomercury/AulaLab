@@ -63,7 +63,7 @@ export const fechaHora = f({ weekday: 'short', day: 'numeric', month: 'short', h
 export const fechaCorta = f({ day: 'numeric', month: 'short', year: 'numeric' });
 /** Valor para <input type="datetime-local"> en hora local. */
 export const paraInput = (s: string | null) => { if (!s) return ''; const d = new Date(s); return new Date(d.getTime() - d.getTimezoneOffset() * 6e4).toISOString().slice(0, 16); };
-export function descargar(nombre: string, texto: string, tipo = 'text/plain') { const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([texto], { type: tipo + ';charset=utf-8' })); a.download = nombre; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 1e4); }
+export function descargar(nombre: string, texto: string, tipo = 'text/plain') { const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([texto], { type: tipo + ';charset=utf-8' })); a.download = nombre.normalize('NFD').replace(/[\u0300-\u036f]/g, ''); document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 1e4); }
 /** Separador `;` y coma decimal: así lo abre bien una planilla configurada en español. Neutraliza fórmulas en textos. */
 export const aCSV = (filas: unknown[][]) => '\ufeff' + filas.map(r => r.map(c => { let s = typeof c === 'number' ? String(c).replace('.', ',') : String(c ?? ''); if (typeof c !== 'number' && /^[=+\-@\t\r]/.test(s)) s = "'" + s; return /[";\n]/.test(s) ? `"${s.replace(/"/g, '""')}"` : s; }).join(';')).join('\r\n');
 export const sinTildes = (s: string) => s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[₀-₉]/g, c => String(c.charCodeAt(0) - 0x2080));

@@ -146,6 +146,7 @@ describe('foros', () => {
     await como('beto', `insert into public.reports(course_id,post_id,reporter_id,reason) values ($1,$2,$3,'ofensivo')`, [curso, p, id.beto]);
     expect(await como('jefa', `select * from public.posts`)).toHaveLength(1);
     expect(await como('beto', `select * from public.reports`)).toHaveLength(0);
+    expect(await como('profe', `select * from public.reports where course_id=$1 and status=$2`, [curso, 'abierto'])).toHaveLength(1);
     await como('profe', `update public.posts set hidden=true where id=$1`, [p]);
     expect(await como('beto', `select * from public.posts`)).toHaveLength(0);
   });
