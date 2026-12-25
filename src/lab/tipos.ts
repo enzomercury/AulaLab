@@ -23,7 +23,8 @@ export interface Experimento {
   /** Modelo científico puro: sin interfaz, comprobado en tests/modelos.test.ts. */
   calc: (v: Vars, t: number) => Record<string, any>;
   lecturas: Lectura[];
-  grafico: { x: string; y: string; recta?: boolean };
+  /** Ejes sugeridos. Se omite si el fenómeno no se estudia con un gráfico. */
+  grafico?: { x: string; y: string; recta?: boolean };
   Escena: (p: EscenaProps) => ReactElement;
   guia: Paso[];
   reto: { q: string; ops: string[]; ok: number; porque: string };
