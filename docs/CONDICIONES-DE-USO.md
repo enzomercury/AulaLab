@@ -32,7 +32,7 @@ Cualquier integrante puede reportar un mensaje. La persona docente puede ocultar
 Al crear un aula te comprometés a:
 
 1. **Avisar a la dirección de tu centro** que vas a usar AulaLab y respetar sus normas.
-2. **Tener la autorización de la madre, el padre o el tutor** de cada estudiante menor antes de compartir el código, y guardar los comprobantes.
+2. **Tener la autorización de la madre, el padre o el tutor** de cada estudiante menor antes de compartir el código para sumarse con cuenta, y guardar los comprobantes. El **código de visita**, que no crea cuentas, no requiere esa autorización; a cambio, no publiques ahí materiales, consignas ni fechas con nombres, notas o fotos de estudiantes.
 3. Ofrecer una alternativa equivalente a quien no se registre, **sin que eso afecte su calificación**.
 4. No cargar información de salud, situaciones familiares ni sanciones.
 5. Moderar los foros de tu aula y atender los reportes.

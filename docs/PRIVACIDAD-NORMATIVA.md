@@ -28,6 +28,9 @@ Relevamiento de diciembre de 2026. **No es asesoramiento jurídico**: antes de c
 - La administración no lee cuadernos ni entregas; ve solo mensajes reportados.
 - Registro de estudiantes cerrado por defecto.
 
+- Código de visita: una clase puede usarse sin que nadie se registre. Es la opción que menos datos trata (art. 7) y evita reunir autorizaciones, porque no se crean cuentas. No elimina todas las obligaciones: siguen existiendo las cuentas docentes y los registros técnicos de los proveedores.
+- Insignias privadas por defecto, sin puntos ni ranking.
+
 ## Lista previa al registro real
 
 - [ ] Confirmar con la URCDP quién es responsable. **Esquema propuesto:** quien opera la plataforma responde por ella; cada docente decide si la usa, avisa a su dirección y reúne las autorizaciones de su grupo. Hay que consultar si el centro o la ANEP también son responsables.

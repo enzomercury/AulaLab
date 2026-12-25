@@ -77,7 +77,7 @@ function FormCargado({ a, p, listo, claves }: { a: Partial<Actividad>; p: PropsA
 }
 
 /* ---------- Detalle ---------- */
-function Preguntas({ q, r, set }: { q: Pregunta[]; r: Record<string, any>; set?: (k: string, v: any) => void }) {
+export function Preguntas({ q, r, set }: { q: Pregunta[]; r: Record<string, any>; set?: (k: string, v: any) => void }) {
   return <>{q.map((z, i) => <fieldset key={z.id} className="pregunta-ed" disabled={!set}><legend className="oculto">Pregunta {i + 1}</legend><div><b>{i + 1}.</b> <Md>{z.texto}</Md></div>{z.tipo === 'instrumento' && z.instrumento && <Dibujo id={z.instrumento} titulo="Instrumento a identificar" />}
     {z.tipo === 'abierta' ? <textarea aria-label={`Respuesta ${i + 1}`} rows={4} value={r[z.id] ?? ''} onChange={e => set?.(z.id, e.target.value)} /> : z.tipo === 'vf' ? <div className="fila">{[true, false].map(v => <label key={String(v)} className="check"><input type="radio" name={'r' + z.id} checked={r[z.id] === v} onChange={() => set?.(z.id, v)} />{v ? 'Verdadero' : 'Falso'}</label>)}</div>
       : z.tipo === 'relacionar' ? <div className="pila">{z.izquierda?.map((l, j) => <label key={j} className="fila"><span style={{ minWidth: 140 }}>{l}</span><select style={{ maxWidth: 280 }} value={r[z.id]?.[j] ?? ''} onChange={e => set?.(z.id, { ...r[z.id], [j]: e.target.value })}><option value="">Elegir…</option>{z.derecha?.map((o, n) => <option key={n} value={n}>{o}</option>)}</select></label>)}</div>

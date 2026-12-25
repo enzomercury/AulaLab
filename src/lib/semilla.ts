@@ -43,4 +43,10 @@ export async function sembrar({ admin, alta, como }: Ctx) {
     await b.crear<Post>('posts', { forum_id: r.f.id, course_id: r.c, author_id: est2.id, body: 'Creo que se derrite después, porque la lana no fabrica calor: solo frena el que viene de afuera.' });
     await b.rpc('submit_activity', { p: { activity_id: r.a2.id, answers: { q1: 2, q2: true, q3: { '0': '1', '1': '2', '2': '0' }, q4: 1 } } });
   });
+  await como(doc, async b => {
+    const dar = (s: string, badge: string, note: string, visible: boolean) => b.crear('course_badges', { course_id: r.c, student_id: s, author_id: doc.id, badge, note, visible });
+    await dar(est2.id, 'argumento-solido', 'Explicaste muy bien por qué la lana no fabrica calor.', true); await dar(est.id, 'buena-pregunta', 'Tu pregunta sobre el hielo nos ordenó toda la clase.', true); await dar(est.id, 'medicion-precisa', '', false);
+    await b.rpc('set_guest_access', { p_course: r.c, p_open: true });
+  });
+  await admin(`update public.guest_codes set code='DEMAAAAA'`);
 }

@@ -48,6 +48,12 @@ export function crearSupabase(url: string, clave: string): Backend {
     async rpc(fn, args = {}) { return ok(await c.rpc(fn, args)) as any; },
     async subir(ruta, f) { ok(await b.upload(ruta, f, { contentType: f.type || undefined })); },
     async enlace(ruta) { return ok(await b.createSignedUrl(ruta, 3600))!.signedUrl; },
+    async visita(p_code) { return ok(await c.rpc('guest_course', { p_code })) as any; },
+    // Cliente aparte, sin sesión: el código viaja en un encabezado que la regla de permisos comprueba.
+    async enlaceVisita(codigo, ruta) {
+      const v = createClient(url, clave, { auth: { persistSession: false, autoRefreshToken: false, detectSessionInUrl: false, storageKey: 'aulalab-visita' }, global: { headers: { 'x-aulalab-codigo': codigo } } });
+      return ok(await v.storage.from('aulas').createSignedUrl(ruta, 3600))!.signedUrl;
+    },
     async listarArchivos(p) {
       const out: string[] = [];
       const ver = async (d: string) => { for (const o of ok(await b.list(d, { limit: 1000 })) ?? []) o.id ? out.push(`${d}/${o.name}`) : await ver(`${d}/${o.name}`); };

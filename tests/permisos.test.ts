@@ -158,6 +158,39 @@ describe('foros', () => {
   });
 });
 
+describe('insignias y visitas', () => {
+  it('insignias: las da la docente del aula y son privadas salvo que se publiquen', async () => {
+    const dar = (q: string, a: string, extra: any = {}) => como(q, `insert into public.course_badges(course_id,student_id,author_id,badge,visible) values ($1,$2,$3,$4,$5) returning id`, [curso, id[a], extra.autor ?? id[q], extra.b ?? 'buena-pregunta', !!extra.v]);
+    await dar('profe', 'ana'); const [v] = await dar('profe', 'ana', { v: true });
+    await expect(dar('ana', 'ana')).rejects.toThrow(); await expect(dar('profe2', 'ana')).rejects.toThrow(); // ni estudiantes ni docentes de otra aula
+    await expect(dar('profe', 'ajena')).rejects.toThrow(); await expect(dar('profe', 'ana', { autor: id.profe2 })).rejects.toThrow(); // no integra el aula; no se firma por otra persona
+    const ve = async (q: string) => (await como(q, `select id from public.course_badges where course_id=$1`, [curso])).length;
+    expect([await ve('ana'), await ve('beto'), await ve('profe'), await ve('ajena'), await ve('profe2')]).toEqual([2, 1, 2, 0, 0]);
+    await como('ana', `delete from public.course_badges where id=$1`, [(v as any).id]); expect(await ve('ana')).toBe(2);
+    await expect(como('profe', `update public.course_badges set note='x'`)).rejects.toThrow(); await expect(como(null, `select * from public.course_badges`)).rejects.toThrow();
+    expect((await como('ana', `select public.export_my_data() d`))[0].d.insignias.length).toBe(2);
+  });
+  it('visita: el código muestra solo lo publicado, sin personas, y abre solo sus archivos', async () => {
+    const f = [`${curso}/materiales/a.pdf`, `${curso}/materiales/borrador.pdf`, `${curso}/entregas/x/y/z.pdf`];
+    for (const n of f) await db.query(`insert into storage.objects(bucket_id,name) values ('aulas',$1)`, [n]);
+    await db.query(`insert into public.materials(course_id,title,kind,file_path,published) values ($1,'Guía','pdf',$2,true),($1,'Sin publicar','pdf',$3,false)`, [curso, f[0], f[1]]);
+    await db.query(`insert into public.activities(course_id,kind,title,is_exam) values ($1,'cuestionario','Prueba escrita',true)`, [curso]);
+    const abrir = (q: string, o: boolean, r = false) => como(q, `select public.set_guest_access($1,$2,$3)`, [curso, o, r]);
+    await expect(abrir('ana', true)).rejects.toThrow(/Solo/); await expect(abrir('profe2', true)).rejects.toThrow(/Solo/);
+    await abrir('profe', true); const cod = async () => (await como('profe', `select code from public.guest_codes`))[0].code as string; const c1 = await cod();
+    expect(c1).toMatch(/^[A-Z2-9]{8}$/); expect(await como('ana', `select * from public.guest_codes`)).toEqual([]); await expect(como(null, `select * from public.guest_codes`)).rejects.toThrow();
+    const ver = async (c: string) => (await como(null, `select public.guest_course($1) d`, [c]))[0].d;
+    const d = await ver(c1.slice(0, 4).toLowerCase() + '-' + c1.slice(4)), txt = JSON.stringify(d);
+    expect(d.materials.map((m: any) => m.title)).toEqual(['Guía']); expect(txt).not.toContain('Prueba escrita'); for (const x of ['profe', 'ana', 'beto']) { expect(txt).not.toContain(id[x]); expect(txt).not.toContain(`"${x}"`); }
+    const archivos = (c: string) => db.transaction(async tx => { await tx.query(`select set_config('request.headers',$1,true)`, [c && JSON.stringify({ 'x-aulalab-codigo': c })]); await tx.exec('set local role anon'); return (await tx.query<any>(`select name from storage.objects`)).rows.map(r => r.name); });
+    expect(await archivos(c1)).toEqual([f[0]]); expect(await archivos('')).toEqual([]); expect(await archivos('AAAAAAAA')).toEqual([]);
+    for (const t of ['courses', 'materials', 'activities', 'profiles']) await expect(como(null, `select * from public.${t}`)).rejects.toThrow();
+    await abrir('profe', true, true); expect(await cod()).not.toBe(c1); expect(await ver(c1)).toBeNull(); expect(await ver('')).toBeNull();
+    const c2 = await cod(); await abrir('profe', false); expect(await ver(c2)).toBeNull(); expect(await archivos(c2)).toEqual([]);
+    await db.query(`delete from storage.objects where name = any($1)`, [f]); await db.query(`delete from public.materials where file_path = any($1)`, [f]); await db.query(`delete from public.activities where is_exam`);
+  });
+});
+
 describe('archivos y datos personales', () => {
   it('las entregas ajenas no se leen ni se suben', async () => {
     const ruta = `${curso}/entregas/${act}/${id.ana}/informe.pdf`, q = `insert into storage.objects(bucket_id,name) values ('aulas',$1)`;

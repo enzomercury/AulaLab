@@ -6,6 +6,10 @@
 2. Para guardar trabajos necesitás una cuenta. Si sos menor de edad, primero lo conversás en tu casa: hace falta autorización.
 3. Tu docente te da un **código**. Entrá a **Aulas**, escribilo y tocá **Unirme**.
 
+### Con código de visita, sin cuenta
+
+Si tu docente te dio un código de visita, escribilo en **Entrar con código**. Ves los materiales y consignas de la clase y usás el laboratorio sin registrarte. Para entregar, abrí el experimento en modo guiado o libre, completá tus datos y tocá **Informe para imprimir**: lo imprimís o lo guardás como PDF. En un equipo compartido, al terminar tocá **Borrar mis mediciones** en la página de la clase.
+
 ## Hacer un experimento
 
 Cada experimento tiene tres modalidades:
@@ -50,6 +54,10 @@ Es personal: nadie más lo ve. Sirve también para prácticas reales, porque pod
 1. Abrí la actividad. Si incluye un experimento, entrá desde el botón amarillo y guardá en tu cuaderno: volvés a la entrega con el informe elegido.
 2. Completá las respuestas, sumá archivos si hacen falta y tocá **Entregar**.
 3. Cuando esté corregida vas a ver el puntaje y la devolución. Si dice **Para rehacer**, corregís y entregás de nuevo.
+
+## Insignias
+
+Tu docente puede darte insignias por tu forma de trabajar. Las encontrás en el inicio y en **Mi cuenta**. No suman puntos.
 
 ## Foros
 

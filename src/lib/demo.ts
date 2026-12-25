@@ -4,10 +4,12 @@ import shim from '../../supabase/shim/shim.sql?raw';
 import m1 from '../../supabase/migrations/20261225000001_esquema.sql?raw';
 import m2 from '../../supabase/migrations/20261225000002_seguridad.sql?raw';
 import m3 from '../../supabase/migrations/20261225000003_compromiso_docente.sql?raw';
+import m4 from '../../supabase/migrations/20261225000004_insignias.sql?raw';
+import m5 from '../../supabase/migrations/20261225000005_visita.sql?raw';
 import { sembrar } from './semilla';
 import type { Backend, Consulta, Sesion } from './tipos';
 
-const BASE = 'aulalab-demo-v2', LS = 'aulalab-demo-sesion';
+const BASE = 'aulalab-demo-v3', LS = 'aulalab-demo-sesion';
 const id = (s: string) => { if (!/^[a-z_]+$/.test(s)) throw new Error('Nombre no válido: ' + s); return `"${s}"`; };
 const huella = async (t: string) => [...new Uint8Array(await crypto.subtle.digest('SHA-256', new TextEncoder().encode('demo:' + t)))].map(x => x.toString(16).padStart(2, '0')).join('');
 const limpio = (e: any) => {
@@ -22,10 +24,11 @@ export async function crearDemo(): Promise<Backend> {
   let ses: Sesion | null = JSON.parse(localStorage.getItem(LS) ?? 'null');
   const oyentes = new Set<(e: string) => void>();
   const poner = (s: Sesion | null) => { ses = s; s ? localStorage.setItem(LS, JSON.stringify(s)) : localStorage.removeItem(LS); oyentes.forEach(f => f(s ? 'SIGNED_IN' : 'SIGNED_OUT')); };
-  const q = async (sql: string, args: any[] = [], quien = ses) => {
+  const q = async (sql: string, args: any[] = [], quien = ses, codigo = '') => {
     try {
       const r = await db.transaction(async tx => {
         await tx.query(`select set_config('request.jwt.claim.sub',$1,true)`, [quien?.id ?? '']);
+        if (codigo) await tx.query(`select set_config('request.headers',$1,true)`, [JSON.stringify({ 'x-aulalab-codigo': codigo })]);
         await tx.exec(`set local role ${quien ? 'authenticated' : 'anon'}`);
         return (await tx.query<any>(sql, args)).rows;
       });
@@ -49,6 +52,8 @@ export async function crearDemo(): Promise<Backend> {
       return { id: r.rows[0].id, email };
     } catch (e) { throw limpio(e); }
   };
+  const ARCHIVO = 'select contenido,mime from storage.objects where name=$1';
+  const abrir = (r: any) => { if (!r) throw new Error('El archivo no está disponible.'); return URL.createObjectURL(new Blob([r.contenido], { type: r.mime })); };
   const be: Backend = {
     modo: 'demo',
     async sesion() { return ses; },
@@ -82,18 +87,16 @@ export async function crearDemo(): Promise<Backend> {
       if (!mimes.includes(f.type)) throw new Error('Ese tipo de archivo no está permitido.');
       await q(`insert into storage.objects(bucket_id,name,contenido,mime) values ('aulas',$1,$2,$3)`, [ruta, new Uint8Array(await f.arrayBuffer()), f.type]);
     },
-    async enlace(ruta) {
-      const r = (await q('select contenido,mime from storage.objects where name=$1', [ruta]))[0];
-      if (!r) throw new Error('El archivo no está disponible.');
-      return URL.createObjectURL(new Blob([r.contenido], { type: r.mime }));
-    },
+    async enlace(ruta) { return abrir((await q(ARCHIVO, [ruta]))[0]); },
+    async visita(c) { return (await q('select public.guest_course($1) d', [c], null))[0].d; },
+    async enlaceVisita(c, ruta) { return abrir((await q(ARCHIVO, [ruta], null, c))[0]); },
     async listarArchivos(p) { return (await q('select name from storage.objects where name like $1', [p + '/%'])).map(r => r.name); },
     async quitarArchivos(r) { for (const n of r) await q('delete from storage.objects where name=$1', [n]); },
   };
   if (!(await db.query<any>(`select to_regclass('private.demo_listo') t`)).rows[0].t) {
     localStorage.removeItem(LS); ses = null;
     await db.exec(`drop schema public cascade; create schema public; drop schema if exists private cascade; drop schema if exists storage cascade; drop schema if exists auth cascade;`);
-    await db.exec(shim); await db.exec(m1); await db.exec(m2); await db.exec(m3);
+    await db.exec(shim); await db.exec(m1); await db.exec(m2); await db.exec(m3); await db.exec(m4); await db.exec(m5);
     await sembrar({ admin: s => db.exec(s), alta: registrarDirecto, como: async (s, f) => { ses = s; try { return await f(be); } finally { ses = null; } } });
     await db.exec('create table private.demo_listo()'); // marca que la carga inicial no quedó por la mitad
   }

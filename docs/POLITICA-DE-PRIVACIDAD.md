@@ -8,8 +8,13 @@ Versión 2026-12-2.
 - El rol (estudiante, docente o administración) y la fecha de alta.
 - La versión de esta política y de las condiciones de uso que aceptaste y la declaración de autorización de la persona adulta responsable.
 - Lo que producís: registros del cuaderno, entregas, archivos, mensajes en foros, puntajes y devoluciones.
+- Las insignias que te da tu docente y el mensaje que las acompaña.
 
 No pedimos cédula, fecha de nacimiento, teléfono, domicilio, foto ni datos de salud. No registramos tiempos de conexión ni clics.
+
+### Si entrás de visita, sin cuenta
+
+Con un código de visita, o usando solo el laboratorio y la biblioteca, no te pedimos ni guardamos nombre, correo ni ningún otro dato para identificarte. Las mediciones quedan en tu navegador. Como en cualquier sitio, los proveedores que lo alojan registran por un tiempo datos técnicos de la conexión, como la dirección IP, por seguridad.
 
 ## Para qué los usamos
 
@@ -19,6 +24,7 @@ Solo para que funcionen las aulas: identificarte ante tu grupo, recibir trabajos
 
 - **Tu cuaderno:** solo vos. Tu docente ve la copia que decidas entregar.
 - **Tus entregas y calificaciones:** vos, tu equipo si el trabajo es grupal y tu docente.
+- **Tus insignias:** vos y las personas docentes del aula. El grupo las ve solo si tu docente eligió mostrarlas en el muro.
 - **Los foros:** las personas de esa aula. No hay mensajes privados.
 - **La administración:** la lista de cuentas y los mensajes que alguien reportó. No ve cuadernos ni entregas.
 
@@ -44,4 +50,4 @@ También podés escribir a la persona responsable. Si no recibís respuesta, pod
 
 ## En tu dispositivo
 
-Guardamos en el navegador la sesión, el tema claro u oscuro y los borradores de experimentos. En una computadora compartida, cerrá la sesión: eso borra los borradores.
+Guardamos en el navegador la sesión, el tema claro u oscuro y los borradores de experimentos. En una computadora compartida, cerrá la sesión: eso borra los borradores. Si entraste de visita, usá **Borrar mis mediciones** en la página de la clase.
