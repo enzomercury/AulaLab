@@ -54,7 +54,7 @@ Vincula los programas oficiales con lo que AulaLab ofrece. Fuente: [programas de
 - **Lo que propone el programa:** Rebote de una pelota; construcción y comparación de recipientes térmicos; rapidez con que distintos materiales transfieren energía; paneles solares, generadores eólicos e hidroeléctricos.
 - **Indicios de logro:** Usa “calor” como transferencia, no como contenido de un cuerpo; Diseña una prueba controlando variables; Describe transformaciones de energía en un dispositivo.
 - **Materiales de aula:** Recipientes de distintos materiales, termómetros, cronómetro, pelotas, cinta métrica, panel solar pequeño.
-- **Simulaciones:** Calor y equilibrio térmico; Conducción y aislamiento térmico; ¿Cuál mantiene el agua caliente?; Rebotes y energía; Orientar un panel solar en Uruguay; Energía eólica; Balance de energía y efecto invernadero.
+- **Simulaciones:** Calor y equilibrio térmico; Conducción y aislamiento térmico; Convección: el líquido que se mueve solo; ¿Cuál mantiene el agua caliente?; Rebotes y energía; Orientar un panel solar en Uruguay; Energía eólica; Balance de energía y efecto invernadero.
 - **Conceptos en la biblioteca:** Energía; Calor; Temperatura; Calor específico; Trabajo; Potencia.
 - **Actividad posible:** Desafío del recipiente térmico: diseñar con materiales reciclados, ensayar 30 minutos y comparar curvas de enfriamiento entre equipos.
 
@@ -188,7 +188,7 @@ Vincula los programas oficiales con lo que AulaLab ofrece. Fuente: [programas de
 - **Lo que propone el programa:** Relación estructura-propiedad e implicancias socioambientales.
 - **Indicios de logro:** Nombra y formula compuestos sencillos; Compara ventajas y límites de los biocombustibles.
 - **Materiales de aula:** Modelos moleculares o plastilina, muestras de plásticos con su código.
-- **Simulaciones:** Balancear ecuaciones químicas; Destilación simple de agua salada.
+- **Simulaciones:** Armar moléculas de carbono; Balancear ecuaciones químicas; Destilación simple de agua salada.
 - **Conceptos en la biblioteca:** Hidrocarburo; Polímero; Combustión.
 - **Actividad posible:** Relevar los plásticos de una semana en casa, clasificarlos y averiguar cuáles se reciclan efectivamente en el departamento.
 
@@ -234,7 +234,7 @@ Vincula los programas oficiales con lo que AulaLab ofrece. Fuente: [programas de
 - **Lo que propone el programa:** Unidades “Estrellas” y “Universo”.
 - **Indicios de logro:** Relaciona color y temperatura de una estrella.
 - **Materiales de aula:** Espectroscopio casero con CD.
-- **Simulaciones:** Doble rendija: la luz como onda.
+- **Simulaciones:** Diagrama HR: la vida de una estrella; Doble rendija: la luz como onda.
 - **Conceptos en la biblioteca:** Luz; Longitud de onda.
 - **Actividad posible:** Observar con un espectroscopio de CD distintas lámparas (nunca el Sol) y comparar espectros.
 
@@ -276,7 +276,7 @@ Vincula los programas oficiales con lo que AulaLab ofrece. Fuente: [programas de
 - **Lo que propone el programa:** Secuencia de profundización: contenidos básicos, de profundización y de ampliación.
 - **Indicios de logro:** Predice propiedades por la posición en la tabla; Justifica el tipo de enlace.
 - **Materiales de aula:** Tabla periódica, globos para geometrías, espectroscopio escolar.
-- **Simulaciones:** Construir un átomo (Z ≤ 20); Desintegración radiactiva; El experimento de la lámina de oro; ¿Iónico o covalente?.
+- **Simulaciones:** Construir un átomo (Z ≤ 20); Desintegración radiactiva; El experimento de la lámina de oro; ¿Iónico o covalente?; Geometría molecular en 3D.
 - **Conceptos en la biblioteca:** Átomo; Isótopo; Radiactividad; Electronegatividad; Enlace químico.
 - **Actividad posible:** Debate documentado: usos médicos de la radiactividad en Uruguay y prohibición legal de las centrales nucleares.
 
@@ -312,7 +312,7 @@ Vincula los programas oficiales con lo que AulaLab ofrece. Fuente: [programas de
 - **Lo que propone el programa:** Conservación de la carga y la energía en circuitos; campo cerca de un conductor recto.
 - **Indicios de logro:** Linealiza datos para obtener un parámetro; Discute los límites de validez del modelo.
 - **Materiales de aula:** Fuente de baja tensión, multímetros, capacitores electrolíticos, bobinas, imanes, brújula.
-- **Simulaciones:** Ley de Ohm: ¿todos los componentes la cumplen?; Lámparas en serie y en paralelo; Carga y descarga de un capacitor; La experiencia de Oersted; Inducción: generar corriente con un imán.
+- **Simulaciones:** Ley de Ohm: ¿todos los componentes la cumplen?; Lámparas en serie y en paralelo; Carga y descarga de un capacitor; La experiencia de Oersted; Fuerza de Lorentz: desviar un electrón; Inducción: generar corriente con un imán.
 - **Conceptos en la biblioteca:** Ley de Ohm; Leyes de Kirchhoff; Capacitor; Campo magnético; Inducción electromagnética.
 - **Actividad posible:** Caracterizar una lámpara y un LED: curvas I-V y discusión de por qué no cumplen la ley de Ohm.
 
@@ -348,7 +348,7 @@ Vincula los programas oficiales con lo que AulaLab ofrece. Fuente: [programas de
 - **Lo que propone el programa:** Conductividad térmica revelada por la cera; calibración de un termómetro; eficiencia metabólica; calentamiento global.
 - **Indicios de logro:** Plantea balances de energía; Argumenta con datos sobre cambio climático.
 - **Materiales de aula:** Calorímetro casero, termómetros, varillas metálicas, cera.
-- **Simulaciones:** Calor y equilibrio térmico; Conducción y aislamiento térmico; Dilatación térmica de una varilla; ¿Cuál mantiene el agua caliente?; Balance de energía y efecto invernadero.
+- **Simulaciones:** Calor y equilibrio térmico; Conducción y aislamiento térmico; Convección: el líquido que se mueve solo; Dilatación térmica de una varilla; ¿Cuál mantiene el agua caliente?; Balance de energía y efecto invernadero.
 - **Conceptos en la biblioteca:** Calor específico; Calor; Conductividad; Efecto invernadero.
 - **Actividad posible:** Calibrar un termómetro sin escala con hielo y agua hirviendo (a cargo del docente) y evaluar su error.
 
@@ -400,7 +400,7 @@ Vincula los programas oficiales con lo que AulaLab ofrece. Fuente: [programas de
 - **Lo que propone el programa:** Calorimetría y entalpías de formación; en Ciencias de la Vida, enfoque termoquímico a presión constante.
 - **Indicios de logro:** Calcula entalpías por distintos métodos.
 - **Materiales de aula:** Calorímetro de poliestireno, termómetro.
-- **Simulaciones:** Calor y equilibrio térmico.
+- **Simulaciones:** Calorimetría y ley de Hess; Calor y equilibrio térmico.
 - **Conceptos en la biblioteca:** Entalpía de reacción; Calor.
 - **Actividad posible:** Comparar la energía por gramo de dos combustibles con datos tabulados y discutir su huella de carbono.
 
@@ -430,7 +430,7 @@ Vincula los programas oficiales con lo que AulaLab ofrece. Fuente: [programas de
 - **Lo que propone el programa:** Estructura, función y propiedades.
 - **Indicios de logro:** Relaciona estructura y función.
 - **Materiales de aula:** Alimentos, reactivos de reconocimiento, modelos moleculares.
-- **Simulaciones:** todavía ninguna.
+- **Simulaciones:** Biomoléculas: unir y separar piezas; Armar moléculas de carbono.
 - **Conceptos en la biblioteca:** Biomoléculas.
-- **Actividad posible:** Leer etiquetas nutricionales y reconocer las biomoléculas presentes. (Todavía sin simulación: ver pendientes.)
+- **Actividad posible:** Leer etiquetas nutricionales y reconocer las biomoléculas presentes.
 

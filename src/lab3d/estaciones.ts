@@ -1,10 +1,10 @@
 /** Escenas 3D. No calculan física: dibujan lo que devuelve `calc` del mismo experimento 2D. */
 import * as T from 'three';
-import { colorPH } from '../lab/exps/quimica';
+import { colorFeno } from '../lab/exps/quimica';
 import { lectura, type Vars } from '../lab/tipos';
 
 export type Poner = (k: string, x: any) => void;
-export interface Tirable { o: T.Object3D; mover?: (p: T.Vector3, rayo: T.Ray) => void; tocar?: () => void; plano?: 'frente' | 'piso'; ayuda: string }
+export interface Tirable { o: T.Object3D; mover?: (p: T.Vector3, rayo: T.Ray) => void; tocar?: () => void; plano?: 'frente' | 'piso'; ayuda: string; /** Texto del botón grande que hace lo mismo que tocar el objeto. */ boton?: string }
 export interface Estacion {
   id: string; corto: string; g: T.Group; mira: T.Vector3; ojo: T.Vector3; tirables: Tirable[];
   /** Refleja variables, resultados y tiempo del modelo. */
@@ -75,8 +75,8 @@ function titulacion(poner: Poner): Estacion {
   pon(g, cil(0.006, 0.09, vidrio(), 0.013), 0, B - 0.05); const llave = pon(g, new T.Group(), 0, B - 0.02); const pal = pon(llave, caja(0.13, 0.026, 0.026, mat('#c2185b', 0.4))); pal.position.z = 0.03; const toque = pon(llave, caja(0.22, 0.12, 0.12, new T.MeshBasicMaterial({ visible: false })));
   const perfil = [[0.001, 0], [0.12, 0], [0.128, 0.012], [0.035, 0.2], [0.035, 0.27], [0.042, 0.275]].map(p => new T.Vector2(p[0], p[1])); pon(g, malla(new T.LatheGeometry(perfil, 40), vidrio()), 0, ALTO + 0.02); const liq = pon(g, malla(new T.BufferGeometry(), liquido('#f4f7f9', 0.85)), 0, ALTO + 0.026);
   const gota = pon(g, bola(0.007, liquido('#9fd0ee', 0.95), 12)); gota.visible = false; let abierta = false, V = 0, ac = 0, caida = 0, hv = -1;
-  e.tirables.push({ o: toque, ayuda: 'Tocá la llave para abrir o cerrar la bureta', tocar: () => { abierta = !abierta && V < 50; } });
-  return { ...e, ver: (v, r) => { V = v.Vb; const h = Math.max(0.001, 0.525 - V * 0.01); col.scale.y = h; col.position.y = B + h / 2; const n = 0.035 + (25 + V) * 0.0011; if (n !== hv) { hv = n; const w = (y: number) => 0.124 - 0.093 * Math.max(0, y - 0.006) / 0.188; liq.geometry.dispose(); liq.geometry = new T.CylinderGeometry(w(n), w(0) - 0.002, n, 36); liq.position.y = ALTO + 0.026 + n / 2; } (liq.material as T.MeshStandardMaterial).color.set(colorPH('fenolftaleina', r.pH)); c.escribir('Titulación', [['pH', lectura(r.pH, 0.01)], ['NaOH agregado', lectura(V, 0.1) + ' mL']]); },
+  e.tirables.push({ o: toque, boton: 'Abrir o cerrar la llave', ayuda: 'Tocá la llave para abrir o cerrar la bureta', tocar: () => { abierta = !abierta && V < 50; } });
+  return { ...e, ver: (v, r) => { V = v.Vb; const h = Math.max(0.001, 0.525 - V * 0.01); col.scale.y = h; col.position.y = B + h / 2; const n = 0.035 + (25 + V) * 0.0011; if (n !== hv) { hv = n; const w = (y: number) => 0.124 - 0.093 * Math.max(0, y - 0.006) / 0.188; liq.geometry.dispose(); liq.geometry = new T.CylinderGeometry(w(n), w(0) - 0.002, n, 36); liq.position.y = ALTO + 0.026 + n / 2; } (liq.material as T.MeshStandardMaterial).color.set(colorFeno(r.pH)); c.escribir('Titulación', [['pH', lectura(r.pH, 0.01)], ['NaOH agregado', lectura(V, 0.01) + ' mL'], [r.tono, '']]); },
     animar: dt => { if (V >= 50) abierta = false; pal.rotation.z += ((abierta ? Math.PI / 2 : 0) - pal.rotation.z) * Math.min(1, dt * 12); if (abierta) { ac += dt * 2; if (ac >= 0.1) { const n = Math.floor(ac * 10) / 10; ac -= n; poner('Vb', V + n); } } gota.visible = abierta; if (abierta) { caida = (caida + dt * 3) % 1; gota.position.y = B - 0.1 - caida * caida * 0.22; } } };
 }
 
@@ -89,7 +89,7 @@ function circuito(poner: Poner): Estacion {
   const N = 16, cargas = Array.from({ length: N * 2 }, () => pon(g, bola(0.011, new T.MeshBasicMaterial({ color: '#7fd0ff' }), 10)));
   const armar = (m: string) => { modo = m; cables.forEach(o => { g.remove(o); (o as T.Mesh).geometry.dispose(); }); const P = (x: number, z: number) => v3(x, Y, z); const lazo = (z: number) => [P(0.16, 0.24), P(0.62, 0.24), P(0.62, z), P(-0.62, z), P(-0.62, 0.24), P(-0.15, 0.24)]; const cs = m === 'serie' ? [lazo(-0.2)] : [lazo(0.02), lazo(-0.26)]; cables = cs.map(l => pon(g, tubo(l, 0.007, cobre)));
     caminos = cs.map((l, i) => { const p = new T.CurvePath<T.Vector3>(); for (let j = 1; j < l.length; j++) p.add(new T.LineCurve3(l[j - 1], l[j])); return { p, k: i ? 'I2' : 'I1' }; }); a.h.position.set(m === 'serie' ? 0.28 : 0, Y, m === 'serie' ? -0.2 : 0.02); b.h.position.set(m === 'serie' ? -0.28 : 0, Y, m === 'serie' ? -0.2 : -0.26); };
-  let q = 'ok'; e.tirables.push({ o: b.h, ayuda: 'Tocá la lámpara 2 para quemarla o cambiarla', tocar: () => poner('q', q === 'ok' ? 'no' : 'ok') }, { o: pila, ayuda: 'Tocá la pila para cambiar la conexión', tocar: () => poner('t', modo === 'serie' ? 'paralelo' : 'serie') });
+  let q = 'ok'; e.tirables.push({ o: b.h, boton: 'Quemar o cambiar la lámpara', ayuda: 'Tocá la lámpara 2 para quemarla o cambiarla', tocar: () => poner('q', q === 'ok' ? 'no' : 'ok') }, { o: pila, boton: 'Cambiar la conexión', ayuda: 'Tocá la pila para cambiar la conexión', tocar: () => poner('t', modo === 'serie' ? 'paralelo' : 'serie') });
   return { ...e, ver: (v, r) => { if (v.t !== modo) armar(v.t); q = v.q; a.brillo(r.P1, false); b.brillo(r.P2, v.q === 'no'); I = { I1: r.I1, I2: r.I2 }; c.escribir(v.t === 'serie' ? 'Lámparas en serie' : 'Lámparas en paralelo', [['corriente total', lectura(r.I, 1) + ' mA'], ['lámpara 1', lectura(r.P1, 0.01) + ' W'], ['lámpara 2', lectura(r.P2, 0.01) + ' W']]); },
     animar: dt => { cargas.forEach(o => { o.visible = false; }); caminos.forEach((k, j) => { fase[k.k] = (fase[k.k] + dt * Math.min(0.5, I[k.k] * 0.0009)) % 1; for (let i = 0; i < N; i++) { const o = cargas[j * N + i]; o.visible = I[k.k] > 0; o.position.copy(k.p.getPointAt((fase[k.k] + i / N) % 1)); o.position.y += 0.012; } }); } };
 }
