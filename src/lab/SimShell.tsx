@@ -8,6 +8,7 @@ import { Dibujo, instrumento } from '../content/instrumentos';
 import { Informe } from '../pages/Cuaderno';
 import { aCSV, Campo, descargar, Md, useAccion } from '../ui';
 import { Grafico } from './Grafico';
+import { caseroDe } from '../content/caseros';
 import { EN_3D } from '../lab3d/ids';
 import { ajustar, decimales, inicial, lectura, NOMBRE_AREA, NOMBRE_GRADO, medir, num, redondear, reinicia, type Control, type Experimento, type Fila, type Vars } from './tipos';
 
@@ -39,7 +40,7 @@ interface Borrador { filas: Fila[]; hip: string; obs: string; con: string }
 export function SimShell({ e }: { e: Experimento }) {
   const [params, setParams] = useSearchParams(), nav = useNavigate(), { perfil } = useSesion(), x = useAccion();
   const actividad = params.get('actividad'), aula = params.get('aula'), modo = (MODOS.some(m => m[0] === params.get('modo')) ? params.get('modo') : 'aprender') as Modo;
-  const clave = 'aulalab-exp-' + e.id, [informe, setInforme] = useState(false), [autor, setAutor] = useState('');
+  const casa = caseroDe(e.id), clave = 'aulalab-exp-' + e.id, [informe, setInforme] = useState(false), [autor, setAutor] = useState('');
   const [v, setV] = useState<Vars>(() => inicial(e)), [t, setT] = useState(0), [andando, setA] = useState(false);
   const [b, setB] = useState<Borrador>(() => { try { return { filas: [], hip: '', obs: '', con: '', ...JSON.parse(localStorage.getItem(clave) ?? '{}') }; } catch { return { filas: [], hip: '', obs: '', con: '' }; } });
   const [hechos, setHechos] = useState<boolean[]>([]), [resp, setResp] = useState<number | null>(null), [idea, setIdea] = useState(0);
@@ -77,7 +78,7 @@ export function SimShell({ e }: { e: Experimento }) {
 
   if (informe) return <article className="pila"><div className="tarj no-imprimir"><h1>Informe para imprimir</h1><p>En la ventana de impresión también podés elegir «Guardar como PDF» y entregarlo por donde te indique tu docente. El nombre que escribas no se guarda ni se envía.</p><Campo l="Nombre y grupo">{id => <input id={id} maxLength={120} value={autor} onChange={q => setAutor(q.target.value)} autoComplete="off" />}</Campo><div className="fila"><button className="boton" onClick={() => print()}>Imprimir o guardar como PDF</button><button className="boton suave" onClick={() => setInforme(false)}>Volver al experimento</button></div></div><div className="tarj hoja-informe"><h2>{e.titulo}</h2><p className="nota">{e.pregunta}</p>{autor && <p><b>{autor}</b></p>}<Informe d={datos()} /></div></article>;
   return <article className={'sim modo-' + modo}>
-    <header className="sim-cab"><p className="migas"><Link to="/laboratorio">Laboratorio</Link> / {NOMBRE_AREA[e.area]}</p><h1>{e.titulo}</h1><p className="pregunta">{e.pregunta}</p>
+    <header className="sim-cab"><p className="migas"><Link to="/laboratorio">Laboratorio</Link> / {NOMBRE_AREA[e.area]}</p><h1>{e.titulo}</h1><p className="pregunta">{e.pregunta}</p>{casa && <p><Link to={'/caseros/' + casa.id}>Hacelo en tu casa: {casa.t}</Link></p>}
       <p className="chips">{e.grados.map(g => <span key={g} className="chip">{NOMBRE_GRADO[g]}</span>)}<span className="chip suave">{e.tema}</span>{e.caracter === 'complementario' && <span className="chip suave">Complementario al programa</span>}{EN_3D.includes(e.id) && <Link className="chip" to={'/laboratorio/3d?estacion=' + e.id}>Ver en 3D</Link>}</p></header>
     <div className="modos" role="tablist" aria-label="Modalidad">{MODOS.map(([k, l, d]) => <button key={k} role="tab" aria-selected={modo === k} onClick={() => quitarModo(k)}><b>{l}</b><small>{d}</small></button>)}</div>
     {actividad && <p className="aviso">Estás trabajando para una actividad del aula. Cuando termines, guardá en el cuaderno: se vincula solo a tu entrega.</p>}

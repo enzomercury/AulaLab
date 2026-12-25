@@ -38,7 +38,7 @@ Vincula los programas oficiales con lo que AulaLab ofrece. Fuente: [programas de
 - **Lo que propone el programa:** Reconocer instrumentos y magnitudes; exactitud y precisión; etiquetado comercial; recetas con unidades no convencionales; datos meteorológicos locales.
 - **Indicios de logro:** Elige el instrumento según alcance y resolución; Informa una medida con unidad e incertidumbre; Diferencia masa de peso.
 - **Materiales de aula:** Balanza, probeta, vasos graduados, termómetro, plastilina, objetos irregulares.
-- **Simulaciones:** Medir masa: elegir la balanza; Medir con calibre y calcular volumen; Volumen por desplazamiento; Conservación de la masa; Masa no es peso.
+- **Simulaciones:** Medir masa: elegir la balanza; Medir con calibre y calcular volumen; Volumen por desplazamiento; Pluviómetro: ¿cuánto llovió?; Conservación de la masa; Masa no es peso.
 - **Conceptos en la biblioteca:** Masa; Volumen; Temperatura; Peso; Incertidumbre; Sistema Internacional de Unidades.
 - **Actividad posible:** Control ciudadano: medir el contenido neto de cinco productos y compararlo con la etiqueta, teniendo en cuenta la incertidumbre.
 

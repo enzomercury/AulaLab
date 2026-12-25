@@ -2,7 +2,8 @@
 
 Plataforma educativa de Ciencias Físico-Químicas, Física y Química para la secundaria uruguaya, de 7.º a 3.º de EMS.
 
-- **Laboratorio virtual:** 67 experimentos con modelos verificables, mesa libre y sala 3D en primera persona.
+- **Laboratorio virtual:** 83 experimentos con modelos verificables, mesa libre y tres laboratorios 3D (Química, Física y Biología) con misiones.
+- **Para hacer en casa:** 12 experimentos caseros paso a paso, sin fuego, enchufes ni productos de limpieza.
 - **Aulas:** materiales, actividades, evaluaciones, foros, calendario, calificaciones y seguimiento.
 - **Biblioteca:** instrumentos, sustancias, pictogramas, conceptos y tabla periódica, con sus fuentes.
 - **Cuaderno científico:** de los datos al informe entregable.

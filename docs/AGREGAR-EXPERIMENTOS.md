@@ -48,4 +48,10 @@ export const ohmSimple: Experimento = {
 
 ## Versión 3D
 
-Sumá el identificador en `src/lab3d/ids.ts` y una función en `src/lab3d/estaciones.ts`. Recibe variables y resultados: no repitas ninguna fórmula ahí. Agregá su prueba en `e2e/laboratorio3d.spec.ts`.
+Sumá el identificador a una sala en `src/lab3d/ids.ts` (`SALAS`) y su función en `src/lab3d/mas-estaciones.ts` (`NUEVAS`). Recibe variables y resultados: no repitas ninguna fórmula ahí. Agregá su prueba en `e2e/laboratorio3d.spec.ts`.
+
+Las misiones están en `src/lab3d/misiones.ts` y se cumplen por el resultado del modelo. Cada una necesita una solución en `tests/misiones.test.ts`.
+
+## Experimentos caseros
+
+Son fichas en `src/content/caseros.tsx`. Sin fuego, enchufes, alcohol ni productos de limpieza: `tests/caseros.test.ts` lo revisa por palabras, pero la decisión de si es seguro la toma una persona.

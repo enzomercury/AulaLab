@@ -6,15 +6,17 @@ import { ELEMENTOS } from '../content/elementos';
 import { FUENTES } from '../content/fuentes';
 import { INSTRUMENTOS } from '../content/instrumentos';
 import { SUSTANCIAS } from '../content/sustancias';
-import { CATALOGO } from '../lab/catalogo';
+import { CASEROS } from '../content/caseros';
+import { CATALOGO, porId } from '../lab/catalogo';
 import { NOMBRE_GRADO } from '../lab/tipos';
 import { api, ES_DEMO } from '../lib/api';
 import { useSesion } from '../lib/sesion';
 import type { Articulo, Material } from '../lib/tipos';
 import { sinTildes, useDatos, useTitulo } from '../ui';
 interface Item { tipo: string; t: string; d: string; u: string; a: string; g: string[]; f: string; x: string }
-const ASIG: Record<string, string> = { fisica: 'Física', quimica: 'Química', general: 'Ciencias en general' };
+const ASIG: Record<string, string> = { fisica: 'Física', quimica: 'Química', biologia: 'Biología', general: 'Ciencias en general' };
 const FIJOS: Item[] = [
+  ...CASEROS.map(c => ({ tipo: 'Experimento casero', t: c.t, d: c.pregunta, u: '/caseros/' + c.id, a: porId(c.exp)?.area ?? 'general', g: c.grados as string[], f: '', x: c.materiales.join(' ') + ' ' + c.porque })),
   ...CATALOGO.map(e => ({ tipo: 'Experimento', t: e.titulo, d: e.pregunta, u: '/laboratorio/' + e.id, a: e.area, g: e.grados as string[], f: e.fuentes[0], x: e.tema + ' ' + e.conceptos.join(' ') })),
   ...CONCEPTOS.map(c => ({ tipo: 'Concepto', t: c.n, d: c.d + (c.f ? ` ${c.f}` : ''), u: '/biblioteca/conceptos/' + c.id, a: c.a, g: c.g, f: c.src, x: (c.f ?? '') + ' ' + (c.u ?? '') })),
   ...INSTRUMENTOS.map(i => ({ tipo: 'Instrumento', t: i.n, d: i.fn, u: '/biblioteca/instrumentos/' + i.id, a: 'general', g: [], f: '', x: i.d + i.car })),

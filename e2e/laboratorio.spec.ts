@@ -1,7 +1,7 @@
 import { expect, test } from '@playwright/test';
 import { CATALOGO as EXPS } from '../src/lab/catalogo';
 const CATALOGO = EXPS.map(e => e.id);
-const TANDAS = 6;
+const TANDAS = 8;
 for (let k = 0; k < TANDAS; k++) test(`los experimentos responden a sus controles (tanda ${k + 1})`, async ({ page: p }) => {
   test.setTimeout(150_000); const errores = new Set<string>(), anotar = (t: string) => errores.add(`${p.url().split('/').pop()}: ${t}`); p.on('pageerror', e => anotar(String(e))); p.on('console', m => { if (m.type() === 'error') anotar(m.text()); });
   for (const id of CATALOGO.filter((_, i) => i % TANDAS === k)) await test.step(id, async () => {

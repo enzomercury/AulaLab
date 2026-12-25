@@ -7,7 +7,7 @@
 | Conjunto | Resultado | Qué cubre |
 |---|---|---|
 | Modelos, guías, mesa y permisos (`npm test`) | 144 de 144 | Resultados contra valores calculados aparte o publicados; que cada paso guiado se pueda cumplir; quién lee y escribe cada dato |
-| Navegador (`npm run e2e`) | 21 de 21 | Los 67 experimentos, la mesa, el buscador, la sala 3D, el circuito docente–estudiante–corrección, foros y administración |
+| Navegador (`npm run e2e`) | 21 de 21 | Los 83 experimentos, los caseros, la mesa, el buscador, los laboratorios 3D con sus misiones y la palanca táctil, el circuito docente–estudiante–corrección, foros y administración |
 | PostgreSQL 16 (`scripts/probar-postgres.sh`) | Correcto | Migraciones completas, altas y aislamiento básico entre cuentas |
 
 También se revisaron pantallas en computadora y teléfono, y que no haya desplazamiento horizontal desde 360 px.
@@ -18,13 +18,14 @@ También se revisaron pantallas en computadora y teléfono, y que no haya despla
 - **Equipos de Ceibal y celulares físicos.** Se usó Chromium y emulación.
 - **Firefox y Safari.**
 - **Lectores de pantalla con personas usuarias.** Hay etiquetas, foco visible y alternativas a cada arrastre, pero falta esa evaluación.
+- **Los experimentos caseros con materiales reales.** Las guías se escribieron y revisaron, pero nadie las armó todavía: conviene que cada docente las pruebe antes de proponerlas.
 - **Uso simultáneo** de un grupo completo.
 - **Revisión pedagógica y científica externa** de la matriz, los textos y los modelos.
 
 ## Límites conocidos
 
 - Los modelos simplifican. Cada experimento muestra sus límites; una simulación no reemplaza el trabajo experimental.
-- La sala 3D tiene seis estaciones y se usa en pantalla. No funciona con visores de realidad virtual.
+- Los laboratorios 3D suman 13 estaciones y se usan en pantalla. No funcionan con visores de realidad virtual.
 - La mesa libre solo admite combinaciones validadas; el resto se bloquea a propósito.
 - La demostración guarda en un solo navegador: no comunica dos dispositivos.
 - Sin conexión funciona el laboratorio 2D ya visitado; las aulas necesitan internet.

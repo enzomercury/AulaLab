@@ -9,8 +9,9 @@ import * as cielo from './exps/tierra-cielo';
 import * as tanda from './exps/medir-separar-mover';
 import * as iman from './exps/iman-y-luz';
 import * as vida from './exps/vida';
+import * as lluvia from './exps/lluvia';
 const esExp = (x: any): x is Experimento => !!x && typeof x === 'object' && 'Escena' in x && 'calc' in x;
-export const CATALOGO: Experimento[] = [materia, quimica, luz, mecanica, elec, cielo, tanda, iman, vida].flatMap(m => Object.values(m).filter(esExp));
+export const CATALOGO: Experimento[] = [materia, quimica, luz, mecanica, elec, cielo, tanda, iman, vida, lluvia].flatMap(m => Object.values(m).filter(esExp));
 export const porId = (id?: string | null) => CATALOGO.find(e => e.id === id);
 /** Lo que falta, dicho explícitamente. No aparece como experimento disponible. */
 export const PENDIENTES: { titulo: string; grados: string[]; estado: 'en desarrollo' | 'pendiente'; nota: string }[] = [

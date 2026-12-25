@@ -2,7 +2,7 @@
 
 <!-- Archivo generado por scripts/generar-docs.ts. No editar a mano. -->
 
-**Disponibles: 82** (Química y materia: 31; Física: 42; Biología: 3; Tierra, cielo y energía: 6). **Pendientes: 6.** Además hay una mesa de laboratorio libre y 13 estaciones en 3D.
+**Disponibles: 83** (Química y materia: 32; Física: 42; Biología: 3; Tierra, cielo y energía: 6). **Pendientes: 6.** Además hay una mesa de laboratorio libre y 13 estaciones en 3D.
 
 Todas las disponibles permiten cambiar variables, medir, registrar datos, repetir y sacar conclusiones, y tienen tres modalidades: aprender, guiada y libre.
 
@@ -366,6 +366,18 @@ Todas las disponibles permiten cambiar variables, medir, registrar datos, repeti
 - **Modelo:** queda arriba si tamaño > abertura ;  papel de filtro: 0,0025 mm.
 - **Límites:** Cada sólido tiene un único tamaño y la separación es todo o nada. No se muestra cuánto demora cada método ni que el papel se tapa. Las aberturas y los granos están ampliados: a escala, los poros del papel no se verían.
 - **Fuentes:** [OpenStax. Química 2ed. Licencia CC BY.](https://openstax.org/details/books/qu%C3%ADmica-2ed) · [ANEP-DGES. Programa de Química, 9.º EBI. Revisión 2026.](https://www.dges.edu.uy/sites/default/files/Planes_programas/2026/Quimica/EBI/EBI%20Qu%C3%ADmica%209%C2%BA%20A%C3%B1o.pdf)
+
+### Pluviómetro: ¿cuánto llovió?
+
+`pluviometro` · 7.º, 8.º · complementaria
+
+- **Pregunta:** Si usás un recipiente más ancho, ¿medís más lluvia?
+- **Variables:** Intensidad de la lluvia (2 a 30 mm/h); Recipiente; Ancho del tubo (4 a 16 cm); Ancho de la boca (8 a 20 cm); Superficie del techo (10 a 100 m²).
+- **Mide:** Altura del agua en el tubo (mm); Volumen juntado (mL); Lluvia caída (mm); Agua sobre el techo (L).
+- **Modelo:** lluvia = volumen ÷ área de la boca ;  altura = lluvia · (boca ÷ tubo)².
+- **Límites:** La lluvia cae pareja, vertical y sin viento. No se simulan la evaporación ni las salpicaduras. El recipiente mide 20 cm: si se llena, el agua que sigue cayendo se pierde.
+- **Seguridad en el laboratorio real:** Si armás uno en casa, no dejes agua quieta: vaciala todos los días para no criar mosquitos. No salgas a medir con tormenta eléctrica.
+- **Fuentes:** [OpenStax. Física universitaria (vols. 1 a 3). Licencia CC BY.](https://openstax.org/details/books/f%C3%ADsica-universitaria-volumen-1)
 
 ## Física
 
