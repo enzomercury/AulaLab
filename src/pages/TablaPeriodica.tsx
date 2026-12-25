@@ -1,0 +1,16 @@
+import { useState } from 'react';
+import { Link } from 'react-router-dom';
+import { ELEMENTOS, ESTADOS, FAMILIAS } from '../content/elementos';
+import { Modal, sinTildes, useTitulo } from '../ui';
+export default function TablaPeriodica() {
+  useTitulo('Tabla periódica'); const [z, setZ] = useState<number | null>(() => Number(new URLSearchParams(location.search).get('z')) || null), [fam, setFam] = useState(''), [q, setQ] = useState(''), [ver, setVer] = useState('familia');
+  const el = ELEMENTOS.find(x => x.z === z), t = sinTildes(q.trim());
+  const apagado = (x: (typeof ELEMENTOS)[number]) => (fam && x.c !== fam) || (t && !(sinTildes(x.n).startsWith(t) || x.s.toLowerCase() === t || String(x.z) === t));
+  const color = (x: (typeof ELEMENTOS)[number]) => ver === 'familia' ? FAMILIAS[x.c][1] : x.en === null ? '#6b7680' : `hsl(205 72% ${Math.round(58 - (x.en - 0.7) / 3.3 * 40)}%)`;
+  return <><div className="titulo"><h1>Tabla periódica</h1><p>Tocá un elemento para ver su ficha. Masas atómicas de la IUPAC y electronegatividad en la escala de Pauling.</p></div>
+    <div className="filtros"><input type="search" value={q} onChange={e => setQ(e.target.value)} placeholder="Nombre, símbolo o número atómico" aria-label="Buscar elemento" /><select aria-label="Color según" value={ver} onChange={e => setVer(e.target.value)}><option value="familia">Color por familia</option><option value="en">Color por electronegatividad</option></select></div>
+    {ver === 'familia' ? <div className="leyenda">{Object.entries(FAMILIAS).map(([k, [n, c]]) => <button key={k} aria-pressed={fam === k} onClick={() => setFam(fam === k ? '' : k)}><i style={{ background: c }} />{n}</button>)}</div> : <p className="nota">Más oscuro: mayor electronegatividad. Gris: sin valor asignado.</p>}
+    <div className="tp-caja" tabIndex={0} role="region" aria-label="Tabla periódica, desplazable"><div className="tp">{ELEMENTOS.map(x => <button key={x.z} className={apagado(x) ? 'apagado' : ''} aria-pressed={z === x.z} aria-label={`${x.n}, ${x.s}, número atómico ${x.z}`} style={{ gridColumn: x.g, gridRow: x.p >= 8 ? x.p + 1 : x.p, '--f': color(x) } as any} onClick={() => setZ(x.z)}><small>{x.z}</small><b>{x.s}</b><small>{ver === 'en' ? x.en?.toLocaleString('es-UY') ?? '—' : x.m}</small></button>)}
+      <span className="hueco" style={{ gridColumn: 3, gridRow: 6 }}>57–71</span><span className="hueco" style={{ gridColumn: 3, gridRow: 7 }}>89–103</span><span style={{ gridRow: 8, height: 10 }} /></div></div>
+    <Modal abierto={!!el} cerrar={() => setZ(null)} titulo={el ? `${el.n} (${el.s})` : ''}>{el && <><dl className="lecturas"><div><dt>Número atómico</dt><dd>{el.z}</dd></div><div><dt>Masa atómica</dt><dd>{el.m}</dd></div><div><dt>Familia</dt><dd>{FAMILIAS[el.c][0]}</dd></div><div><dt>Período</dt><dd>{el.p >= 8 ? el.p - 2 : el.p}</dd></div>{el.p < 8 && <div><dt>Grupo</dt><dd>{el.g}</dd></div>}<div><dt>Estado a 25 °C</dt><dd>{ESTADOS[el.e]}</dd></div><div><dt>Electronegatividad</dt><dd>{el.en?.toLocaleString('es-UY') ?? 'sin dato'}</dd></div><div><dt>Átomo neutro</dt><dd>{el.z} protones, {el.z} electrones</dd></div></dl>{el.u && <p>{el.u}</p>}{el.z <= 20 && <p><Link to="/laboratorio/construir-atomo">Construí este átomo en el laboratorio</Link></p>}</>}</Modal></>;
+}

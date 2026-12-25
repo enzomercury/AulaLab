@@ -1,0 +1,63 @@
+# Manual estudiantil
+
+## Empezar
+
+1. El **laboratorio**, la **biblioteca** y la **tabla periódica** se usan sin cuenta.
+2. Para guardar trabajos necesitás una cuenta. Si sos menor de edad, primero lo conversás en tu casa: hace falta autorización.
+3. Tu docente te da un **código**. Entrá a **Aulas**, escribilo y tocá **Unirme**.
+
+## Hacer un experimento
+
+Cada experimento tiene tres modalidades:
+
+- **Aprender:** ideas clave y un desafío para comprobar si las entendiste.
+- **Experimento guiado:** escribís tu hipótesis, seguís los pasos y sacás una conclusión.
+- **Exploración libre:** elegís vos qué cambiar, qué medir y qué graficar.
+
+Cómo trabajar:
+
+1. Cambiá una variable por vez. Podés arrastrar algunos objetos de la escena o usar los controles.
+2. Si el experimento tiene reloj, tocá **Iniciar**. También podés mover la barra del tiempo.
+3. Tocá **Registrar medición**. Los valores registrados varían un poco, como en un laboratorio real: por eso conviene repetir.
+4. Mirá la tabla y el gráfico. Podés elegir qué va en cada eje.
+5. Escribí qué observaste y qué concluís. Después, **Guardar en mi cuaderno**.
+
+Que una hipótesis resulte equivocada no está mal: así se aprende en ciencias.
+
+## Mesa de laboratorio
+
+Mezclás reactivos en dos vasos y seguís masa, temperatura, pH y conductividad. Algunas combinaciones están bloqueadas y la mesa te explica el motivo.
+
+**Importante:** nada de lo que hacés acá es una receta para tu casa. Los experimentos reales se hacen en el laboratorio, con tu docente.
+
+## Laboratorio 3D
+
+Una sala que recorrés en primera persona, con seis estaciones: péndulo, empuje, titulación, circuito, gas y fases de la Luna.
+
+1. Arrastrá para mirar. Caminá con W A S D, con las flechas de la pantalla o tocando el piso.
+2. Tocá una mesa, o su botón, para acercarte.
+3. Arrastrá o tocá los objetos: la masa del péndulo, el émbolo, la llave de la bureta, la Luna.
+4. **Registrar medición** guarda en el mismo registro que la versión 2D.
+
+Si tu equipo anda lento, usá la versión 2D: los resultados son los mismos.
+
+## Cuaderno científico
+
+Es personal: nadie más lo ve. Sirve también para prácticas reales, porque podés crear un registro en blanco con tus propias columnas. Se imprime o se guarda como PDF.
+
+## Entregar
+
+1. Abrí la actividad. Si incluye un experimento, entrá desde el botón amarillo y guardá en tu cuaderno: volvés a la entrega con el informe elegido.
+2. Completá las respuestas, sumá archivos si hacen falta y tocá **Entregar**.
+3. Cuando esté corregida vas a ver el puntaje y la devolución. Si dice **Para rehacer**, corregís y entregás de nuevo.
+
+## Foros
+
+Los ven tu grupo y tu docente. No escribas teléfonos, direcciones ni datos de otras personas. Si un mensaje te molesta o te preocupa, tocá **Reportar**: quien lo escribió no sabe quién avisó.
+
+## Accesibilidad
+
+- Todo se puede usar con teclado: Tab para moverte y flechas para los controles.
+- Cada arrastre tiene un control equivalente.
+- Los gráficos tienen su tabla y ningún dato depende solo del color.
+- El botón del círculo cambia entre tema claro y oscuro.

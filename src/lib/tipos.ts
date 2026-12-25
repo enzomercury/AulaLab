@@ -1,0 +1,43 @@
+export type Rol = 'admin' | 'teacher' | 'student';
+export interface Perfil { id: string; display_name: string; role: Rol; teacher_status: 'none' | 'pending' | 'verified' | 'rejected'; center: string | null; created_at: string }
+export interface Curso { id: string; owner_id: string; title: string; center: string; grade: string; group_name: string; subject: string; school_year: number; description: string; archived: boolean }
+export interface Miembro { course_id: string; user_id: string; role: 'teacher' | 'student'; joined_at: string }
+export interface Unidad { id: string; course_id: string; title: string; description: string; position: number }
+export interface Aviso { id: string; course_id: string; author_id: string | null; body: string; created_at: string }
+export interface Material { id: string; course_id: string; unit_id: string | null; title: string; kind: string; body: string; url: string | null; file_path: string | null; file_name: string | null; experiment_id: string | null; published: boolean; created_at: string }
+export interface Pregunta { id: string; tipo: 'abierta' | 'opcion' | 'vf' | 'relacionar' | 'instrumento'; texto: string; opciones?: string[]; izquierda?: string[]; derecha?: string[]; instrumento?: string }
+export interface Criterio { criterio: string; puntos: number; descripcion?: string }
+export interface Archivo { path: string; name: string }
+export interface Actividad { id: string; course_id: string; unit_id: string | null; kind: string; title: string; instructions: string; questions: Pregunta[]; experiment_id: string | null; criteria: string; rubric: Criterio[]; attachments: Archivo[]; max_score: number; due_at: string | null; allow_late: boolean; allow_resubmit: boolean; group_work: boolean; is_exam: boolean; published: boolean; created_at: string }
+export interface Entrega { id: string; activity_id: string; course_id: string; student_id: string; team: string[]; attempt: number; status: 'entregada' | 'corregida' | 'rehacer'; content: string; answers: Record<string, any>; files: Archivo[]; report: DatosCuaderno & { titulo?: string } | null; auto_score: number | null; score: number | null; rubric_scores: number[]; feedback: string; late: boolean; submitted_at: string; graded_at: string | null }
+export interface Evento { id: string; course_id: string; title: string; notes: string; starts_at: string }
+export interface Foro { id: string; course_id: string; unit_id: string | null; author_id: string | null; title: string; kind: string; body: string; locked: boolean; hidden: boolean; created_at: string }
+export interface Post { id: string; forum_id: string; course_id: string; parent_id: string | null; author_id: string | null; body: string; hidden: boolean; created_at: string }
+export interface Reporte { id: string; course_id: string; post_id: string; reporter_id: string | null; reason: string; status: string; created_at: string }
+export interface Tabla { columnas: string[]; filas: (string | number)[][] }
+export interface DatosCuaderno { hipotesis?: string; materiales?: string; observaciones?: string; tabla?: Tabla; grafico?: { x: number; y: number }; resultados?: string; conclusiones?: string; reflexion?: string; modalidad?: string }
+export interface Registro { id: string; user_id: string; title: string; experiment_id: string | null; data: DatosCuaderno; updated_at: string; created_at: string }
+export interface Articulo { id: string; title: string; subject: string; grades: string[]; topic: string; kind: string; body: string; url: string | null; source: string; published: boolean; created_at: string }
+
+export interface Consulta { eq?: Record<string, any>; in?: Record<string, any[]>; orden?: string; desc?: boolean; limite?: number }
+export interface Sesion { id: string; email: string }
+export interface Backend {
+  modo: 'supabase' | 'demo';
+  sesion(): Promise<Sesion | null>;
+  alCambiar(cb: (evento: string) => void): () => void;
+  registrar(email: string, clave: string, meta: Record<string, any>): Promise<{ confirmar: boolean }>;
+  ingresar(email: string, clave: string): Promise<void>;
+  salir(): Promise<void>;
+  recuperar(email: string): Promise<void>;
+  cambiarClave(clave: string): Promise<void>;
+  leer<T>(tabla: string, q?: Consulta): Promise<T[]>;
+  crear<T>(tabla: string, fila: Record<string, any>, devolver?: boolean): Promise<T>;
+  editar(tabla: string, cambios: Record<string, any>, eq: Record<string, any>): Promise<void>;
+  guardar(tabla: string, fila: Record<string, any>, clave: string): Promise<void>;
+  borrar(tabla: string, eq: Record<string, any>): Promise<void>;
+  rpc<T = any>(fn: string, args?: Record<string, any>): Promise<T>;
+  subir(ruta: string, f: File): Promise<void>;
+  enlace(ruta: string): Promise<string>;
+  listarArchivos(prefijo: string): Promise<string[]>;
+  quitarArchivos(rutas: string[]): Promise<void>;
+}
