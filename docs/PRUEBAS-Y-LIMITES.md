@@ -6,8 +6,8 @@
 
 | Conjunto | Resultado | Qué cubre |
 |---|---|---|
-| Modelos, guías, mesa y permisos (`npm test`) | 227 de 227 | Resultados contra valores calculados aparte o publicados; que cada paso guiado se pueda cumplir; quién lee y escribe cada dato |
-| Navegador (`npm run e2e`) | 42 de 42 | Los 93 experimentos, los caseros, la mesa, el buscador, los laboratorios 3D con sus misiones y la palanca táctil, el circuito docente–estudiante–corrección, foros y administración |
+| Modelos, guías, mesa y permisos (`npm test`) | 268 de 268 | Una ficha completa por cada contenido; que el ayudante de los 93 experimentos encuentre cada respuesta y rechace lo ajeno; resultados contra valores calculados aparte o publicados; que cada paso guiado se pueda cumplir; quién lee y escribe cada dato |
+| Navegador (`npm run e2e`) | 49 de 49 | Los 93 experimentos, el ayudante, las fichas de Recursos con su PDF, los caseros, los proyectos y su taller, la mesa, el buscador, los laboratorios 3D con sus misiones y la palanca táctil, el circuito docente–estudiante–corrección, foros y administración |
 | PostgreSQL 16 (`scripts/probar-postgres.sh`) | Correcto | Migraciones completas, altas y aislamiento básico entre cuentas |
 
 También se revisaron pantallas en computadora y teléfono, y que no haya desplazamiento horizontal desde 360 px.
@@ -19,6 +19,9 @@ También se revisaron pantallas en computadora y teléfono, y que no haya despla
 - **Firefox y Safari.**
 - **Lectores de pantalla con personas usuarias.** Hay etiquetas, foco visible y alternativas a cada arrastre, pero falta esa evaluación.
 - **Los experimentos caseros con materiales reales.** Las guías se escribieron y revisaron, pero nadie las armó todavía: conviene que cada docente las pruebe antes de proponerlas.
+- **Las fichas de Recursos y las respuestas del ayudante con docentes y estudiantes.** Son textos propios, revisados con pruebas automáticas de estructura y enlaces, no por especialistas. Los libros de los programas se citan como bibliografía para profundizar: no se consultaron página por página.
+- **Los proyectos con un grupo real.** Los tiempos por etapa son una estimación. Las normas y los valores oficiales se consultaron en diciembre de 2026: conviene revisarlos cada año.
+- **La impresión del póster en A0.** Se generó el PDF en ese tamaño, pero no se imprimió.
 - **Uso simultáneo** de un grupo completo.
 - **Revisión pedagógica y científica externa** de la matriz, los textos y los modelos.
 

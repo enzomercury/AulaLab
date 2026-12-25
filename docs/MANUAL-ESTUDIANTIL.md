@@ -28,6 +28,10 @@ Cómo trabajar:
 
 Que una hipótesis resulte equivocada no está mal: así se aprende en ciencias.
 
+### Ayudante del experimento
+
+Si te trabás, abrí **Ayudante del experimento**, debajo de la simulación. Preguntale con tus palabras: «¿Qué hago ahora?», «¿Por qué el aceite queda arriba?». A veces te da primero una pista; si igual necesitás la respuesta, tocá **Ver la respuesta**. Solo sabe de ese experimento y no guarda lo que escribís.
+
 ## Mesa de laboratorio
 
 Mezclás reactivos en dos vasos y seguís masa, temperatura, pH y conductividad. Algunas combinaciones están bloqueadas y la mesa te explica el motivo.
@@ -49,6 +53,18 @@ Si tu equipo anda lento, usá la versión 2D: los resultados son los mismos.
 ## Para hacer en casa
 
 Son experimentos con cosas comunes, paso a paso. Leé primero el recuadro **Cuidado**. Si hay que cortar algo, pedí ayuda a una persona adulta. Los experimentos del laboratorio virtual que no tienen guía casera no son para repetir en casa.
+
+## Recursos: fichas para estudiar
+
+En **Recursos** hay una ficha por cada tema de tu programa, de 7.º a 3.º EMS, con lectura, conceptos, un ejemplo resuelto y preguntas. Podés leerla en pantalla, imprimirla o guardarla en PDF. También están los proyectos.
+
+## Proyectos y taller de investigación
+
+Un proyecto es una investigación de varias semanas sobre un problema real. Empezá por **Llevalo a tu lugar**: ahí el grupo elige qué caso cercano va a estudiar.
+
+El **taller** te acompaña en seis pasos, de la pregunta al póster. Sirve para un proyecto o para una pregunta tuya. Los avisos de “Antes de seguir” miran la forma, no si la ciencia está bien: eso se conversa con tu docente.
+
+Lo que escribís queda solo en ese dispositivo. En un equipo compartido, tocá **Descargar una copia** y después **Borrar**. Si tenés cuenta, **Pasar a mi cuaderno** te permite entregarlo.
 
 ## Cuaderno científico
 

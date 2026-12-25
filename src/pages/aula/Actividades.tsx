@@ -1,6 +1,8 @@
 import { useState } from 'react';
 import { Link, useNavigate, useSearchParams } from 'react-router-dom';
 import { Dibujo, INSTRUMENTOS, instrumento } from '../../content/instrumentos';
+import { consigna, proyectoPorId, PROYECTOS } from '../../content/proyectos';
+import { NOMBRE_GRADO } from '../../lab/tipos';
 import { porId } from '../../lab/catalogo';
 import { num } from '../../lab/tipos';
 import { api } from '../../lib/api';
@@ -18,15 +20,16 @@ const vencida = (a: Actividad) => !!a.due_at && +new Date(a.due_at) < Date.now()
 type Vista = 'actividades' | 'experimentos' | 'evaluaciones';
 
 export function Actividades(p: PropsAula & { vista: Vista }) {
-  const nav = useNavigate(), [f, setF] = useState<Partial<Actividad> | null>(null), eq = { course_id: p.curso.id };
+  const nav = useNavigate(), [f, setF] = useState<Partial<Actividad> | null>(null), [eleg, setE] = useState(false), eq = { course_id: p.curso.id };
   const d = useDatos(async () => { const b = await api(), [a, e] = await Promise.all([b.leer<Actividad>('activities', { eq, orden: 'created_at', desc: true }), b.leer<Entrega>('submissions', { eq })]); return { a, e }; }, [p.curso.id]);
   if (d.error) return <p className="aviso mal">{d.error}</p>; if (!d.datos) return <Cargando />;
   if (p.sub) { const a = d.datos.a.find(x => x.id === p.sub); return a ? <Detalle a={a} e={d.datos.e.filter(x => x.activity_id === a.id)} p={p} recargar={d.recargar} editar={() => setF(a)} form={f && <Modal abierto cerrar={() => setF(null)} titulo="Editar actividad"><Form a={f} p={p} listo={async () => { setF(null); await d.recargar(); }} /></Modal>} /> : <Vacio>Esa actividad no existe o ya no está publicada.</Vacio>; }
   const l = d.datos.a.filter(a => p.vista === 'evaluaciones' ? a.is_exam : p.vista === 'experimentos' ? a.kind === 'experimento' && !a.is_exam : !a.is_exam), al = estudiantes(p);
   const base = { kind: p.vista === 'experimentos' ? 'experimento' : p.vista === 'evaluaciones' ? 'cuestionario' : 'abierta', is_exam: p.vista === 'evaluaciones', allow_resubmit: p.vista !== 'evaluaciones', title: '', instructions: '', criteria: '', questions: [], rubric: [], attachments: [], max_score: 12, allow_late: true, group_work: false, published: true };
-  return <><div className="entre"><p className="nota">{p.vista === 'evaluaciones' ? 'Instancias con calificación, marcadas como evaluación.' : p.vista === 'experimentos' ? 'Simulaciones asignadas a este grupo.' : 'Trabajos del curso, con sus plazos.'}</p>{p.soyDocente && <button className="boton" onClick={() => setF(base)}>{p.vista === 'evaluaciones' ? 'Crear evaluación' : p.vista === 'experimentos' ? 'Asignar experimento' : 'Crear actividad'}</button>}</div>
+  return <><div className="entre"><p className="nota">{p.vista === 'evaluaciones' ? 'Instancias con calificación, marcadas como evaluación.' : p.vista === 'experimentos' ? 'Simulaciones asignadas a este grupo.' : 'Trabajos del curso, con sus plazos.'}</p>{p.soyDocente && <div className="fila">{p.vista === 'actividades' && <button className="boton suave" onClick={() => setE(true)}>Asignar un proyecto</button>}<button className="boton" onClick={() => setF(base)}>{p.vista === 'evaluaciones' ? 'Crear evaluación' : p.vista === 'experimentos' ? 'Asignar experimento' : 'Crear actividad'}</button></div>}</div>
     {l.length ? l.map(a => { const m = deAlumno(d.datos!.e, a.id, p.yo.id), [t, c] = ESTADO(m), n = al.filter(s => deAlumno(d.datos!.e, a.id, s.user_id)).length, sin = al.filter(s => deAlumno(d.datos!.e, a.id, s.user_id)?.status === 'entregada').length; return <article key={a.id} className="item"><div className="pila" style={{ gap: 7 }}><div className="chips"><span className="chip">{CLASES[a.kind]}</span>{a.group_work && <span className="chip suave">Grupal</span>}{!a.published && <span className="chip ojo">Borrador</span>}</div><h3><Link to={`/aulas/${p.curso.id}/actividades/${a.id}`}>{a.title}</Link></h3><small>{a.due_at ? `Entrega: ${fechaHora(a.due_at)}${vencida(a) ? ' (vencida)' : ''}` : 'Sin fecha límite'}{a.unit_id && ` · ${p.unidades.find(u => u.id === a.unit_id)?.title ?? ''}`}</small></div>
       <div>{p.soyDocente ? <span className="nota">{n} de {al.length} entregaron{sin > 0 && <b> · {sin} por corregir</b>}</span> : <span className={'chip ' + c}>{t}{m?.status === 'corregida' && m.score !== null && `: ${num(m.score)}/${num(a.max_score)}`}</span>}</div></article>; }) : <Vacio>{p.soyDocente ? 'Todavía no hay nada acá. Creá la primera.' : 'Todavía no hay nada asignado.'}</Vacio>}
+    <Modal abierto={eleg} cerrar={() => setE(false)} titulo="Asignar un proyecto"><p>La consigna y la rúbrica vienen cargadas. Las podés cambiar antes de guardar.</p><ul className="lista">{[...PROYECTOS].sort((a, b) => Number(b.grados.includes(p.curso.grade as any)) - Number(a.grados.includes(p.curso.grade as any))).map(z => <li key={z.id}><div className="entre"><b>{z.t}</b><button className="boton suave" aria-label={`Elegir: ${z.t}`} onClick={() => { const q = proyectoPorId(z.id)!; setE(false); setF({ ...base, kind: 'proyecto', title: q.t, instructions: consigna(q, location.origin), rubric: q.rubrica.map(r => ({ ...r })), group_work: true, published: false }); }}>Elegir</button></div><small>{z.grados.map(g => NOMBRE_GRADO[g]).join(' y ')} · {z.semanas}</small></li>)}</ul></Modal>
     <Modal abierto={!!f} cerrar={() => setF(null)} titulo="Nueva actividad">{f && <Form a={f} p={p} listo={async id => { setF(null); await d.recargar(); if (id) nav(`/aulas/${p.curso.id}/actividades/${id}`); }} />}</Modal></>;
 }
 

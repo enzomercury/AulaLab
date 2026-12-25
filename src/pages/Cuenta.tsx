@@ -9,10 +9,10 @@ import { Avatar } from '../iconos';
 import { Catalogo } from './aula/Insignias';
 import { leerInsignias } from './Publicaciones';
 import { PedirCodigo } from './PedirCodigo';
-import { Campo, Cargando, Confirmar, descargar, useAccion, useDatos, useTitulo } from '../ui';
+import { Campo, Cargando, Confirmar, descargar, useAccion, useDatos, useTitulo, limpiarBorradores } from '../ui';
 export const VERSION_PRIVACIDAD = '2026-12-2';
 /** En computadoras compartidas los borradores no deben quedar para la persona siguiente. */
-const limpiarBorradores = () => { for (const k of Object.keys(localStorage)) if (k.startsWith('aulalab-exp-')) localStorage.removeItem(k); };
+
 const destino = (p: URLSearchParams) => { const v = p.get('volver') ?? '/aulas'; return /^\/(?![/\\])/.test(v) ? v : '/aulas'; };
 export function Ingresar() {
   useTitulo('Ingresar'); const [p] = useSearchParams(), nav = useNavigate(), s = useSesion(), x = useAccion(), [m, setM] = useState(''), [c, setC] = useState(''), [olvido, setO] = useState(false);

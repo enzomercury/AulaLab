@@ -33,6 +33,26 @@ Podés cargar PDF, documentos, presentaciones, imágenes, audios, videos, enlace
 
 En **Programas** está la matriz curricular: para cada núcleo del programa 2026 vas a encontrar experimentos, conceptos, materiales de aula y una actividad posible.
 
+## Recursos: fichas de estudio en PDF
+
+En **Recursos** elegí el grado, la asignatura y el núcleo. Hay una ficha por cada contenido del programa: lectura, conceptos, dibujo, ejemplo resuelto, actividad, preguntas y fuentes.
+
+1. Elegí **Estudiante** (con renglones para responder) o **Docente** (con respuestas orientativas y una nota para la clase).
+2. Destildá lo que no quieras incluir.
+3. Tocá **Guardar en PDF o imprimir** y elegí «Guardar como PDF» donde dice impresora o destino.
+
+«Todas las fichas de esta unidad» las junta en un solo PDF. **Copiar enlace** sirve para pegarla en una consigna o en CREA.
+
+Las respuestas no están protegidas: cualquiera puede elegir la versión docente. Para evaluar, cambiá las preguntas. Los textos son propios de AulaLab y todavía no los revisó un docente externo: leelos antes de repartirlos. Los libros citados son los de la bibliografía de cada programa.
+
+## Asignar un proyecto
+
+Los proyectos están en **Recursos → Proyectos**.
+
+En **Actividades**, tocá **Asignar un proyecto** y elegí uno. Primero aparecen los del grado del aula. La consigna, las etapas y una rúbrica de 12 puntos vienen cargadas y las podés cambiar. Queda como borrador hasta que marques **Visible para estudiantes**.
+
+Cada proyecto tiene una guía docente con el vínculo al programa, una versión más simple, otra con más desafío y qué hacer si faltan materiales o no se puede salir. Las salidas y las mediciones en la calle o junto al agua necesitan las autorizaciones y el acompañamiento que pida tu centro.
+
 ## Actividades y evaluaciones
 
 - Tipos de pregunta: abierta, opción múltiple, verdadero o falso, relacionar e identificar un instrumento.
@@ -68,6 +88,10 @@ AulaLab no promedia ni mide tiempos de conexión: esos números no equivalen a a
 - Las mediciones traen variación a propósito: comparen resultados entre equipos.
 
 - En el **laboratorio 3D** podés proyectar la sala y pedir predicciones antes de mover cada objeto. Para trabajo individual en equipos modestos conviene la versión 2D.
+
+### Ayudante del experimento
+
+Cada experimento tiene un ayudante que solo responde sobre ese experimento. Dice el paso que sigue y, si la pregunta es para pensar, da primero una pista. No resuelve el desafío. Busca por palabras clave en textos ya escritos: no es inteligencia artificial y no guarda lo que escriben tus estudiantes, así que tampoco vas a ver esas preguntas.
 
 ## Al cerrar el año
 
