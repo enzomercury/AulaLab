@@ -9,12 +9,18 @@ Sin configurar nada, el sitio funciona en modo demostración. Para usarlo con un
 3. En **SQL Editor**, pegá y ejecutá en orden los archivos de `supabase/migrations/`. **No** ejecutes `supabase/shim`: es solo para pruebas.
 4. En **Project Settings → API**, copiá la URL y la clave pública (*anon* o *publishable*). Nunca uses la clave *service_role* en el sitio.
 
-## 2. Publicar el sitio (Cloudflare Pages)
+## 2. Publicar el sitio (Cloudflare)
 
-1. En [dash.cloudflare.com](https://dash.cloudflare.com), creá un proyecto de Pages conectado al repositorio.
-2. Comando de compilación: `npm run build`. Carpeta de salida: `dist`. Variable `NODE_VERSION`: `22`.
-3. Agregá `VITE_SUPABASE_URL` y `VITE_SUPABASE_ANON_KEY` con los valores del paso anterior.
+1. En [dash.cloudflare.com](https://dash.cloudflare.com), entrá a **Workers & Pages → Create application → From Git repository** y elegí el repositorio.
+2. Completá:
+   - Nombre del proyecto: `aulalab` (tiene que coincidir con `name` en `wrangler.jsonc`)
+   - Comando de compilación (*Build command*): `npm run build`
+   - Comando de publicación (*Deploy command*): `npx wrangler deploy`
+   - Rama de producción: `main`
+3. Agregá `VITE_SUPABASE_URL` y `VITE_SUPABASE_ANON_KEY` como variables **de compilación** (*Build variables*). Sin ellas, el sitio arranca en modo demostración.
 4. Publicá. Si las variables cambian, hay que volver a compilar.
+
+También funciona como proyecto de **Pages**: mismo comando de compilación y carpeta de salida `dist`, sin comando de publicación.
 
 ## 3. Correo y direcciones
 

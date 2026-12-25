@@ -5,7 +5,7 @@
 | Interfaz | React, TypeScript, Vite; instalable como PWA |
 | Escenas | SVG propio, Canvas para partículas, Three.js para el laboratorio 3D |
 | Datos, cuentas y archivos | Supabase (PostgreSQL, Auth, Storage) |
-| Alojamiento | Cloudflare Pages |
+| Alojamiento | Cloudflare (Workers con archivos estáticos, o Pages) |
 | Demostración | PostgreSQL en el navegador (PGlite) con las mismas migraciones |
 
 ## Decisiones
