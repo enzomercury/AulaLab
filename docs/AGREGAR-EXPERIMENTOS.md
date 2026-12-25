@@ -46,6 +46,10 @@ export const ohmSimple: Experimento = {
 - Cada paso con `ok` tiene que poder cumplirse: `tests/guias.test.ts` lo comprueba.
 - **Química:** solo reacciones de los programas o de fuentes escolares reconocidas. Sin cantidades ni procedimientos trasladables a casa si hay riesgo, y con `seguridad` completa.
 
+## Ayudante
+
+Cada experimento necesita por lo menos tres preguntas propias en `src/content/ayudante/`: `[pregunta, palabras clave, pista, respuesta]`. La pista va vacía si se responde directo. Los pasos, conceptos, límites y lecturas los toma solo del experimento. `tests/ayudante.test.ts` falla si falta alguno o si una pregunta no encuentra su respuesta.
+
 ## Versión 3D
 
 Sumá el identificador a una sala en `src/lab3d/ids.ts` (`SALAS`) y su función en `src/lab3d/mas-estaciones.ts` (`NUEVAS`). Recibe variables y resultados: no repitas ninguna fórmula ahí. Agregá su prueba en `e2e/laboratorio3d.spec.ts`.
@@ -59,3 +63,7 @@ Son fichas en `src/content/caseros.tsx`. Sin fuego, enchufes, alcohol ni product
 ## Proyectos
 
 Son fichas en `src/content/proyectos.tsx`. La pregunta tiene que servir en cualquier lugar: los casos concretos van solo en `lugar.ejemplos`, variados. `tests/proyectos.test.ts` revisa enlaces, fuentes, núcleo del programa y que la rúbrica sume 12.
+
+## Fichas de Recursos
+
+Están en `src/content/recursos/`, un archivo por programa. Tiene que haber una ficha por cada contenido de `curriculo.ts`, en el mismo orden. Los dibujos son SVG propios (`dibujos/`) y la bibliografía está en `biblio.ts`: solo se cita un libro en una ficha si figura en ese programa. `tests/recursos.test.tsx` revisa todo eso.

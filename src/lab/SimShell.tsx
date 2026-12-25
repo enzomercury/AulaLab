@@ -7,6 +7,7 @@ import { FUENTES } from '../content/fuentes';
 import { Dibujo, instrumento } from '../content/instrumentos';
 import { Informe } from '../pages/Cuaderno';
 import { aCSV, Campo, descargar, Md, useAccion } from '../ui';
+import { AyudanteUI } from './Ayudante';
 import { Grafico } from './Grafico';
 import { caseroDe } from '../content/caseros';
 import { EN_3D } from '../lab3d/ids';
@@ -97,6 +98,8 @@ export function SimShell({ e }: { e: Experimento }) {
         <div className="fila"><button className="boton fuerte" onClick={registrar}>Registrar medición</button><button className="boton suave" onClick={() => { setV(inicial(e)); setT(0); setA(false); }}>Valores iniciales</button></div>
       </aside>
     </div>
+
+    <AyudanteUI key={e.id} e={e} s={{ v, t: tt, filas: b.filas, hechos, modo, max }} />
 
     {modo === 'guiado' && <section className="panel"><h2>Procedimiento</h2><ol className="guia">{e.guia.map((p, i) => <li key={i} className={hechos[i] ? 'hecho' : i === siguiente ? 'actual' : ''}>{p.ok ? <span className="marca" aria-label={hechos[i] ? 'Hecho' : 'Pendiente'}>{hechos[i] ? '✓' : i + 1}</span> : <input type="checkbox" className="marca" checked={!!hechos[i]} onChange={() => setHechos(h => e.guia.map((_, j) => j === i ? !h[i] : !!h[j]))} aria-label="Marcar como hecho" />}<p>{p.t}</p></li>)}</ol></section>}
 

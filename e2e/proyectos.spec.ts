@@ -1,7 +1,7 @@
 import { expect, test } from '@playwright/test';
 test('proyectos: del menú a la guía, con calculadora y etapas que se recuerdan', async ({ page: p }) => {
   const err: string[] = []; p.on('pageerror', e => err.push(e.message)); await p.goto('/');
-  await p.getByRole('navigation', { name: 'Principal' }).getByRole('link', { name: 'Proyectos' }).click(); await expect(p.locator('.tarjeta')).toHaveCount(7);
+  await p.getByRole('navigation', { name: 'Principal' }).getByRole('link', { name: 'Recursos' }).click(); await p.getByRole('main').getByRole('link', { name: /^Proyectos/ }).click(); await expect(p.locator('.tarjeta')).toHaveCount(7);
   await p.getByRole('combobox', { name: 'Grado' }).selectOption('7'); await expect(p.locator('.tarjeta')).toHaveCount(1); await p.locator('.tarjeta').click();
   await expect(p.getByRole('heading', { name: 'Llevalo a tu lugar' })).toBeVisible(); await expect(p.locator('.calc-res')).toContainText('18.000'); await p.getByLabel(/^Lluvia/).fill('50'); await expect(p.locator('.calc-res')).toContainText('9.000'); await p.getByLabel(/^Lluvia/).fill('abc'); await expect(p.locator('.calc-res')).toContainText('Revisá los datos');
   await p.getByRole('checkbox', { name: 'Etapa 1 terminada' }).check(); await p.reload(); await expect(p.getByText('1 de 5 terminadas')).toBeVisible(); expect(err).toEqual([]);
