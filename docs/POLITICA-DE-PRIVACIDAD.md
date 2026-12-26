@@ -1,6 +1,6 @@
 # Política de privacidad
 
-Versión 2026-12-2.
+Versión 2026-12-4.
 
 ## Qué datos guardamos
 
@@ -9,12 +9,14 @@ Versión 2026-12-2.
 - La versión de esta política y de las condiciones de uso que aceptaste y la declaración de autorización de la persona adulta responsable.
 - Lo que producís: registros del cuaderno, entregas, archivos, mensajes en foros, puntajes y devoluciones.
 - Las insignias que te da tu docente y el mensaje que las acompaña.
+- En la libreta de tu docente: qué actividades hiciste y tus notas.
+- Si sos docente: tus planificaciones y tus apuntes.
 
 No pedimos cédula, fecha de nacimiento, teléfono, domicilio, foto ni datos de salud. No registramos tiempos de conexión ni clics.
 
 ### Si entrás de visita, sin cuenta
 
-Con un código de visita, o usando solo el laboratorio y la biblioteca, no te pedimos ni guardamos nombre, correo ni ningún otro dato para identificarte. Las mediciones quedan en tu navegador. Como en cualquier sitio, los proveedores que lo alojan registran por un tiempo datos técnicos de la conexión, como la dirección IP, por seguridad.
+Con un código de visita, o usando solo el laboratorio y la biblioteca, no te pedimos ni guardamos nombre, correo ni ningún otro dato para identificarte. Las mediciones quedan en tu navegador. Si trabajás en clase, tu docente puede anotar en su libreta tu nombre de pila, qué actividades hiciste y tu nota. Como en cualquier sitio, los proveedores que lo alojan registran por un tiempo datos técnicos de la conexión, como la dirección IP, por seguridad.
 
 ## Para qué los usamos
 
@@ -25,6 +27,8 @@ Solo para que funcionen las aulas: identificarte ante tu grupo, recibir trabajos
 - **Tu cuaderno:** solo vos. Tu docente ve la copia que decidas entregar.
 - **Tus entregas y calificaciones:** vos, tu equipo si el trabajo es grupal y tu docente.
 - **Tus insignias:** vos y las personas docentes del aula. El grupo las ve solo si tu docente eligió mostrarlas en el muro.
+- **La libreta:** solo las personas docentes del aula. Lo que dice de vos viene en la descarga de tus datos.
+- **Las planificaciones y los apuntes docentes:** solo quien los escribió.
 - **Los foros:** las personas de esa aula. No hay mensajes privados.
 - **La administración:** la lista de cuentas y los mensajes que alguien reportó. No ve cuadernos ni entregas.
 

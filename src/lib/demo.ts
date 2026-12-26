@@ -7,10 +7,11 @@ import m3 from '../../supabase/migrations/20261225000003_compromiso_docente.sql?
 import m4 from '../../supabase/migrations/20261225000004_insignias.sql?raw';
 import m5 from '../../supabase/migrations/20261225000005_visita.sql?raw';
 import m6 from '../../supabase/migrations/20261225000006_docentes_automaticos.sql?raw';
+import m7 from '../../supabase/migrations/20261225000007_planificar_y_libreta.sql?raw';
 import { sembrar } from './semilla';
 import type { Backend, Consulta, Sesion } from './tipos';
 
-const BASE = 'aulalab-demo-v4', LS = 'aulalab-demo-sesion';
+const BASE = 'aulalab-demo-v5', LS = 'aulalab-demo-sesion';
 const id = (s: string) => { if (!/^[a-z_]+$/.test(s)) throw new Error('Nombre no válido: ' + s); return `"${s}"`; };
 const huella = async (t: string) => [...new Uint8Array(await crypto.subtle.digest('SHA-256', new TextEncoder().encode('demo:' + t)))].map(x => x.toString(16).padStart(2, '0')).join('');
 const limpio = (e: any) => {
@@ -74,7 +75,7 @@ export async function crearDemo(): Promise<Backend> {
     },
     async crear<T>(t: string, f: Record<string, any>, dev = true) { return (await insertar(t, f, dev ? ' returning *' : ''))[0] as T; },
     async editar(t, c, eq) { const k = Object.keys(c), a = k.map(x => c[x]); await q(`update public.${id(t)} set ${k.map((x, i) => `${id(x)}=$${i + 1}`).join(',')}${donde(eq, a)}`, a); },
-    async guardar(t, f, k) { await insertar(t, f, ` on conflict (${id(k)}) do update set ${Object.keys(f).filter(x => x !== k).map(x => `${id(x)}=excluded.${id(x)}`).join(',')}`); },
+    async guardar(t, f, k) { await insertar(t, f, ` on conflict (${k.split(',').map(id).join(',')}) do update set ${Object.keys(f).filter(x => !k.split(',').includes(x)).map(x => `${id(x)}=excluded.${id(x)}`).join(',')}`); },
     async borrar(t, eq) { const a: any[] = []; await q(`delete from public.${id(t)}${donde(eq, a)}`, a); },
     async rpc(fn, args = {}) {
       const k = Object.keys(args);
@@ -97,7 +98,7 @@ export async function crearDemo(): Promise<Backend> {
   if (!(await db.query<any>(`select to_regclass('private.demo_listo') t`)).rows[0].t) {
     localStorage.removeItem(LS); ses = null;
     await db.exec(`drop schema public cascade; create schema public; drop schema if exists private cascade; drop schema if exists storage cascade; drop schema if exists auth cascade;`);
-    await db.exec(shim); await db.exec(m1); await db.exec(m2); await db.exec(m3); await db.exec(m4); await db.exec(m5); await db.exec(m6);
+    await db.exec(shim); await db.exec(m1); await db.exec(m2); await db.exec(m3); await db.exec(m4); await db.exec(m5); await db.exec(m6); await db.exec(m7);
     await sembrar({ admin: s => db.exec(s), alta: registrarDirecto, como: async (s, f) => { ses = s; try { return await f(be); } finally { ses = null; } } });
     await db.exec('create table private.demo_listo()'); // marca que la carga inicial no quedó por la mitad
   }

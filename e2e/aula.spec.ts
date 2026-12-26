@@ -13,7 +13,7 @@ test('docente asigna, estudiante experimenta y entrega, docente corrige', async 
   await expect(p.getByRole('heading', { name: 'Física de prueba' })).toBeVisible(); const aula = p.url().match(/aulas\/([^/]+)/)![1];
   await p.goto(`/aulas/${aula}/integrantes`); const codigo = (await p.locator('.codigo').first().innerText()).trim(); expect(codigo.length).toBeGreaterThanOrEqual(6);
 
-  await p.goto(`/aulas/${aula}/experimentos`); await p.getByRole('button', { name: 'Asignar experimento' }).click(); const f = p.getByRole('dialog');
+  await p.goto(`/aulas/${aula}/experimentos`); await p.getByRole('button', { name: 'Crear desde cero' }).click(); const f = p.getByRole('dialog');
   await f.getByLabel('Experimento', { exact: true }).selectOption('pendulo'); await f.getByLabel('Título').fill('Medir g con un péndulo');
   await f.getByLabel('Consigna').fill('Registrá **cuatro** largos.');
   await f.getByRole('button', { name: 'Agregar criterio a la rúbrica' }).click(); await f.getByLabel('Criterio de la rúbrica').fill('Registro de datos'); await f.getByLabel('Puntos').fill('6');
@@ -37,7 +37,7 @@ test('docente asigna, estudiante experimenta y entrega, docente corrige', async 
   await c.getByLabel(/Registro de datos/).fill('5'); await c.getByLabel('Devolución').fill('Muy buen registro. Falta comparar con 9,8 m/s².'); await c.getByRole('button', { name: 'Guardar corrección' }).click();
   await expect(p.getByText('Corregida')).toBeVisible();
   await p.goto(`/aulas/${aula}/calificaciones`); const [d] = await Promise.all([p.waitForEvent('download'), p.getByRole('button', { name: 'Exportar CSV' }).click()]); expect(d.suggestedFilename()).toContain('.csv');
-  await p.goto(`/aulas/${aula}/seguimiento`); await expect(p.getByText('estudiantes', { exact: true })).toBeVisible();
+  await p.goto(`/aulas/${aula}/seguimiento`); const cas = p.getByLabel(/: Medir g con un péndulo$/); await expect(cas.locator('option').first()).toHaveText('8 (auto)'); await p.getByRole('button', { name: 'Resumen' }).click(); await expect(p.getByText('estudiantes', { exact: true })).toBeVisible();
 
   await salir(p); await entrar(p, /como estudiante/); await p.goto(`/aulas/${aula}/actividades/${act}`);
   await expect(p.getByText('5 / 6')).toBeVisible(); await expect(p.getByText(/Falta comparar/)).toBeVisible(); expect(errores).toEqual([]);

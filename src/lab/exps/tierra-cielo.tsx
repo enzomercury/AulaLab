@@ -62,7 +62,7 @@ export const invernadero: Experimento = {
 
 export const panelSolar: Experimento = {
   id: 'panel-solar', titulo: 'Orientar un panel solar en Uruguay', area: 'general', grados: ['8', 'E3'], caracter: 'programa', tema: 'Recursos energéticos: energía solar',
-  pregunta: '¿Con qué inclinación conviene instalar un panel en Artigas?',
+  pregunta: '¿Con qué inclinación conviene instalar un panel en Uruguay?',
   conceptos: ['Un panel **fotovoltaico** transforma energía luminosa en eléctrica.', 'Rinde más cuando los rayos llegan **perpendiculares** a su superficie. En Uruguay se orienta hacia el **norte**.', 'La inclinación que conviene cambia con la estación: en invierno el Sol pasa más bajo.'],
   instrumentos: ['multimetro', 'transportador'], modelo: 'P = η·A·I·cos θ ;  I = 1353·0,7^(AM^0,678) W/m² ;  AM = 1/sen(altura)', limites: ['Mediodía solar, cielo despejado y solo radiación directa.', 'Panel de 2 m² con eficiencia de 20 %; no se considera la pérdida por temperatura.', 'La inclinación óptima anual depende también de las nubes: no surge de este único cálculo.'], fuentes: ['pveducation', 'miem', 'cfq8'],
   controles: [O('c', 'Lugar', [['artigas', 'Artigas'], ['montevideo', 'Montevideo']]), N('n', 'Día del año', 1, 365, 1, 172), N('b', 'Inclinación del panel', 0, 90, 1, 30, '°')],

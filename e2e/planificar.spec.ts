@@ -1,0 +1,43 @@
+import { expect, test, type Page } from '@playwright/test';
+const entrar = async (p: Page, rol: RegExp) => { await p.goto('/ingresar'); await p.getByRole('button', { name: rol }).click(); await expect(p.getByRole('link', { name: 'Mi cuenta' })).toBeVisible({ timeout: 60_000 }); };
+const aula = async (p: Page) => { await p.goto('/aulas'); await p.locator('.curso').first().click(); await expect(p).toHaveURL(/aulas\/[0-9a-f-]+/); return p.url().match(/\/aulas\/[^/]+/)![0]; };
+const foto = (p: Page, n: string) => process.env.FOTOS ? p.screenshot({ path: `${process.env.FOTOS}/${n}.png`, fullPage: true }) : null;
+
+test('experimento listo: se elige, se asigna y el estudiante responde sin perder lo escrito', async ({ page: p }) => {
+  test.setTimeout(120_000); await entrar(p, /como docente/); const a = await aula(p); await p.goto(a + '/experimentos');
+  await p.getByRole('button', { name: 'Elegir un experimento listo' }).click(); const m = p.getByRole('dialog'); await foto(p, 'elegir'); await m.getByLabel('Curso').selectOption(''); await m.getByLabel('Buscar').fill('péndulo');
+  await m.getByRole('button', { name: /^Elegir: .*[Pp]éndulo/ }).click(); await expect(m.getByText(/Respuesta:/).first()).toBeVisible(); await foto(p, 'revisar'); await m.getByRole('checkbox').nth(4).uncheck(); await m.getByRole('button', { name: 'Asignar', exact: true }).click();
+  await expect(p).toHaveURL(/actividades\/[0-9a-f-]+$/); const url = p.url();
+  await p.goto('/perfil'); await p.getByRole('button', { name: 'Cerrar sesión' }).click(); await expect(p.getByRole('link', { name: 'Ingresar' })).toBeVisible(); await entrar(p, /como estudiante/); await p.goto(url);
+  await p.getByLabel('Verdadero').first().check(); await p.reload(); await expect(p.getByLabel('Verdadero').first()).toBeChecked(); await foto(p, 'estudiante');
+  await expect(p.getByRole('link', { name: 'Planificar' })).toHaveCount(0); await expect(p.getByRole('link', { name: 'Libreta' })).toHaveCount(0);
+  await p.goto(a + '/planificar'); await expect(p.getByRole('button', { name: 'Nueva planificación' })).toHaveCount(0);
+});
+test('evaluación armada con preguntas listas', async ({ page: p }) => {
+  await entrar(p, /como docente/); const a = await aula(p); await p.goto(a + '/evaluaciones'); await p.getByRole('button', { name: 'Armar con preguntas listas' }).click(); let m = p.getByRole('dialog', { name: 'Preguntas listas' });
+  const c = m.locator('fieldset').getByRole('checkbox'); await c.nth(0).check(); await c.nth(1).check(); await c.nth(4).check(); await foto(p, 'banco'); await m.getByRole('button', { name: 'Usar 3 preguntas' }).click();
+  m = p.getByRole('dialog'); await expect(m.getByLabel('Enunciado de la pregunta 3')).toHaveValue(/.+/); await m.getByLabel('Título').fill('Prueba de abril'); await m.getByLabel('Consigna').fill('Leé con calma.'); await m.getByRole('button', { name: 'Guardar' }).click();
+  await expect(p.getByRole('heading', { name: 'Prueba de abril' })).toBeVisible();
+});
+test('planificar: se arma eligiendo, se guarda sola y queda lista para PDF', async ({ page: p }) => {
+  await entrar(p, /como docente/); const a = await aula(p); await p.goto(a + '/planificar'); await p.getByRole('button', { name: 'Nueva planificación' }).click(); await p.getByRole('dialog').getByRole('button', { name: /^Por unidad/ }).click();
+  await expect(p.getByLabel('Centro educativo')).toHaveValue(/.+/); await foto(p, 'plan-datos'); const paso = (t: string) => p.getByRole('navigation', { name: 'Pasos de la planificación' }).getByRole('button', { name: t }).click();
+  await paso('Contenidos'); await foto(p, 'plan-contenidos'); await expect(p.getByRole('group', { name: 'Contenidos' }).getByRole('checkbox').first()).toBeChecked();
+  await paso('Objetivos'); await p.getByRole('button', { name: /fundamentación sugerida/ }).click(); await expect(p.getByLabel('Fundamentación')).toHaveValue(/ANEP-DGES/); await p.getByRole('group', { name: /cada estudiante/ }).getByRole('checkbox').first().check();
+  await paso('Enseñanza'); await p.getByRole('group', { name: /Experimentos de AulaLab/ }).getByRole('checkbox').first().check(); await p.getByRole('button', { name: /Armar una propuesta/ }).click(); await expect(p.getByLabel('Nombre del momento 1')).toHaveValue('Clase 1'); await foto(p, 'plan-ensenanza');
+  await paso('Evaluación'); await p.getByLabel('Agregar otro: En qué me voy a fijar').fill('Trae el cuaderno'); await p.getByLabel('Agregar otro: En qué me voy a fijar').press('Enter');
+  await paso('Revisar y PDF'); await expect(p.locator('.hoja-plan')).toContainText('Trae el cuaderno'); await expect(p.getByRole('status').filter({ hasText: 'Guardado' })).toBeVisible(); await foto(p, 'plan-hoja');
+  if (process.env.FOTOS) await p.pdf({ path: process.env.FOTOS + '/plan.pdf', preferCSSPageSize: true });
+  await p.reload(); await p.getByRole('button', { name: 'Revisar y PDF' }).first().click(); await expect(p.locator('.hoja-plan')).toContainText('Trae el cuaderno'); await expect(p.getByRole('link', { name: 'Asignar' }).first()).toHaveAttribute('href', /asignar=/);
+  await p.getByRole('link', { name: 'Asignar' }).first().click(); await expect(p.getByRole('dialog', { name: 'Asignar un experimento' }).getByRole('button', { name: 'Asignar', exact: true })).toBeVisible();
+});
+test('libreta: estudiante sin cuenta, nota a mano, cierre del mes y apuntes', async ({ page: p }) => {
+  await entrar(p, /como docente/); const a = await aula(p); await p.goto(a + '/seguimiento'); await p.getByLabel('Mes').selectOption({ label: 'Abril' });
+  await p.getByRole('button', { name: 'Agregar estudiante sin cuenta' }).click(); await p.getByLabel('Nombre de pila').fill('Lucía'); await p.getByRole('dialog').getByRole('button', { name: 'Guardar' }).click();
+  await p.getByRole('button', { name: 'Agregar actividad a mano' }).click(); await p.getByLabel('Actividad', { exact: true }).fill('Oral'); await p.getByRole('dialog').getByRole('button', { name: 'Guardar' }).click();
+  await p.getByLabel('Lucía: Oral').selectOption('9'); await p.getByLabel('Lucía: nota de abril').selectOption('8'); await expect(p.getByRole('status').filter({ hasText: 'Guardado' })).toBeVisible();
+  await p.getByRole('button', { name: 'Todos hicieron' }).click(); await expect(p.getByLabel('Lucía: Oral')).toHaveValue('9'); await expect(p.getByRole('status').filter({ hasText: 'Guardado' })).toBeVisible(); await foto(p, 'libreta');
+  await p.reload(); await p.getByLabel('Mes').selectOption({ label: 'Abril' }); await expect(p.getByLabel('Lucía: Oral')).toHaveValue('9'); await expect(p.getByLabel('Lucía: nota de abril')).toHaveValue('8');
+  await p.getByRole('button', { name: 'Todo el año' }).click(); await expect(p.getByRole('row', { name: /Lucía/ })).toContainText('8'); await foto(p, 'anio');
+  await p.getByRole('button', { name: 'Mis apuntes' }).click(); await p.getByRole('button', { name: 'Nuevo apunte' }).click(); await p.getByLabel('Apunte', { exact: true }).fill('Repasar unidades la próxima.'); await p.getByRole('button', { name: '← Mis apuntes' }).click(); await expect(p.getByText('Repasar unidades la próxima.')).toBeVisible();
+});

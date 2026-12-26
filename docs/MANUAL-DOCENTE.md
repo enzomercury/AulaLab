@@ -27,9 +27,11 @@ Podés cargar PDF, documentos, presentaciones, imágenes, audios, videos, enlace
 
 ## Asignar un experimento
 
-1. **Experimentos → Asignar experimento.**
-2. Elegí la simulación, escribí la consigna y armá la rúbrica.
-3. Al entrar desde la actividad, lo que cada estudiante registre queda vinculado a su entrega.
+1. En **Experimentos**, tocá **Elegir un experimento listo**. La lista abre en el programa de tu curso; podés filtrar por tema o buscar.
+2. Tocá **Elegir**. La consigna ya está escrita y trae cinco preguntas: tres se corrigen solas y dos son abiertas. Sacá las que no quieras.
+3. Poné la fecha, si querés, y tocá **Asignar**. Con **Cambiar algo antes** editás todo.
+
+Para armarlo a tu manera, usá **Crear desde cero**. Al entrar desde la actividad, lo que cada estudiante registre queda vinculado a su entrega.
 
 En **Programas** está la matriz curricular: para cada núcleo del programa 2026 vas a encontrar experimentos, conceptos, materiales de aula y una actividad posible.
 
@@ -55,6 +57,7 @@ Cada proyecto tiene una guía docente con el vínculo al programa, una versión 
 
 ## Actividades y evaluaciones
 
+- **Armar con preguntas listas**, en Evaluaciones, o **Sumar preguntas listas**, dentro de cualquier actividad: marcás preguntas por tema y después las cambiás a gusto. Las preguntas listas son las mismas para todas las aulas y alguien curioso podría encontrarlas en el sitio: para una prueba con nota, conviene modificarlas.
 - Tipos de pregunta: abierta, opción múltiple, verdadero o falso, relacionar e identificar un instrumento.
 - Las preguntas cerradas se corrigen solas en el servidor. Las respuestas correctas nunca llegan al dispositivo de quien responde.
 - El puntaje automático es una **sugerencia**: el definitivo lo ponés vos.
@@ -73,12 +76,31 @@ En **Insignias**, o al lado de cada nombre en **Integrantes**, tocá **Dar insig
 
 Por defecto la ven solo quien la recibe y sus docentes. Si marcás **Mostrarla en el muro del aula**, la ve todo el grupo. Reconocen formas de trabajar, no puntajes: no hay ranking. Conviene que la mayoría del grupo reciba alguna y que el mensaje diga qué hizo bien.
 
-## Seguimiento
+## Planificar
 
-- **Seguimiento:** entregas, pendientes, avance por unidad y trabajos que esperan devolución.
+En **Planificar → Nueva planificación** elegís si es anual, por unidad, por tema o de una clase. Los contenidos vienen del programa oficial de 2026 y casi todo se elige de listas; en cada una podés agregar lo tuyo.
+
+- Se guarda sola. Solo la ves vos: ni estudiantes, ni otros docentes, ni la administración.
+- En **Revisar y PDF** ves el documento. Tocá **Guardar en PDF o imprimir** y elegí «Guardar como PDF».
+- **Duplicar** la copia. Si la hiciste en otra aula, aparece abajo con **Copiar a esta aula**.
+- Los contenidos resumen el programa oficial. Los objetivos, la fundamentación y la secuencia son propuestas de AulaLab: revisalas. Si tu inspección o tu centro pide otro formato, vale el suyo.
+
+## Libreta
+
+- **Notas por mes:** de marzo a diciembre. Cada actividad publicada aparece sola, con quién la hizo y su nota llevada a la escala de 1 a 10 (por ejemplo, 9 de 12 puntos es un 8). Si elegís otra nota, vale la tuya.
+- **Agregar estudiante sin cuenta:** para quienes entran con código de visita. Anotá solo el nombre de pila y completá qué hizo.
+- **Agregar actividad a mano:** un oral, el cuaderno, una prueba en papel.
+- **Nota del mes:** la ponés vos. El promedio de al lado cuenta solo lo que tiene nota; «No hizo» no baja el promedio.
+- **Todo el año**, para ver los diez meses juntos. **Mis apuntes**, para escribir lo que quieras: solo lo ves vos.
+- **Resumen:** entregas, pendientes, avance por unidad y trabajos que esperan devolución.
+
+Se descarga como planilla o PDF. No reemplaza a la libreta oficial del centro. Si el aula tiene varios docentes, comparten las notas, no los apuntes.
+
+## Calificaciones
+
 - **Calificaciones:** planilla del grupo y exportación a CSV, que abre bien en LibreOffice y Excel en español.
 
-AulaLab no promedia ni mide tiempos de conexión: esos números no equivalen a aprendizaje.
+AulaLab no mide tiempos de conexión. Los promedios de la libreta son una ayuda: la calificación es un juicio tuyo.
 
 ## Usar las simulaciones en clase
 
@@ -95,7 +117,7 @@ Cada experimento tiene un ayudante que solo responde sobre ese experimento. Dice
 
 ## Al cerrar el año
 
-1. Exportá las calificaciones.
+1. Exportá las calificaciones y descargá la libreta. Al eliminar el aula se borran la libreta y los apuntes; las planificaciones se conservan.
 2. Archivá el aula, o eliminala cuando ya no haga falta conservar los trabajos.
 
 ## Datos de tus estudiantes

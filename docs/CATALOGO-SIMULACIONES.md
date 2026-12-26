@@ -542,7 +542,7 @@ Todas las disponibles permiten cambiar variables, medir, registrar datos, repeti
 
 `conduccion-termica` · 8.º, 3.º EMS · vinculada al programa
 
-- **Pregunta:** ¿Con qué conviene hacer el techo de una casa en Artigas?
+- **Pregunta:** ¿Con qué conviene hacer el techo de una casa para que no se recaliente en verano?
 - **Variables:** Material; Espesor (1 a 30 cm); Temperatura afuera (-5 a 45 °C); Temperatura adentro (15 a 30 °C).
 - **Mide:** Potencia por m² (W); Conductividad (W/(m·°C)); 1/espesor (cm⁻¹); Sentido.
 - **Modelo:** P = k · A · (T₁ − T₂) / e   (régimen estacionario).
@@ -1048,7 +1048,7 @@ Todas las disponibles permiten cambiar variables, medir, registrar datos, repeti
 
 `panel-solar` · 8.º, 3.º EMS · vinculada al programa
 
-- **Pregunta:** ¿Con qué inclinación conviene instalar un panel en Artigas?
+- **Pregunta:** ¿Con qué inclinación conviene instalar un panel en Uruguay?
 - **Variables:** Lugar; Día del año (1 a 365); Inclinación del panel (0 a 90 °).
 - **Mide:** Fecha; Altura del Sol (°); Irradiancia directa (W/m²); Potencia eléctrica (W).
 - **Modelo:** P = η·A·I·cos θ ;  I = 1353·0,7^(AM^0,678) W/m² ;  AM = 1/sen(altura).

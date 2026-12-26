@@ -12,6 +12,7 @@ const traducir = (m: string) => {
     [/Database error saving new user/i, 'El registro no está habilitado o faltan datos obligatorios.'],
     [/Failed to fetch|NetworkError/i, 'No hay conexión con el servidor. Revisá internet y probá de nuevo.'],
     [/exceeded the maximum allowed size/i, 'El archivo supera los 10 MB.'],
+    [/Could not find the table|schema cache/i, 'Esta sección todavía no está activada. La persona que administra AulaLab tiene que ejecutar la última actualización en Supabase.'],
     [/mime type/i, 'Ese tipo de archivo no está permitido.'],
   ];
   return t.find(([r]) => r.test(m))?.[1] ?? m;

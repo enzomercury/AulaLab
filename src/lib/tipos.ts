@@ -15,6 +15,11 @@ export interface Foro { id: string; course_id: string; unit_id: string | null; a
 export interface Post { id: string; forum_id: string; course_id: string; parent_id: string | null; author_id: string | null; body: string; hidden: boolean; created_at: string }
 export interface InsigniaDada { id: string; course_id: string; student_id: string; author_id: string | null; badge: string; note: string; visible: boolean; created_at: string }
 export interface Reporte { id: string; course_id: string; post_id: string; reporter_id: string | null; reason: string; status: string; created_at: string }
+export interface FilaPlan { id: string; owner_id: string; course_id: string | null; kind: 'anual' | 'unidad' | 'tema' | 'clase'; title: string; data: any; created_at: string; updated_at: string }
+export interface Apunte { id: string; owner_id: string; course_id: string; title: string; body: string; created_at: string; updated_at: string }
+export interface Invitado { id: string; course_id: string; name: string; created_at: string }
+export interface Renglon { id: string; course_id: string; month: number; kind: 'actividad' | 'mes'; title: string; activity_id: string | null; created_at: string }
+export interface Nota { id: string; course_id: string; item_id: string; student_id: string | null; guest_id: string | null; done: boolean | null; score: number | null }
 export interface Tabla { columnas: string[]; filas: (string | number)[][] }
 export interface DatosCuaderno { hipotesis?: string; materiales?: string; observaciones?: string; tabla?: Tabla; grafico?: { x: number; y: number }; resultados?: string; conclusiones?: string; reflexion?: string; modalidad?: string }
 export interface Registro { id: string; user_id: string; title: string; experiment_id: string | null; data: DatosCuaderno; updated_at: string; created_at: string }
