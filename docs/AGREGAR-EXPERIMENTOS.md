@@ -67,3 +67,7 @@ Son fichas en `src/content/proyectos.tsx`. La pregunta tiene que servir en cualq
 ## Fichas de Recursos
 
 Están en `src/content/recursos/`, un archivo por programa. Tiene que haber una ficha por cada contenido de `curriculo.ts`, en el mismo orden. Los dibujos son SVG propios (`dibujos/`) y la bibliografía está en `biblio.ts`: solo se cita un libro en una ficha si figura en ese programa. `tests/recursos.test.tsx` revisa todo eso.
+
+## Preguntas listas
+
+Sumá cinco preguntas del experimento en `src/content/banco/` (`fisica.ts` o `materia.ts`). Sin ellas, `npm test` falla.

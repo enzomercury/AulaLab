@@ -161,7 +161,7 @@ export const equilibrioTermico: Experimento = {
 const KT: Record<string, [string, number, string]> = { cobre: ['Cobre', 401, '#c56f3d'], aluminio: ['Aluminio', 237, '#b9c4cb'], acero: ['Acero inoxidable', 15, '#8a97a0'], vidrio: ['Vidrio', 1.0, '#bfe0d8'], ladrillo: ['Ladrillo', 0.7, '#b5623c'], pino: ['Madera de pino', 0.12, '#d9ae6b'], eps: ['Poliestireno expandido', 0.035, '#f7f8f6'] };
 export const conduccionTermica: Experimento = {
   id: 'conduccion-termica', titulo: 'Conducción y aislamiento térmico', area: 'fisica', grados: ['8', 'E3'], caracter: 'programa', tema: 'Mecanismos de transferencia de energía por calor',
-  pregunta: '¿Con qué conviene hacer el techo de una casa en Artigas?',
+  pregunta: '¿Con qué conviene hacer el techo de una casa para que no se recaliente en verano?',
   conceptos: ['En la **conducción** la energía pasa de una partícula a otra vecina, sin que el material se desplace.', 'Los **conductores** (metales) la transfieren rápido; los **aislantes** (madera, poliestireno, aire quieto), lento.', 'El metal “se siente” frío no porque esté a menor temperatura sino porque se lleva energía de tu mano más rápido.'],
   instrumentos: ['termometro'], modelo: 'P = k · A · (T₁ − T₂) / e   (régimen estacionario)', limites: ['Una sola capa y caras a temperatura uniforme; se desprecian convección y radiación superficiales, que en la práctica reducen mucho el valor para los metales.', 'Conductividades típicas a temperatura ambiente.'], fuentes: ['crc', 'openstax-fisica', 'cfq8'],
   controles: [O('x', 'Material', Object.entries(KT).map(([k, m]) => [k, m[0]]), 'ladrillo'), N('e', 'Espesor', 1, 30, 1, 10, 'cm'), N('To', 'Temperatura afuera', -5, 45, 1, 38, '°C'), N('Ti', 'Temperatura adentro', 15, 30, 1, 22, '°C')],

@@ -225,6 +225,32 @@ describe('archivos y datos personales', () => {
     await como('ana', `insert into public.notebook_entries(user_id,title) values ($1,'Densidad')`, [id.ana]);
     for (const q of ['profe', 'jefa', 'beto']) expect(await como(q, `select * from public.notebook_entries`)).toHaveLength(0);
   });
+  it('planificaciones y apuntes: solo los ve quien los escribió', async () => {
+    const pl = (await como('profe', `insert into public.plans(owner_id,course_id,kind,title) values ($1,$2,'anual','Mi plan') returning id`, [id.profe, curso]))[0].id;
+    await como('profe', `insert into public.teacher_notes(owner_id,course_id,body) values ($1,$2,'privado')`, [id.profe, curso]);
+    for (const q of ['ana', 'beto', 'profe2', 'jefa']) for (const t of ['plans', 'teacher_notes']) expect(await como(q, `select * from public.${t}`)).toHaveLength(0);
+    await expect(como(null, `select * from public.plans`)).rejects.toThrow(/permission denied/);
+    await expect(como('ana', `insert into public.plans(owner_id,kind) values ($1,'anual')`, [id.ana])).rejects.toThrow(/row-level security/);
+    await expect(como('ana', `insert into public.teacher_notes(owner_id,course_id) values ($1,$2)`, [id.ana, curso])).rejects.toThrow(/row-level security/);
+    await expect(como('profe2', `insert into public.plans(owner_id,course_id,kind) values ($1,$2,'anual')`, [id.profe2, curso])).rejects.toThrow(/row-level security/);
+    await expect(como('profe2', `insert into public.plans(owner_id,kind) values ($1,'anual')`, [id.profe])).rejects.toThrow(/row-level security/);
+    expect(await como('profe2', `update public.plans set title='x' where id=$1 returning id`, [pl])).toHaveLength(0);
+    expect(await como('profe', `update public.plans set title='Otro' where id=$1 returning id`, [pl])).toHaveLength(1);
+  });
+  it('libreta: solo docentes del aula, notas de 1 a 10 y meses de marzo a diciembre', async () => {
+    const it1 = (await como('profe', `insert into public.gradebook_items(course_id,month,title,activity_id) values ($1,4,'T',$2) returning id`, [curso, act]))[0].id, g = (await como('profe', `insert into public.gradebook_guests(course_id,name) values ($1,'Lucía') returning id`, [curso]))[0].id;
+    const nota = (q: string, c: string, col: string, quien: string, n: number, extra = '') => como(q, `insert into public.gradebook_marks(course_id,item_id,${col},done,score) values ($1,$2,$3,true,$4) ${extra} returning id`, [c, it1, quien, n]);
+    await nota('profe', curso, 'student_id', id.ana, 8); await nota('profe', curso, 'guest_id', g, 7);
+    expect(await nota('profe', curso, 'guest_id', g, 9, 'on conflict (item_id,guest_id) do update set score=excluded.score')).toHaveLength(1);
+    for (const q of ['ana', 'beto', 'profe2', 'jefa']) for (const t of ['guests', 'items', 'marks']) expect(await como(q, `select * from public.gradebook_${t}`)).toHaveLength(0);
+    await expect(nota('ana', curso, 'student_id', id.ana, 10)).rejects.toThrow(/row-level security/);
+    await expect(nota('profe', curso, 'student_id', id.beto, 11)).rejects.toThrow(/check constraint/);
+    await expect(nota('profe', curso, 'student_id', id.ajena, 5)).rejects.toThrow(/row-level security/);
+    await expect(nota('profe2', otro, 'student_id', id.ajena, 5)).rejects.toThrow(/foreign key/);
+    await expect(como('profe2', `insert into public.gradebook_items(course_id,month,title,activity_id) values ($1,4,'T',$2)`, [otro, act])).rejects.toThrow(/row-level security/);
+    await expect(como('profe', `insert into public.gradebook_items(course_id,month,title) values ($1,1,'Enero')`, [curso])).rejects.toThrow(/check constraint/);
+    expect((await como('ana', `select public.export_my_data() d`))[0].d.libreta).toEqual([expect.objectContaining({ nota: 8, mes: 4 })]);
+  });
   it('exporta y elimina la cuenta propia', async () => {
     const d = (await como('ana', `select public.export_my_data() d`))[0].d;
     expect(d.correo).toBe('ana@x.uy'); expect(d.cuaderno).toHaveLength(1); expect(d.entregas).toHaveLength(2);
