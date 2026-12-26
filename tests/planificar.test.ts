@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { BANCO, preguntas, propuesta } from '../src/content/banco';
 import { CURRICULO } from '../src/content/curriculo';
-import { alternarNucleo, elegirPrograma, expsDe, fundamentacion, objetivos, programaDe, repartir, secuenciaSugerida, vacio, type TipoPlan } from '../src/content/planificacion';
+import { alternarNucleo, elegirPrograma, expsDe, fundamentacion, objetivos, programaDe, repartir, repartirTodo, secuenciaSugerida, tituloPlan, vacio, type TipoPlan } from '../src/content/planificacion';
 import { CATALOGO } from '../src/lab/catalogo';
 import { aDiez, deEntrega, mesDe, promedio } from '../src/lib/libreta';
 
@@ -29,6 +29,14 @@ describe('planificación', () => {
     n.slice(1).forEach((x, i) => expect(x.desde - n[i].hasta).toBeLessThanOrEqual(1));
     const d0 = elegirPrograma('unidad', vacio('unidad', {}, p.id), p.id), d = alternarNucleo('unidad', { ...d0, exps: expsDe(d0) }, 0); expect(d.nucleos).toEqual([]); expect(d.exps).toEqual([]);
   });
+});
+describe('temas propios', () => {
+  it('entran en la fundamentación, la secuencia y el reparto, aun sin nada del programa', () => {
+    const d0 = vacio('tema', {}, 'fis9'), d = { ...d0, nucleos: [], propios: [{ n: 'Óptica', contenidos: ['Lentes', 'Telescopios'], desde: 3, hasta: 11 }] };
+    expect(fundamentacion('tema', d)).toContain('«Óptica»'); expect(fundamentacion('tema', d)).not.toMatch(/forma parte de/); expect(tituloPlan('tema', d)).toBe('Tema: Lentes'); expect(JSON.stringify(secuenciaSugerida('tema', d))).toContain('Telescopios');
+    const a = repartirTodo({ ...vacio('anual', {}, 'fis9'), propios: d.propios }); expect(a.propios).toHaveLength(1); expect(a.nucleos).toHaveLength(2); expect(a.nucleos[0].desde).toBe(3); expect(a.propios[0].hasta).toBe(11); expect(fundamentacion('anual', a)).toContain('Se suma «Óptica»');
+  });
+  it('un experimento sumado aparte no se pierde al cambiar de unidad', () => { const d = { ...vacio('unidad', {}, 'fis9'), exps: ['prisma'] }; expect(alternarNucleo('unidad', d, 0).exps).toEqual(['prisma']); });
 });
 describe('libreta', () => {
   it('lleva el puntaje a la escala de 1 a 10', () => { expect([aDiez(12, 12), aDiez(6, 12), aDiez(0, 10), aDiez(7, 10)]).toEqual([10, 5, 1, 7]); });

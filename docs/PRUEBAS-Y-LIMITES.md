@@ -6,8 +6,8 @@
 
 | Conjunto | Resultado | Qué cubre |
 |---|---|---|
-| Modelos, guías, mesa y permisos (`npm test`) | 385 de 385 | Una ficha completa por cada contenido; que el ayudante de los 93 experimentos encuentre cada respuesta y rechace lo ajeno; resultados contra valores calculados aparte o publicados; que cada paso guiado se pueda cumplir; quién lee y escribe cada dato |
-| Navegador (`npm run e2e`) | 54 de 54 | Los 93 experimentos, el ayudante, las fichas de Recursos con su PDF, los caseros, los proyectos y su taller, la mesa, el buscador, los laboratorios 3D con sus misiones y la palanca táctil, el circuito docente–estudiante–corrección, foros, administración, experimentos listos, planificaciones y libreta |
+| Modelos, guías, mesa y permisos (`npm test`) | 387 de 387 | Una ficha completa por cada contenido; que el ayudante de los 93 experimentos encuentre cada respuesta y rechace lo ajeno; resultados contra valores calculados aparte o publicados; que cada paso guiado se pueda cumplir; quién lee y escribe cada dato |
+| Navegador (`npm run e2e`) | 55 de 55 | Los 93 experimentos, el ayudante, las fichas de Recursos con su PDF, los caseros, los proyectos y su taller, la mesa, el buscador, los laboratorios 3D con sus misiones y la palanca táctil, el circuito docente–estudiante–corrección, foros, administración, experimentos listos, planificaciones y libreta |
 | PostgreSQL 16 (`scripts/probar-postgres.sh`) | Correcto | Migraciones completas, altas y aislamiento básico entre cuentas |
 
 También se revisaron pantallas en computadora y teléfono, y que no haya desplazamiento horizontal desde 360 px.

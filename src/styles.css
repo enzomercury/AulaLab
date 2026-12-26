@@ -219,3 +219,10 @@ input[type=range]::-webkit-slider-thumb { appearance: none; width: 20px; height:
 .pie-fijo { position: sticky; bottom: -26px; padding: 10px 0 26px; margin-bottom: -26px; background: var(--papel); border-top: 1px solid var(--linea); }
 .planificar .formulario { max-width: none; } .hoja-plan tbody th { width: 7.5em; overflow-wrap: normal; } .planificar textarea { max-width: 100%; }
 .hoja-plan section { overflow-x: auto; padding-right: 1px; } @media print { .hoja-plan section { overflow: visible; } }
+/* Secciones del aula: a la vista en pantallas anchas; en el teléfono, un botón que las despliega. */
+.abre-secciones { display: none; }
+@media (max-width: 900px) {
+  .abre-secciones { display: flex; align-items: center; gap: 10px; width: 100%; min-height: 52px; padding: 8px 8px 8px 14px; font: inherit; color: var(--tinta); background: var(--papel); border: 1px solid var(--linea-2); border-radius: var(--radio-g); cursor: pointer; } .abre-secciones b { text-align: left; }
+  .abre-secciones span { margin-left: auto; display: flex; align-items: center; gap: 9px; padding: 7px 13px; border-radius: 10px; background: var(--sulfato); color: var(--sobre-sulfato); font-weight: 650; white-space: nowrap; } .abre-secciones i { width: 8px; height: 8px; border: solid currentColor; border-width: 0 2px 2px 0; transform: translateY(-2px) rotate(45deg); } .abierto .abre-secciones i { transform: translateY(2px) rotate(225deg); }
+  .secciones .pestanas { display: none; margin: 8px 0 0; padding: 0; overflow: visible; grid-template-columns: repeat(auto-fill, minmax(146px, 1fr)); gap: 8px; } .secciones.abierto .pestanas { display: grid; } .secciones .pestanas a { min-height: 48px; border-radius: 12px; padding: 8px 10px; }
+}
