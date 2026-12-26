@@ -72,7 +72,7 @@ function FormCargado({ a, p, listo, claves }: { a: Borrador; p: PropsAula; listo
     await listo(a.id ? undefined : id);
   };
   return <form className="formulario" onSubmit={e => { e.preventDefault(); x.correr(guardar); }}>
-    <div className="dos"><Campo l="Tipo">{i => <select id={i} value={d.kind} onChange={pon('kind')}>{Object.entries(CLASES).map(([k, l]) => <option key={k} value={k}>{l}</option>)}</select>}</Campo><Campo l="Unidad">{i => <Unidades id={i} v={d.unit_id ?? ''} set={s => setD({ ...d, unit_id: s })} u={p.unidades} />}</Campo></div>
+    <div className="dos"><Campo l="Tipo">{i => <select id={i} value={d.kind} onChange={pon('kind')}>{Object.entries(CLASES).map(([k, l]) => <option key={k} value={k}>{l}</option>)}</select>}</Campo><Campo l="Carpeta">{i => <Unidades id={i} v={d.unit_id ?? ''} set={s => setD({ ...d, unit_id: s })} u={p.unidades} />}</Campo></div>
     {d.kind === 'experimento' && <Campo l="Experimento" ayuda="Lo abren desde la actividad y el registro queda vinculado a la entrega.">{i => <SelExp id={i} req v={d.experiment_id ?? ''} set={s => setD({ ...d, experiment_id: s, title: d.title || porId(s)?.titulo || '' })} />}</Campo>}
     <Campo l="Título">{i => <input id={i} required maxLength={200} value={d.title} onChange={pon('title')} />}</Campo><Campo l="Consigna" ayuda="Acepta ## títulos, **negrita**, listas y enlaces.">{i => <textarea id={i} rows={5} maxLength={20000} value={d.instructions} onChange={pon('instructions')} />}</Campo>
     <Campo l="Fecha límite">{i => <input id={i} type="datetime-local" value={paraInput(d.due_at ?? null)} onChange={e => setD({ ...d, due_at: e.target.value ? new Date(e.target.value).toISOString() : null })} />}</Campo>
