@@ -69,7 +69,7 @@ test('condiciones de uso y autorización para familias se leen sin cuenta', asyn
 test('visita: con un código se ven los materiales sin cuenta, y el experimento da un informe imprimible', async ({ page: p }) => {
   await p.goto('/'); await p.getByLabel('Código de visita').fill('demaaaaa'); await p.getByRole('button', { name: 'Entrar a la clase' }).click();
   await expect(p.getByRole('heading', { level: 1, name: 'Ciencias Físico-Químicas 8.º' })).toBeVisible({ timeout: 60_000 }); await expect(p).toHaveURL(/clase\/DEMA-AAAA/);
-  await expect(p.getByText('¿Por qué flota el hielo?')).toBeVisible(); await expect(p.locator('main').getByText('Estudiante de prueba')).toHaveCount(0); await expect(p.getByRole('link', { name: 'Ingresar' })).toBeVisible();
+  await expect(p.getByText('¿Por qué flota el hielo?')).toBeHidden(); await p.locator('.carpeta summary', { hasText: 'Materia y sus propiedades' }).click(); await expect(p.getByText('¿Por qué flota el hielo?')).toBeVisible(); await expect(p.locator('main').getByText('Estudiante de prueba')).toHaveCount(0); await expect(p.getByRole('link', { name: 'Ingresar' })).toBeVisible();
   await p.getByRole('link', { name: /Abrir «Densidad/ }).first().click(); await p.getByRole('tab', { name: /guiado/ }).click(); await p.getByLabel('¿Qué concluís?').fill('Es aluminio.'); await p.getByRole('button', { name: 'Informe para imprimir' }).click();
   await p.getByLabel('Nombre y grupo').fill('Equipo 3'); await expect(p.locator('.hoja-informe')).toContainText('Equipo 3'); await expect(p.locator('.hoja-informe')).toContainText('Es aluminio.');
   await p.goto('/clase/ZZZZ-ZZZZ'); await expect(p.getByText('Ese código no abre ninguna clase.')).toBeVisible({ timeout: 60_000 });

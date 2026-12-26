@@ -23,7 +23,7 @@ El código de visita viene cerrado. Tocá **Abrir acceso de visita**, compartí 
 
 ## Materiales
 
-Podés dejarlos sueltos u ordenarlos en carpetas. **Nueva carpeta** la crea; adentro, **Agregar material acá**. Para mover algo que ya subiste, tocá **Editar** y cambiá la **Carpeta**. Si eliminás una carpeta, lo de adentro no se borra: queda suelto. Las carpetas también sirven para agrupar actividades y foros.
+Podés dejarlos sueltos u ordenarlos en carpetas. **Nueva carpeta** la crea; adentro, **Agregar material acá**. Para mover algo que ya subiste, tocá **Editar** y cambiá la **Carpeta**. Si eliminás una carpeta, lo de adentro no se borra: queda suelto. Los estudiantes ven las carpetas cerradas y abren de a una. Las carpetas también sirven para agrupar actividades y foros.
 
 Podés cargar PDF, documentos, presentaciones, imágenes, audios, videos, enlaces, textos, infografías, guías y simulaciones. El límite es de **10 MB por archivo**; para videos, compartí un enlace. Lo que marcás como no visible queda en borrador.
 
