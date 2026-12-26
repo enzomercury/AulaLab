@@ -14,10 +14,12 @@ export const TIPOS: Record<TipoPlan, { n: string; d: string }> = {
 };
 export const MESES = ['Marzo', 'Abril', 'Mayo', 'Junio', 'Julio', 'Agosto', 'Setiembre', 'Octubre', 'Noviembre', 'Diciembre'];
 export interface NucleoPlan { i: number; contenidos: string[]; desde: number; hasta: number }
+/** Un tema que el docente suma por su cuenta, esté o no en el programa. */
+export interface TemaPropio { n: string; contenidos: string[]; desde: number; hasta: number }
 export interface PasoPlan { t: string; act: string; min: string }
 export interface DatosPlan {
   programa: string; docente: string; centro: string; grupo: string; anio: string; horas: string; fecha: string; duracion: string;
-  nucleos: NucleoPlan[]; diagnostico: string; fundamentacion: string; tarea: string; ajustes: string; notas: string;
+  nucleos: NucleoPlan[]; propios: TemaPropio[]; diagnostico: string; fundamentacion: string; tarea: string; ajustes: string; notas: string;
   objetivos: string[]; estrategias: string[]; recursos: string[]; instrumentos: string[]; criterios: string[]; apoyos: string[]; competencias: string[]; bibliografia: string[]; exps: string[]; proyectos: string[]; secuencia: PasoPlan[];
 }
 export type ClaveLista = 'objetivos' | 'estrategias' | 'recursos' | 'instrumentos' | 'criterios' | 'apoyos' | 'competencias' | 'bibliografia';
@@ -34,10 +36,14 @@ const FUND: Record<Familia, string> = {
   quimica: 'La enseñanza de la Química busca que los estudiantes expliquen las propiedades y los cambios de los materiales con modelos de partículas y con el lenguaje propio de la disciplina. No alcanza con transmitir fórmulas: la duda, el error, la indagación y el trabajo con otros son parte de aprender ciencia. Los contenidos se profundizan de a poco y en contexto.',
   astronomia: 'La enseñanza de la Astronomía propone observar el cielo del lugar, construir explicaciones con modelos y distinguir el conocimiento científico de la pseudociencia. Integra la observación, los recursos digitales y las distintas miradas culturales sobre el cielo.',
 };
+/** Todo lo que se va a trabajar, del programa y propio, con el mismo formato. */
+export const temas = (d: DatosPlan): TemaPropio[] => [...d.nucleos.flatMap(x => { const n = programa(d.programa).nucleos[x.i]; return n ? [{ ...x, n: n.n }] : []; }), ...d.propios.filter(x => x.n.trim() || x.contenidos.length).map(x => ({ ...x, n: x.n.trim() || x.contenidos[0] }))];
+const comillas = (l: { n: string }[]) => l.map(x => `«${x.n}»`).join(', ').replace(/, (?=[^,]*$)/, ' y ');
 export const fundamentacion = (t: TipoPlan, d: DatosPlan) => {
-  const p = programa(d.programa), n = d.nucleos.map(x => p.nucleos[x.i]).filter(Boolean), c = d.nucleos.flatMap(x => x.contenidos);
-  if (t === 'anual') return `${FUND[familia(p.id)]}\n\nEl curso se organiza alrededor de «${p.eje}» y recorre ${n.length === 1 ? 'el núcleo' : 'los núcleos'} ${n.map(x => `«${x.n}»`).join(', ')}, según el programa de ${p.asignatura} (ANEP-DGES, revisión 2026).`;
-  return `${t === 'clase' ? 'La clase' : t === 'tema' ? 'El tema' : 'La unidad'} forma parte de ${n.map(x => `«${x.n}»`).join(' y ') || 'el programa'}, dentro del programa de ${p.asignatura} (ANEP-DGES, revisión 2026), cuyo eje es «${p.eje}». ${c.length ? `Se trabaja: ${c.join('; ')}. ` : ''}Se parte de una pregunta sobre una situación cercana, se ponen a prueba las ideas previas con una experiencia y se construye una explicación con los datos obtenidos.`;
+  const p = programa(d.programa), todo = temas(d), n = todo.slice(0, todo.length - temas({ ...d, nucleos: [] }).length), mios = todo.slice(n.length), c = todo.flatMap(x => x.contenidos), de = `programa de ${p.asignatura} (ANEP-DGES, revisión 2026)`;
+  const suma = mios.length ? `${n.length ? 'Se suma' : 'Se trabaja'} ${comillas(mios)}, por decisión docente, según los intereses y las características del grupo.` : '';
+  if (t === 'anual') return `${FUND[familia(p.id)]}\n\n${[n.length && `El curso se organiza alrededor de «${p.eje}» y recorre ${n.length === 1 ? 'la unidad' : 'las unidades'} ${comillas(n)}, según el ${de}.`, suma].filter(Boolean).join(' ')}`;
+  return `${n.length ? `${t === 'clase' ? 'La clase' : t === 'tema' ? 'El tema' : 'La unidad'} forma parte de ${comillas(n)}, dentro del ${de}, cuyo eje es «${p.eje}». ` : ''}${suma && suma + ' '}${c.length ? `Se trabaja: ${c.join('; ')}. ` : ''}Se parte de una pregunta sobre una situación cercana, se ponen a prueba las ideas previas con una experiencia y se construye una explicación con los datos obtenidos.`;
 };
 const OBJ: Record<Familia, string[]> = {
   cfq: ['Formula preguntas que se pueden investigar y anticipa una respuesta', 'Mide, registra datos con sus unidades y los organiza en tablas y gráficos', 'Explica fenómenos cotidianos con modelos sencillos', 'Trabaja con otros respetando las normas de seguridad', 'Toma decisiones sobre el ambiente y la salud con argumentos'],
@@ -73,7 +79,7 @@ export const citaPrograma = (id: string) => { const p = programa(id); return `AN
 export const bibliografia = (id: string) => [citaPrograma(id), ...BIB[familia(id)]];
 
 /** Reparte los núcleos entre marzo y noviembre, según cuántos contenidos tiene cada uno. */
-export function repartir(n: NucleoPlan[]): NucleoPlan[] {
+export function repartir<T extends { contenidos: string[]; desde: number; hasta: number }>(n: T[]): T[] {
   const peso = n.map(x => Math.max(1, x.contenidos.length)), tot = peso.reduce((a, b) => a + b, 0); let ac = 0;
   return n.map((x, i) => { const a = ac / tot * 9; ac += peso[i]; const b = ac / tot * 9, desde = Math.min(11, 3 + Math.floor(a + 1e-6)); return { ...x, desde, hasta: Math.max(desde, Math.min(11, 2 + Math.ceil(b - 1e-6))) }; });
 }
@@ -82,15 +88,17 @@ export function elegirPrograma(t: TipoPlan, d: DatosPlan, id: string): DatosPlan
   const p = programa(id), n = t === 'anual' ? repartir(p.nucleos.map((x, i) => nuc(x, i, true))) : [nuc(p.nucleos[0], 0, t === 'unidad')];
   return { ...d, programa: id, horas: p.horas, nucleos: n, objetivos: [], exps: [], secuencia: [], fundamentacion: '', bibliografia: [citaPrograma(id)] };
 }
+/** Vuelve a repartir el año entre las unidades del programa y los temas propios. */
+export const repartirTodo = (d: DatosPlan): DatosPlan => { const k = d.nucleos.length, l = repartir<NucleoPlan | TemaPropio>([...d.nucleos, ...d.propios]); return { ...d, nucleos: l.slice(0, k) as NucleoPlan[], propios: l.slice(k) as TemaPropio[] }; };
 export const alternarNucleo = (t: TipoPlan, d: DatosPlan, i: number): DatosPlan => {
   const p = programa(d.programa), esta = d.nucleos.some(x => x.i === i), n = esta ? d.nucleos.filter(x => x.i !== i) : [...d.nucleos, nuc(p.nucleos[i], i, t === 'anual' || t === 'unidad')].sort((a, b) => a.i - b.i);
-  const nuevo = { ...d, nucleos: t === 'anual' ? repartir(n) : n }, quedan = new Set(expsDe(nuevo)); return { ...nuevo, exps: d.exps.filter(e => quedan.has(e)) };
+  const nuevo = { ...d, nucleos: n }, quedan = new Set(expsDe(nuevo)), antes = new Set(expsDe(d)), z = { ...nuevo, exps: d.exps.filter(e => quedan.has(e) || !antes.has(e)) }; return t === 'anual' ? repartirTodo(z) : z; // lo que se sumó aparte se queda
 };
-export const vacio = (t: TipoPlan, base: Partial<DatosPlan>, prog: string): DatosPlan => elegirPrograma(t, { programa: prog, docente: '', centro: '', grupo: '', anio: '', horas: '', fecha: '', duracion: t === 'clase' ? '80' : '', nucleos: [], diagnostico: '', fundamentacion: '', tarea: '', ajustes: '', notas: '', objetivos: [], estrategias: [], recursos: [], instrumentos: [], criterios: [], apoyos: [], competencias: [], bibliografia: [], exps: [], proyectos: [], secuencia: [], ...base }, prog);
+export const vacio = (t: TipoPlan, base: Partial<DatosPlan>, prog: string): DatosPlan => elegirPrograma(t, { programa: prog, docente: '', centro: '', grupo: '', anio: '', horas: '', fecha: '', duracion: t === 'clase' ? '80' : '', nucleos: [], propios: [], diagnostico: '', fundamentacion: '', tarea: '', ajustes: '', notas: '', objetivos: [], estrategias: [], recursos: [], instrumentos: [], criterios: [], apoyos: [], competencias: [], bibliografia: [], exps: [], proyectos: [], secuencia: [], ...base }, prog);
 
 /** Una secuencia de partida hecha con los contenidos y experimentos elegidos. */
 export function secuenciaSugerida(t: TipoPlan, d: DatosPlan): PasoPlan[] {
-  const e = d.exps.map(porId).filter(x => !!x), c = d.nucleos.flatMap(x => x.contenidos), p = programa(d.programa);
+  const e = d.exps.map(porId).filter(x => !!x), c = temas(d).flatMap(x => x.contenidos.length ? x.contenidos : [x.n]), p = programa(d.programa);
   if (t === 'clase') {
     const m = Math.max(30, Number(d.duracion) || 80), ini = Math.round(m * .15 / 5) * 5, fin = Math.round(m * .2 / 5) * 5, x = e[0];
     return [{ t: 'Inicio', min: String(ini), act: x ? `Presentar la pregunta «${x.pregunta}». Cada estudiante escribe qué cree que va a pasar y por qué.` : 'Presentar una situación cercana y una pregunta. Anotar las ideas previas en el pizarrón.' },
@@ -104,4 +112,4 @@ export function secuenciaSugerida(t: TipoPlan, d: DatosPlan): PasoPlan[] {
   const act = t === 'unidad' ? d.nucleos.map(x => p.nucleos[x.i]?.actividad).filter(Boolean).join(' ') : '';
   l.push({ t: `Clase ${l.length + 1}`, min: '', act: `${act ? `Actividad integradora: ${act} ` : 'Actividad integradora. '}Evaluación, devolución y autoevaluación.` }); return l;
 }
-export const tituloPlan = (t: TipoPlan, d: DatosPlan) => { const p = programa(d.programa), n = d.nucleos.map(x => p.nucleos[x.i]?.n).filter(Boolean); return (t === 'anual' ? `Planificación anual de ${p.asignatura}` : t === 'unidad' ? `Unidad: ${n.join(' y ') || p.asignatura}` : `${t === 'tema' ? 'Tema' : 'Clase'}: ${d.nucleos.flatMap(x => x.contenidos)[0] ?? n[0] ?? p.asignatura}`).slice(0, 200); };
+export const tituloPlan = (t: TipoPlan, d: DatosPlan) => { const p = programa(d.programa), l = temas(d), n = l.map(x => x.n); return (t === 'anual' ? `Planificación anual de ${p.asignatura}` : t === 'unidad' ? `Unidad: ${n.join(' y ') || p.asignatura}` : `${t === 'tema' ? 'Tema' : 'Clase'}: ${l.flatMap(x => x.contenidos)[0] ?? n[0] ?? p.asignatura}`).slice(0, 200); };

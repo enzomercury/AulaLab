@@ -78,7 +78,7 @@ Por defecto la ven solo quien la recibe y sus docentes. Si marcás **Mostrarla e
 
 ## Planificar
 
-En **Planificar → Nueva planificación** elegís si es anual, por unidad, por tema o de una clase. Los contenidos vienen del programa oficial de 2026 y casi todo se elige de listas; en cada una podés agregar lo tuyo.
+En **Planificar → Nueva planificación** elegís si es anual, por unidad, por tema o de una clase. Los contenidos vienen del programa oficial de 2026 y casi todo se elige de listas; en cada una podés agregar lo tuyo. En **Contenidos → Agregar un tema propio** sumás cualquier tema, esté o no en el programa.
 
 - Se guarda sola. Solo la ves vos: ni estudiantes, ni otros docentes, ni la administración.
 - En **Revisar y PDF** ves el documento. Tocá **Guardar en PDF o imprimir** y elegí «Guardar como PDF».
