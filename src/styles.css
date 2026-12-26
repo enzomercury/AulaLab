@@ -218,4 +218,4 @@ input[type=range]::-webkit-slider-thumb { appearance: none; width: 20px; height:
 .titulo-imp { display: none; } @media print { .titulo-imp { display: block; } .hoja-plan { font-size: 10.5pt; } .hoja-plan h1 { font-size: 17pt; } .hoja-plan h2 { font-size: 12pt; } .libreta { overflow: visible; } .libreta select { appearance: none; border: 0; background: none; width: auto; min-height: 0; padding: 0; } .libreta th, .libreta td { font-size: 9pt; min-width: 0 !important; padding: 3px 5px; } }
 .pie-fijo { position: sticky; bottom: -26px; padding: 10px 0 26px; margin-bottom: -26px; background: var(--papel); border-top: 1px solid var(--linea); }
 .planificar .formulario { max-width: none; } .hoja-plan tbody th { width: 7.5em; overflow-wrap: normal; } .planificar textarea { max-width: 100%; }
-.hoja-plan section { overflow-x: auto; }
+.hoja-plan section { overflow-x: auto; padding-right: 1px; } @media print { .hoja-plan section { overflow: visible; } }
