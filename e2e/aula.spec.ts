@@ -52,8 +52,8 @@ test('foro: responder, reportar y moderar', async ({ page: p }) => {
   await salir(p); await entrar(p, /como estudiante/); await p.goto(url); await expect(p.getByText('Yo creo que se derrite antes.')).toBeVisible(); await expect(p.getByText(/la lana no fabrica calor/)).toHaveCount(0);
 });
 
-test('administración: verifica docentes y no abre el registro sin requisitos', async ({ page: p }) => {
-  await entrar(p, /como administración/); await p.goto('/admin'); await expect(p.getByText('Docentes en espera (1)')).toBeVisible(); await p.getByRole('button', { name: 'Verificar' }).click(); await expect(p.getByText('Docentes en espera (0)')).toBeVisible();
+test('administración: suspende y reactiva docentes, y no abre el registro sin requisitos', async ({ page: p }) => {
+  await entrar(p, /como administración/); await p.goto('/admin'); const f = p.getByRole('row', { name: /Otra docente/ }); await expect(f).toContainText('activa'); await f.getByRole('button', { name: 'Suspender' }).click(); await expect(f).toContainText('suspendida'); await f.getByRole('button', { name: 'Reactivar' }).click(); await expect(f).toContainText('activa');
   await p.getByRole('tab', { name: 'Registro y responsable' }).click(); await p.getByRole('button', { name: 'Cerrar el registro' }).click(); await expect(p.getByRole('button', { name: 'Abrir el registro' })).toBeDisabled();
   for (const s of ['Biblioteca', 'Experimentos', 'Reportes', 'Auditoría']) { await p.getByRole('tab', { name: s }).click(); await expect(p.locator('.aviso.mal')).toHaveCount(0); }
 });
@@ -95,4 +95,9 @@ test('insignias: la docente la entrega en privado y solo la ve quien la recibe',
 test('el tema es claro aunque el sistema esté en oscuro, y recuerda la elección', async ({ browser }) => {
   const c = await browser.newContext({ colorScheme: 'dark', baseURL: 'http://localhost:4174' }), p = await c.newPage(), tema = () => p.evaluate(() => document.documentElement.dataset.tema);
   await p.goto('/'); expect(await tema()).toBe('claro'); await p.getByRole('button', { name: 'Cambiar a tema oscuro' }).click(); await p.reload(); expect(await tema()).toBe('oscuro'); await c.close();
+});
+
+test('una docente se registra y crea su aula sin esperar aprobación', async ({ page: p }) => {
+  await p.goto('/registro'); await p.getByText('Docente', { exact: true }).click(); await expect(p.getByText(/en espera/)).toHaveCount(0); await p.getByLabel('Nombre').fill('Docente nueva'); await p.getByLabel('Correo electrónico').fill('nueva@demo.uy'); await p.getByLabel('Contraseña').fill('una frase larga'); await p.getByRole('checkbox', { name: /Leí y acepto/ }).check(); await p.getByRole('button', { name: 'Crear cuenta' }).click();
+  await expect(p).toHaveURL(/aulas/); await expect(p.getByRole('button', { name: /Crear.*aula/i }).first()).toBeVisible(); await expect(p.getByText(/suspendida|en espera/)).toHaveCount(0);
 });

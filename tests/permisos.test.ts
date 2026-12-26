@@ -27,7 +27,6 @@ beforeAll(async () => {
   await db.exec(`select private.promote_admin('jefa@x.uy'); update public.platform_settings set value='true' where key='student_registration_open'`);
   for (const p of ['profe', 'profe2', 'trucha']) await alta(p, 'teacher');
   for (const e of ['ana', 'beto', 'ajena']) await alta(e, 'student');
-  for (const p of ['profe', 'profe2']) await como('jefa', `select public.admin_set_teacher($1,'verified')`, [id[p]]);
   const nuevo = async (q: string) => (await como(q, `select public.create_course($1) c`, [{ title: 'CFQ', grade: '8', school_year: 2027, commitment: true }]))[0].c;
   curso = await nuevo('profe'); otro = await nuevo('profe2');
   const code = async (q: string, c: string) => (await como(q, `select code from public.course_codes where course_id=$1`, [c]))[0].code;
@@ -41,13 +40,27 @@ beforeAll(async () => {
 }, 60000);
 
 describe('roles', () => {
-  it('elegir "docente" al registrarse no habilita a crear cursos', async () => {
-    expect((await como('trucha', `select role,teacher_status from public.profiles where id=$1`, [id.trucha]))[0]).toEqual({ role: 'teacher', teacher_status: 'pending' });
-    await expect(como('trucha', `select public.create_course($1)`, [{ title: 'Curso', grade: '8', school_year: 2027 }])).rejects.toThrow(/verificada/);
-    await expect(como('profe', `select public.create_course($1)`, [{ title: 'Curso', grade: '8', school_year: 2027 }])).rejects.toThrow(/compromiso/);
+  it('una cuenta docente nueva puede crear su aula sin esperar, pero no ve las ajenas', async () => {
+    expect((await como('trucha', `select role,teacher_status from public.profiles where id=$1`, [id.trucha]))[0]).toEqual({ role: 'teacher', teacher_status: 'verified' });
+    await expect(como('trucha', `select public.create_course($1)`, [{ title: 'Curso', grade: '8', school_year: 2027 }])).rejects.toThrow(/compromiso/);
+    const c = (await como('trucha', `select public.create_course($1) c`, [{ title: 'Propia', grade: '8', school_year: 2027, commitment: true }]))[0].c;
+    expect((await como('trucha', `select id from public.courses`)).map((x: any) => x.id)).toEqual([c]);
+    for (const t of ['activities', 'submissions', 'forums', 'activity_keys']) expect(await como('trucha', `select * from public.${t}`), t).toHaveLength(0);
+    await como('trucha', `delete from public.courses where id=$1`, [c]);
+  });
+  it('un docente suspendido no puede crear aulas', async () => {
+    await como('jefa', `select public.admin_set_teacher($1,'rejected')`, [id.trucha]);
+    await expect(como('trucha', `select public.create_course($1)`, [{ title: 'Curso', grade: '8', school_year: 2027, commitment: true }])).rejects.toThrow(/verificada/);
+    await como('jefa', `select public.admin_set_teacher($1,'verified')`, [id.trucha]);
+  });
+  it('la migración habilita a quien esperaba y respeta a quien la administración frenó; se puede repetir', async () => {
+    const sql = readFileSync('supabase/migrations/20261225000006_docentes_automaticos.sql', 'utf8'), est = async () => (await db.query<any>(`select teacher_status s from public.profiles where id=$1`, [id.trucha])).rows[0].s;
+    await db.query(`update public.profiles set teacher_status='pending' where id=$1`, [id.trucha]); await db.exec(sql); await db.exec(sql); expect(await est()).toBe('verified');
+    await como('jefa', `select public.admin_set_teacher($1,'pending')`, [id.trucha]); await db.exec(sql); expect(await est()).toBe('pending');
+    await como('jefa', `select public.admin_set_teacher($1,'verified')`, [id.trucha]);
   });
   it('nadie puede cambiar su rol ni su verificación por la API', async () => {
-    await expect(como('trucha', `update public.profiles set teacher_status='verified'`)).rejects.toThrow(/permission denied/);
+    await expect(como('trucha', `update public.profiles set teacher_status='rejected'`)).rejects.toThrow(/permission denied/);
     await expect(como('ana', `update public.profiles set role='admin'`)).rejects.toThrow(/permission denied/);
     await expect(como('ana', `select private.promote_admin('ana@x.uy')`)).rejects.toThrow(/permission denied/);
     await expect(como('ana', `select public.admin_set_teacher($1,'verified')`, [id.ana])).rejects.toThrow(/Sin permiso/);

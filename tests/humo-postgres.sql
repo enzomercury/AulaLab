@@ -7,8 +7,6 @@ update public.platform_settings set value='true' where key='student_registration
 insert into auth.users(id,email,raw_user_meta_data) values
  ('00000000-0000-0000-0000-000000000002','estudiante@prueba.uy','{"display_name":"Estudiante","requested_role":"student","guardian_consent":"true","privacy_version":"1"}'),
  ('00000000-0000-0000-0000-000000000003','docente@prueba.uy','{"display_name":"Docente","requested_role":"teacher","guardian_consent":"true","privacy_version":"1"}');
-begin; select set_config('request.jwt.claim.sub','00000000-0000-0000-0000-000000000001',true); set local role authenticated;
-select public.admin_set_teacher('00000000-0000-0000-0000-000000000003','verified'); commit;
 begin; select set_config('request.jwt.claim.sub','00000000-0000-0000-0000-000000000003',true); set local role authenticated;
 select public.create_course('{"title":"Aula","grade":"8","school_year":2027,"commitment":true}');
 do $$ begin assert (select count(*) from public.courses)=1, 'la docente ve su aula'; end $$; commit;

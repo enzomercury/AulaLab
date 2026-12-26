@@ -6,10 +6,11 @@ import m2 from '../../supabase/migrations/20261225000002_seguridad.sql?raw';
 import m3 from '../../supabase/migrations/20261225000003_compromiso_docente.sql?raw';
 import m4 from '../../supabase/migrations/20261225000004_insignias.sql?raw';
 import m5 from '../../supabase/migrations/20261225000005_visita.sql?raw';
+import m6 from '../../supabase/migrations/20261225000006_docentes_automaticos.sql?raw';
 import { sembrar } from './semilla';
 import type { Backend, Consulta, Sesion } from './tipos';
 
-const BASE = 'aulalab-demo-v3', LS = 'aulalab-demo-sesion';
+const BASE = 'aulalab-demo-v4', LS = 'aulalab-demo-sesion';
 const id = (s: string) => { if (!/^[a-z_]+$/.test(s)) throw new Error('Nombre no válido: ' + s); return `"${s}"`; };
 const huella = async (t: string) => [...new Uint8Array(await crypto.subtle.digest('SHA-256', new TextEncoder().encode('demo:' + t)))].map(x => x.toString(16).padStart(2, '0')).join('');
 const limpio = (e: any) => {
@@ -96,7 +97,7 @@ export async function crearDemo(): Promise<Backend> {
   if (!(await db.query<any>(`select to_regclass('private.demo_listo') t`)).rows[0].t) {
     localStorage.removeItem(LS); ses = null;
     await db.exec(`drop schema public cascade; create schema public; drop schema if exists private cascade; drop schema if exists storage cascade; drop schema if exists auth cascade;`);
-    await db.exec(shim); await db.exec(m1); await db.exec(m2); await db.exec(m3); await db.exec(m4); await db.exec(m5);
+    await db.exec(shim); await db.exec(m1); await db.exec(m2); await db.exec(m3); await db.exec(m4); await db.exec(m5); await db.exec(m6);
     await sembrar({ admin: s => db.exec(s), alta: registrarDirecto, como: async (s, f) => { ses = s; try { return await f(be); } finally { ses = null; } } });
     await db.exec('create table private.demo_listo()'); // marca que la carga inicial no quedó por la mitad
   }

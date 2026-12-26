@@ -14,8 +14,7 @@ export async function sembrar({ admin, alta, como }: Ctx) {
   const adm = await alta('admin@demo.uy', CLAVE_DEMO, meta('Administración de prueba', 'teacher'));
   await admin(`select private.promote_admin('admin@demo.uy'); update public.platform_settings set value='true' where key='student_registration_open'; update public.platform_settings set value='{"name":"Responsable de demostración","email":"responsable@demo.uy"}' where key='responsible'`);
   const doc = await alta('docente@demo.uy', CLAVE_DEMO, meta('Docente de prueba', 'teacher'));
-  await alta('otra.docente@demo.uy', CLAVE_DEMO, meta('Docente sin verificar', 'teacher'));
-  await como(adm, b => b.rpc('admin_set_teacher', { p_user: doc.id, p_status: 'verified' }));
+  await alta('otra.docente@demo.uy', CLAVE_DEMO, meta('Otra docente', 'teacher'));
   const est = await alta('estudiante@demo.uy', CLAVE_DEMO, meta('Estudiante de prueba', 'student'));
   const est2 = await alta('estudiante2@demo.uy', CLAVE_DEMO, meta('Segunda estudiante', 'student'));
   const dias = (n: number) => new Date(Date.now() + n * 864e5).toISOString();

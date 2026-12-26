@@ -2,7 +2,7 @@
 
 ## Tu cuenta
 
-Registrate como docente. La cuenta queda **en espera** hasta que la administración la verifica: elegir «docente» en el formulario no da permisos por sí solo.
+Registrate como docente y confirmá el correo. Ya podés crear aulas: nadie tiene que aprobar tu cuenta. Solo ves y gestionás tus propias aulas.
 
 ## Armar un aula
 
