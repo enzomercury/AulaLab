@@ -23,6 +23,8 @@ El código de visita viene cerrado. Tocá **Abrir acceso de visita**, compartí 
 
 ## Materiales
 
+Podés dejarlos sueltos u ordenarlos en carpetas. **Nueva carpeta** la crea; adentro, **Agregar material acá**. Para mover algo que ya subiste, tocá **Editar** y cambiá la **Carpeta**. Si eliminás una carpeta, lo de adentro no se borra: queda suelto. Los estudiantes ven las carpetas cerradas y abren de a una. Las carpetas también sirven para agrupar actividades y foros.
+
 Podés cargar PDF, documentos, presentaciones, imágenes, audios, videos, enlaces, textos, infografías, guías y simulaciones. El límite es de **10 MB por archivo**; para videos, compartí un enlace. Lo que marcás como no visible queda en borrador.
 
 ## Asignar un experimento
@@ -91,8 +93,9 @@ En **Planificar → Nueva planificación** elegís si es anual, por unidad, por 
 - **Agregar estudiante sin cuenta:** para quienes entran con código de visita. Anotá solo el nombre de pila y completá qué hizo.
 - **Agregar actividad a mano:** un oral, el cuaderno, una prueba en papel.
 - **Nota del mes:** la ponés vos. El promedio de al lado cuenta solo lo que tiene nota; «No hizo» no baja el promedio.
+- En amarillo aparecen las notas insuficientes, de 1 a 4. Los promedios se redondean para decidirlo.
 - **Todo el año**, para ver los diez meses juntos. **Mis apuntes**, para escribir lo que quieras: solo lo ves vos.
-- **Resumen:** entregas, pendientes, avance por unidad y trabajos que esperan devolución.
+- **Resumen:** entregas, pendientes, avance por carpeta y trabajos que esperan devolución.
 
 Se descarga como planilla o PDF. No reemplaza a la libreta oficial del centro. Si el aula tiene varios docentes, comparten las notas, no los apuntes.
 

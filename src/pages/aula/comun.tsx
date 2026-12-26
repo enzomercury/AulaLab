@@ -5,7 +5,7 @@ import { useAccion } from '../../ui';
 export interface PropsAula { curso: Curso; soyDocente: boolean; yo: Perfil; unidades: Unidad[]; miembros: Miembro[]; perfiles: Record<string, Perfil>; recargar: () => Promise<void>; sub?: string }
 export const nombre = (p: PropsAula, id: string | null) => id ? p.perfiles[id]?.display_name ?? 'Persona que ya no está en el aula' : 'Cuenta eliminada';
 export const estudiantes = (p: PropsAula) => p.miembros.filter(m => m.role === 'student').sort((a, b) => nombre(p, a.user_id).localeCompare(nombre(p, b.user_id), 'es'));
-export const Unidades = ({ id, v, set, u }: { id: string; v: string; set: (s: string) => void; u: Unidad[] }) => <select id={id} value={v} onChange={e => set(e.target.value)}><option value="">Sin unidad</option>{u.map(x => <option key={x.id} value={x.id}>{x.title}</option>)}</select>;
+export const Unidades = ({ id, v, set, u }: { id: string; v: string; set: (s: string) => void; u: Unidad[] }) => <select id={id} value={v} onChange={e => set(e.target.value)}><option value="">Sin carpeta</option>{u.map(x => <option key={x.id} value={x.id}>{x.title}</option>)}</select>;
 export const ACEPTA = '.pdf,.png,.jpg,.jpeg,.webp,.gif,.mp3,.ogg,.m4a,.mp4,.txt,.csv,.doc,.docx,.ppt,.pptx,.xls,.xlsx,.odt,.odp,.ods';
 export async function subir(prefijo: string, f: File): Promise<Archivo> {
   if (f.size > 10485760) throw new Error(`«${f.name}» supera los 10 MB. Para videos, conviene compartir un enlace.`);

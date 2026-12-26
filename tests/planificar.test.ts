@@ -3,7 +3,7 @@ import { BANCO, preguntas, propuesta } from '../src/content/banco';
 import { CURRICULO } from '../src/content/curriculo';
 import { alternarNucleo, elegirPrograma, expsDe, fundamentacion, objetivos, programaDe, repartir, repartirTodo, secuenciaSugerida, tituloPlan, vacio, type TipoPlan } from '../src/content/planificacion';
 import { CATALOGO } from '../src/lab/catalogo';
-import { aDiez, deEntrega, mesDe, promedio } from '../src/lib/libreta';
+import { aDiez, baja, deEntrega, mesDe, promedio } from '../src/lib/libreta';
 
 describe('banco de preguntas', () => {
   it('cubre todos los experimentos y ninguno de más', () => { expect(Object.keys(BANCO).sort()).toEqual(CATALOGO.map(e => e.id).sort()); });
@@ -45,5 +45,6 @@ describe('libreta', () => {
     expect(deEntrega(a, undefined, antes).done).toBe(null); expect(deEntrega(a, undefined, luego).done).toBe(false);
     expect(deEntrega(a, { status: 'entregada', score: null }, luego)).toEqual({ done: true, score: null }); expect(deEntrega(a, { status: 'corregida', score: 8 }, luego)).toEqual({ done: true, score: 8 });
   });
+  it('marca como insuficiente de 1 a 4', () => { expect([1, 2, 3, 4, 5, 10, null].map(baja)).toEqual([true, true, true, true, false, false, false]); expect([baja(4.4), baja(4.6)]).toEqual([true, false]); });
   it('promedia solo lo que tiene nota y ubica el verano en marzo', () => { expect(promedio([8, null, 6])).toBe(7); expect(promedio([null])).toBe(null); expect(mesDe({ due_at: null, created_at: '2027-02-15T12:00:00Z' })).toBe(3); expect(mesDe({ due_at: '2027-08-15T12:00:00Z', created_at: '2027-02-15T12:00:00Z' })).toBe(8); });
 });
