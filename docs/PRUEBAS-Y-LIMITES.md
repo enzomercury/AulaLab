@@ -6,8 +6,8 @@
 
 | Conjunto | Resultado | Qué cubre |
 |---|---|---|
-| Modelos, guías, mesa y permisos (`npm test`) | 268 de 268 | Una ficha completa por cada contenido; que el ayudante de los 93 experimentos encuentre cada respuesta y rechace lo ajeno; resultados contra valores calculados aparte o publicados; que cada paso guiado se pueda cumplir; quién lee y escribe cada dato |
-| Navegador (`npm run e2e`) | 49 de 49 | Los 93 experimentos, el ayudante, las fichas de Recursos con su PDF, los caseros, los proyectos y su taller, la mesa, el buscador, los laboratorios 3D con sus misiones y la palanca táctil, el circuito docente–estudiante–corrección, foros y administración |
+| Modelos, guías, mesa y permisos (`npm test`) | 270 de 270 | Una ficha completa por cada contenido; que el ayudante de los 93 experimentos encuentre cada respuesta y rechace lo ajeno; resultados contra valores calculados aparte o publicados; que cada paso guiado se pueda cumplir; quién lee y escribe cada dato |
+| Navegador (`npm run e2e`) | 50 de 50 | Los 93 experimentos, el ayudante, las fichas de Recursos con su PDF, los caseros, los proyectos y su taller, la mesa, el buscador, los laboratorios 3D con sus misiones y la palanca táctil, el circuito docente–estudiante–corrección, foros y administración |
 | PostgreSQL 16 (`scripts/probar-postgres.sh`) | Correcto | Migraciones completas, altas y aislamiento básico entre cuentas |
 
 También se revisaron pantallas en computadora y teléfono, y que no haya desplazamiento horizontal desde 360 px.
@@ -34,6 +34,7 @@ También se revisaron pantallas en computadora y teléfono, y que no haya despla
 - Sin conexión funciona el laboratorio 2D ya visitado; las aulas necesitan internet.
 - No hay videollamadas, mensajería privada ni notificaciones por correo.
 - La autorización de las familias se declara, no se verifica.
+- Cualquier persona con un correo puede crear una cuenta docente. Solo accede a sus propias aulas, y la administración puede suspenderla.
 
 ## Mejoras sugeridas
 

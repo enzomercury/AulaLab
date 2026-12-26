@@ -1,6 +1,6 @@
 # Condiciones de uso
 
-Versión 2026-12-2.
+Versión 2026-12-3.
 
 ## Qué es AulaLab
 
@@ -38,7 +38,9 @@ Al crear un aula te comprometés a:
 5. Moderar los foros de tu aula y atender los reportes.
 6. Eliminar el aula cuando ya no haga falta conservar los trabajos.
 
-La persona responsable de la plataforma verifica las cuentas docentes, cuida la seguridad y responde los pedidos sobre datos personales.
+Las cuentas docentes se habilitan al registrarse: la plataforma **no comprueba** que la persona sea docente. Las familias y los centros tienen que confirmar de quién es el código antes de usarlo. Registrarse como docente sin serlo es motivo de suspensión.
+
+La persona responsable de la plataforma puede suspender cuentas docentes, cuida la seguridad y responde los pedidos sobre datos personales.
 
 ## Tus trabajos
 

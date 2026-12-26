@@ -41,7 +41,7 @@ También funciona como proyecto de **Pages**: mismo comando de compilación y ca
 select private.promote_admin('tu-correo@ejemplo.uy');
 ```
 
-3. Entrá en **Administración**, completá la persona responsable y verificá a las docentes.
+3. Entrá en **Administración**, completá la persona responsable. Las cuentas docentes se habilitan solas al registrarse; desde **Cuentas** podés suspender una, y desde **Registro y responsable**, cerrar el registro docente.
 4. El registro de estudiantes queda **cerrado** hasta que confirmes los requisitos de privacidad.
 
 ## Antes de usarlo con un grupo
