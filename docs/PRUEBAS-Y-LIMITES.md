@@ -6,11 +6,13 @@
 
 | Conjunto | Resultado | Qué cubre |
 |---|---|---|
-| Modelos, guías, mesa y permisos (`npm test`) | 388 de 388 | Una ficha completa por cada contenido; que el ayudante de los 93 experimentos encuentre cada respuesta y rechace lo ajeno; resultados contra valores calculados aparte o publicados; que cada paso guiado se pueda cumplir; quién lee y escribe cada dato |
+| Modelos, guías, mesa y permisos (`npm test`) | 390 de 390 | Una ficha completa por cada contenido; que el ayudante de los 93 experimentos encuentre cada respuesta y rechace lo ajeno; resultados contra valores calculados aparte o publicados; que cada paso guiado se pueda cumplir; quién lee y escribe cada dato |
 | Navegador (`npm run e2e`) | 56 de 56 | Los 93 experimentos, el ayudante, las fichas de Recursos con su PDF, los caseros, los proyectos y su taller, la mesa, el buscador, los laboratorios 3D con sus misiones y la palanca táctil, el circuito docente–estudiante–corrección, foros, administración, experimentos listos, planificaciones y libreta |
 | PostgreSQL 16 (`scripts/probar-postgres.sh`) | Correcto | Migraciones completas, altas y aislamiento básico entre cuentas |
 
 También se revisaron pantallas en computadora y teléfono, y que no haya desplazamiento horizontal desde 360 px.
+
+Se hizo además una pasada de seguridad adversaria contra las reglas de la base: un estudiante no ve ni cambia las notas de la libreta, un docente no entra a aulas ajenas, no se pueden mezclar columnas y notas de cursos distintos, y las planificaciones y los apuntes solo los ve quien los escribió. También se cerró un posible enlace malicioso: los enlaces que se guardan (materiales, biblioteca) solo se abren si empiezan con http:// o https://.
 
 ## Qué no se probó
 

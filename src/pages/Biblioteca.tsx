@@ -10,7 +10,7 @@ import { NOMBRE_GRADO } from '../lab/tipos';
 import { api, ES_DEMO } from '../lib/api';
 import { useSesion } from '../lib/sesion';
 import type { Articulo } from '../lib/tipos';
-import { Cargando, Md, sinTildes, useDatos, useTitulo, Vacio } from '../ui';
+import { Cargando, Md, sinTildes, urlSegura, useDatos, useTitulo, Vacio } from '../ui';
 const SEC: [string, string][] = [['instrumentos', 'Instrumentos'], ['sustancias', 'Sustancias'], ['pictogramas', 'Pictogramas de seguridad'], ['conceptos', 'Conceptos y fórmulas'], ['articulos', 'Artículos y recursos']];
 export const Fuente = ({ id }: { id: string }) => <small>Fuente: {FUENTES[id]?.u ? <a href={FUENTES[id].u} target="_blank" rel="noopener noreferrer">{FUENTES[id].t}</a> : FUENTES[id]?.t}</small>;
 const Exps = ({ ids }: { ids: string[] }) => ids.length ? <p>Experimentos: {ids.map((i, k) => <span key={i}>{k > 0 && ' · '}<Link to={'/laboratorio/' + i}>{porId(i)?.titulo}</Link></span>)}</p> : null;
@@ -41,7 +41,7 @@ function Articulos({ id }: { id?: string }) {
   const { perfil } = useSesion(), sinBase = ES_DEMO && !perfil, d = useDatos(async () => sinBase ? [] : (await api()).leer<Articulo>('library_articles', { eq: { published: true }, orden: 'title' }), [sinBase]);
   if (d.cargando) return <Cargando />; if (d.error) return <p className="aviso mal">{d.error}</p>;
   const a = d.datos!.find(x => x.id === id);
-  if (a) return <article className="pila"><p className="migas"><Link to="/biblioteca/articulos">Artículos</Link></p><h2>{a.title}</h2><Md>{a.body}</Md>{a.url && <p><a href={a.url} target="_blank" rel="noopener noreferrer">Abrir el recurso</a></p>}<small>Procedencia: {a.source}</small></article>;
+  if (a) return <article className="pila"><p className="migas"><Link to="/biblioteca/articulos">Artículos</Link></p><h2>{a.title}</h2><Md>{a.body}</Md>{urlSegura(a.url) && <p><a href={urlSegura(a.url)} target="_blank" rel="noopener noreferrer">Abrir el recurso</a></p>}<small>Procedencia: {a.source}</small></article>;
   return d.datos!.length ? <ul className="lista panel">{d.datos!.map(x => <li key={x.id}><h3><Link to={'/biblioteca/articulos/' + x.id}>{x.title}</Link></h3><small>{x.topic} · {x.grades.map(g => NOMBRE_GRADO[g]).join(', ')} · Procedencia: {x.source}</small></li>)}</ul> : <Vacio>Todavía no hay artículos publicados. La administración puede sumarlos desde su panel, siempre con la procedencia indicada.</Vacio>;
 }
 export default function Biblioteca() {

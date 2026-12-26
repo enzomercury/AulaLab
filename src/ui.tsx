@@ -1,5 +1,6 @@
 import { Fragment, useCallback, useEffect, useId, useRef, useState, type ReactNode } from 'react';
 import { Link } from 'react-router-dom';
+export { urlSegura } from './lib/url';
 
 /** Markdown mínimo que produce elementos React: nunca inserta HTML de las personas usuarias. */
 function linea(t: string): ReactNode[] {
